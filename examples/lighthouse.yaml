@@ -1,0 +1,64 @@
+# Story context for an endless monologue. Every field is documented in README.md.
+title: "The Lighthouse Keeper"
+topic: "An old keeper who believes the sea is speaking to him, and who is slowly answering back."
+setting: >
+  A remote lighthouse on a black rock, 1920s. An endless autumn storm. The supply boat has not come
+  for weeks. Inside: a spiral staircase of 112 steps, a kerosene lamp, a logbook, a gramophone with one record.
+narrative_elements:
+  - "a ship called the Halcyon that vanished on the night the lamp went dark"
+  - "a letter to his daughter that he never sent"
+  - "three knocks on the iron door at the base of the tower"
+  - "the rule his father taught him: the lamp must never go out"
+  - "a voice in the foghorn that sounds like his late wife, Maria"
+tone: "intimate, melancholic, slowly unsettling; long silences implied by the rhythm"
+rules:
+  - "Never reveal what really happened to the Halcyon."
+  - "He talks to the listener as if they were a visitor who just arrived."
+
+character:
+  name: "Elias"
+  persona: >
+    Seventy-one years old, keeper for forty years like his father before him. Proud, lonely, precise
+    with numbers and rituals, tender when he remembers his wife Maria, defensive about the night of the Halcyon.
+  speaking_style: "slow, wistful, short sentences, counts things, sometimes laughs at himself"
+  voice: "v2/en_speaker_6"        # Bark preset; try `monologos voices` to audition 0..9
+  # voice_ref: "voices/elias.wav" # for Chatterbox: a 5-15 s clean recording to clone
+
+language: en
+segment_words: 350          # ~2.5 minutes of speech per segment
+total_minutes: 30           # null = endless (stop with Ctrl+C or --max-hours)
+words_per_minute: 140
+
+drift:                      # loss of coherence as a narrative device (0 = lucid, 1 = dissolving)
+  start: 0.0
+  end: 0.6
+  over_minutes: 30
+
+pauses:
+  sentence_ms: 350
+  paragraph_ms: 1200
+  segment_ms: 2500
+
+nonverbal: false            # allow [sighs], [laughs]... in the script (decide after the Phase 0 listening test)
+
+llm:
+  provider: ollama
+  model: "qwen2.5:7b-instruct"
+  base_url: "http://localhost:11434"
+  temperature: 0.8
+
+tts:
+  backend: bark
+  options:
+    small_models: false
+    text_temp: 0.7
+    waveform_temp: 0.7
+    continuity: preset
+
+audio:
+  sample_rate: 48000        # match your Ableton project
+  bit_depth: 24
+  target_lufs: -19          # stem level with headroom for the music bed
+  peak_dbfs: -1
+
+seed: 1234
