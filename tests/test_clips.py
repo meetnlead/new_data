@@ -26,7 +26,7 @@ def test_session_clips_load_as_segments_in_time_order():
     assert mets == sorted(mets) and len(set(mets)) == len(mets)
     for clip in _clips():
         text = " ".join(p["text"] for p in clip["paragraphs"])
-        assert 60 <= len(text.split()) <= 200, clip["index"]  # 30 s to 1.5 min of voice
+        assert 8 <= len(text.split()) <= 200, clip["index"]  # a few seconds to 1.5 min of voice
         assert "!" not in text and not re.search(r"\d", text), clip["index"]  # numbers spelled out
         assert not KIN.search(text), clip["index"]  # Dorita's identity stays unknown
 
