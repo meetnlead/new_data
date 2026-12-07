@@ -51,6 +51,8 @@ def _load(args) -> Context:
         ctx.llm.model = args.llm_model
     if getattr(args, "llm_provider", None):
         ctx.llm.provider = args.llm_provider
+    if getattr(args, "seed", None) is not None:
+        ctx.seed = args.seed
     if getattr(args, "minutes", None) is not None:
         ctx.total_minutes = args.minutes or None  # 0 -> endless
     return ctx
@@ -213,6 +215,7 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--retries", type=int, default=2, help="extra attempts for chunks that fail QA")
             sp.add_argument("--qa-whisper", metavar="MODEL", help="check chunks with faster-whisper (e.g. base.en)")
             sp.add_argument("--no-full-take", action="store_true", help="skip writing full_take.wav")
+            sp.add_argument("--seed", type=int, help="override the context seed (another take of the same text)")
         sp.add_argument("--max-hours", type=float, help="stop cleanly after this many hours (e.g. 11 on Kaggle)")
 
     sp = sub.add_parser("script", help="write the script")

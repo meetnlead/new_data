@@ -27,6 +27,9 @@ class Segment(BaseModel):
     act: int = 0
     audio: int = 0
     stage: str = ""
+    # Short-chronicle sessions: spoken mission time and a working title (empty for long episodes).
+    met: str = ""
+    title: str = ""
     paragraphs: list[Paragraph]
 
     @property
