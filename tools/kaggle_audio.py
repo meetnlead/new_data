@@ -176,11 +176,14 @@ def main() -> None:
     ap.add_argument("--segments", type=int)
     ap.add_argument("--user", default="b1lerfile")
     ap.add_argument("--slug", default="monologos-audio")
+    # December 2026: runs pushed with machineShape "NvidiaTeslaT4" sat in a queue that never moved, while
+    # "NvidiaTeslaP100" was assigned two T4s at once. Kaggle maps the name to whatever GPU pool it serves.
+    ap.add_argument("--machine", default="NvidiaTeslaP100")
     args = ap.parse_args()
     nb = build(args.audio, args.branch, args.context, args.model, args.segments)
     body = {"slug": f"{args.user}/{args.slug}", "newTitle": args.slug, "text": json.dumps(nb), "language": "python",
             "kernelType": "notebook", "isPrivate": True, "enableGpu": True, "enableTpu": False,
-            "enableInternet": True, "machineShape": "NvidiaTeslaT4", "datasetDataSources": [],
+            "enableInternet": True, "machineShape": args.machine, "datasetDataSources": [],
             "competitionDataSources": [], "kernelDataSources": [], "modelDataSources": [], "categoryIds": []}
     print(json.dumps(body))
 
