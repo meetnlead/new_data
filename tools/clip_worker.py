@@ -45,6 +45,8 @@ def main() -> None:
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--poll", type=float, default=2.0)
+    ap.add_argument("--max-sentences", type=int, default=4,
+                    help="sentences per Bark generation: a micro-clip under 200 characters reads as one breath")
     ap.add_argument("--start", type=int, default=1, help="ignore clips before this index (already approved)")
     ap.add_argument("--once", action="store_true", help="voice what is pending and exit")
     args = ap.parse_args()
@@ -58,6 +60,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     ctx = load_context(args.context)
     backend = get_backend(ctx)
+    backend.max_sentences = args.max_sentences
     qa = QAConfig(words_per_minute=ctx.words_per_minute, max_wer=args.max_wer)
     if args.qa_whisper:
         qa.transcriber = whisper_transcriber(args.qa_whisper, device="cpu")
