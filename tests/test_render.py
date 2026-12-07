@@ -128,3 +128,9 @@ def test_bark_defaults_match_the_approved_configuration(ctx):
     # 20 words ~ 9 s spoken: the cap leaves room for slow delivery but stops runaway babble.
     assert 14 < max_duration_s(" ".join(["word"] * 20)) < 18
     assert max_duration_s("Wait... wait.") > max_duration_s("Wait wait.")
+
+
+def test_wer_ignores_hesitations():
+    from monologos.render.qa import word_error_rate
+
+    assert word_error_rate("Engine off. We're on our way.", "Uh, engine off. Um... we're on our way.") == 0.0

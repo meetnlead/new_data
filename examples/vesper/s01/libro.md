@@ -10,6 +10,13 @@ media frase si la nueva crónica lo necesita.
 - Rastros de Dorita (usar con moderación, nunca en dos crónicas seguidas): la estrella de papel en el panel y
   la pregunta "¿la Luna es fría?".
 
+## Voz de Daniel (feedback del usuario)
+- Referencia de tono: el astronauta contemplativo de *Ad Astra*. Calmo, plano, simple, técnico; informa antes de sentir.
+  Se mide a sí mismo (pulso, respiración) y registra ("Logged.", "Nominal.").
+- Las muletillas ("uh", "um") están permitidas y son bienvenidas: es un piloto que piensa en voz alta. Una por clip
+  como máximo, en medio de la frase y antes de un dato o de una decisión. El control de calidad no las cuenta como error.
+- Humor seco y escaso. Nada de frases poéticas largas: una imagen concreta y corta por clip.
+
 ## Hechos establecidos (por crónica)
 - **Fórmula de apertura que funciona en Bark:** "<tiempo> into the mission." y el nombre al final de una frase
   ("This is the first entry, Dorita."). Evitar "Mission hour …" al inicio y "Dorita..." tras pausa: Bark los traba.

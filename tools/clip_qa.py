@@ -15,8 +15,11 @@ run, clips, n = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
 clip = next(json.loads(l) for l in clips.read_text().splitlines() if l.strip() and json.loads(l)["index"] == n)
 ref = " ".join(p["text"] for p in clip["paragraphs"])
 words = len(ref.split())
+FILLERS = r"\b(uh|um|uhm|umm|hmm|mm|er|erm|ah|eh)\b[,.]?"
+
 def spell(text):
     """Whisper writes digits; the script spells numbers out. Compare like with like."""
+    text = re.sub(FILLERS, " ", text, flags=re.I)
     return re.sub(r"\d+", lambda m: " " + num2words(int(m.group())).replace("-", " ") + " ", text).replace("-", " ")
 
 PROMPT = "Dorita. Vesper. Meridian. Tessera. Daedalus."

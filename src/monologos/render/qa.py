@@ -36,10 +36,14 @@ _NUMBER_WORDS = {
 }
 
 
+# Hesitations are part of the performance (a pilot thinking aloud), whether written or improvised by the voice.
+_FILLERS = {"uh", "um", "uhm", "umm", "hmm", "mm", "er", "erm", "ah", "eh", "oh"}
+
+
 def _words(text: str) -> list[str]:
     # Transcribers write "112" where the script says "one hundred and twelve": ignore numbers on both sides.
     text = re.sub(r"\[[^\]]*\]|<[^>]*>", " ", text.lower())
-    return [w for w in re.findall(r"[\w']+", text) if not w.isdigit() and w not in _NUMBER_WORDS]
+    return [w for w in re.findall(r"[\w']+", text) if not w.isdigit() and w not in _NUMBER_WORDS and w not in _FILLERS]
 
 
 def word_error_rate(reference: str, hypothesis: str) -> float:

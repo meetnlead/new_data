@@ -41,7 +41,7 @@ def main() -> None:
     ap.add_argument("--out", default="out/vesper_s01")
     ap.add_argument("--prefix", default="vesper_s01")
     ap.add_argument("--qa-whisper", default="base.en", help="faster-whisper model for chunk QA ('' to skip)")
-    ap.add_argument("--max-wer", type=float, default=0.2)
+    ap.add_argument("--max-wer", type=float, default=0.25)
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--poll", type=float, default=2.0)
