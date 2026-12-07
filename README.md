@@ -46,6 +46,26 @@ Tu PC (Windows, NVIDIA 2 GB) **no puede** correr los modelos expresivos (Bark pi
    del límite de Kaggle, ZIP descargable, reanudable en la sesión siguiente.
 3. Fase 2 — calidad (QA con Whisper en producción, varios personajes, perfiles de deriva). Fase 3 — pseudo-vivo con buffer.
 
+## Resultados medidos en Kaggle (T4)
+
+Test rápido (`tools/quicktest_bark.py`): 3 muestras de ~25 s (melancolía, miedo, ternura), voz `v2/en_speaker_6`.
+"RTF" = segundos de GPU por segundo de audio (menor es mejor; < 1 es más rápido que tiempo real). WER medido con Whisper.
+
+| Configuración | RTF | VRAM | WER (melancolía / miedo / ternura) |
+|---|---|---|---|
+| Bark original completo | 4,7 | 5,0 GB | 0,06 / – / – |
+| Bark original: semántico completo + coarse/fine *small* + tope de duración | 2,5 | 3,5 GB | 0,06 / 0,15 / 0,04 |
+| `transformers` BarkModel **completo**, fp16, lote de 11 fragmentos | 1,3 | 4,2 GB | 0,06 / 0,43 / 0,09 |
+| `transformers` BarkModel **small**, fp16, lote de 11 fragmentos | **0,50** | **2,0 GB** | **0,02 / 0,11 / 0,04** |
+
+Conclusiones:
+- **Bark small en fp16 y por lotes es ~9,4× más rápido que Bark original** y más rápido que tiempo real en una T4, con solo 2 GB
+  de VRAM (caben varios procesos por GPU y se pueden usar las dos T4).
+- En los lotes con relleno (*padding*) la versión completa degradó la muestra de miedo: conviene agrupar fragmentos de largo
+  parecido y pasar la máscara de atención.
+- Bajar la temperatura semántica (0,5–0,6) no redujo las muletillas ("uh", "um") de la muestra de miedo: parecen venir del
+  texto entrecortado y de la voz, no del muestreo. Se mantiene 0,7.
+
 ## Uso rápido
 
 ```bash

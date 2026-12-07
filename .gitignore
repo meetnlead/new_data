@@ -5,3 +5,4 @@ __pycache__/
 out/
 *.wav
 !examples/**/*.wav
+qt_body.json
