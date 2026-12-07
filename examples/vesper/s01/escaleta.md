@@ -1,5 +1,7 @@
 # Sesión 01 — Crónicas de Vesper (53 crónicas cortas)
 
+**Cambio (feedback del usuario):** cada crónica de la escaleta se graba como 2 a 4 microclips de 5 a 12 s, de 1 a 4 frases y menos de 200 caracteres (una sola generación de Bark). Dorita no se nombra hasta que la voz alcance naturalidad. La curva tonal se marca con MAYÚSCULAS, `...`, `—` y las etiquetas `[sighs]`, `[clears throat]`, `[laughs]` y `[gasps]`. La numeración de `clips.jsonl` es la de los microclips.
+
 Daniel toma el grabador en momentos sueltos y le deja a Dorita una crónica breve, de 30 s a 1,5 min (unas 65 a 190
 palabras). Cada una cuenta **una sola cosa** y se abre con el tiempo de misión dicho en voz alta. Juntas recorren
 los nueve días del vuelo. La biblia completa está en `docs/ventana_de_contexto.md`.
@@ -16,7 +18,7 @@ los nueve días del vuelo. La biblia completa está en `docs/ventana_de_contexto
 | 1 | 000:40 | situación | Primera grabación, ya en órbita terrestre: la cabina, la ventanilla, la promesa de contárselo todo |
 | 2 | 002:15 | problema | El reloj de pulso se desfasó con la vibración del lanzamiento; lo pone en hora contra el de a bordo |
 | 3 | 004:50 | evento | Primera puesta de sol en órbita: habrá dieciséis por día y decide contarlas |
-| 4 | 007:30 | recuerdo | La pregunta de Dorita (¿la Luna es fría?); promete responderla cuando la vea |
+| 4 | 007:30 | recuerdo | La noche antes del lanzamiento: la plataforma, el cohete que respira, nadie duerme |
 | 5 | 010:05 | evento | El encendido hacia la Luna: seis minutos de empuje, el peso que vuelve, la Tierra que se aleja |
 | 6 | 013:40 | situación | Presenta a Tessera: lo que dice el folleto (repetidor para la cara oculta) y lo que no |
 | 7 | 019:20 | problema | P1 · El calefactor de Tessera consume más de lo documentado; Meridian: "dentro de márgenes" |
