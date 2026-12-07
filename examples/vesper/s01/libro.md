@@ -11,15 +11,18 @@ media frase si la nueva crónica lo necesita.
   la pregunta "¿la Luna es fría?".
 
 ## Hechos establecidos (por crónica)
-_(vacío: se completa al escribir cada crónica)_
+- **1 · 000:40** · Primera entrada, ya en órbita terrestre. La cabina es más chica que la del entrenamiento: un
+  asiento, una ventanilla del tamaño de un libro, la escotilla al alcance del brazo. Le promete contarle todo:
+  fallas, vistas, horas largas. Pulso sesenta y dos. Meridian: "a tiempo".
 
 ## Hilos abiertos
-_(vacío)_
+- La promesa de contarle todo (sostiene la serie; no volver a enunciarla, cumplirla).
 
 ## Palabras e imágenes gastadas
-Palabras de contenido que ya aparecieron dos o más veces. Evitarlas en la crónica siguiente.
+Palabras de contenido que ya aparecieron dos o más veces, o imágenes que ya se usaron. Evitarlas en la crónica siguiente.
 
-_(vacío)_
+- Imágenes: ventanilla "del tamaño de un libro"; tocar la escotilla con el brazo estirado.
+- Fórmulas: "Pulse is …" (dejar pasar varias crónicas), "I'll talk to you again soon".
 
 ## Ajustes de voz
 Temperatura de Bark por crónica (semántica/gruesa/fina) y lo que se corrigió tras escuchar.
