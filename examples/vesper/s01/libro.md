@@ -25,15 +25,35 @@ media frase si la nueva crónica lo necesita.
   fallas, vistas, horas largas. Pulso sesenta y dos. Meridian: "a tiempo".
 - **2 · 002:15** · El reloj de pulsera (mecánico, cristal rayado) se atrasó cuatro minutos por nueve minutos de
   vibración en el ascenso; lo pone en hora contra el reloj del panel. "Le gusta que necesite de él para ser honesto".
+  *(Reemplazada por los microclips 2–4: reloj cuatro minutos atrasado, puesto en hora contra el panel, "I trust it more than I should".)*
+- **5–7 · 004:50–004:58** · Primera puesta de sol orbital (naranja, azul, negro). Dieciséis por día, las va a contar.
+  Cabina al veinte por ciento de luz; ventiladores y bombas, nunca hay silencio, no le molesta.
+- **8–9 · 007:30** · La noche antes del lanzamiento caminó solo hasta la plataforma; el vehículo venteaba como si
+  respirara. Pulso esa noche: cincuenta y ocho. "I always check."
+- **10–12 · 010:05–010:12** · Inyección translunar: cuenta regresiva, seis minutos de presión en el pecho, la Tierra se
+  achica. Corte de motor, trayectoria nominal, tres días hasta la Luna.
+- **13–14 · 013:40** · Tessera en la bodega sellada detrás del asiento; "relay for the far side", según el manifiesto.
+  Nunca la vio: la cargaron después de que lo ataron al asiento.
+- **15–16 · 019:20** · P1: el calefactor de Tessera consume cuarenta vatios por encima de lo especificado. Meridian:
+  "within margins". "I've heard that one before."
+- **17–18 · 026:00** · Primer sueño: brazos flotando como sonámbulo; seis horas previstas, dormirá cuatro.
+- **19–20 · 031:10** · La antena de alta ganancia corta cada veinte segundos; la apunta a mano hasta recuperar el enganche.
+- **21–22 · 038:45** · Desayuno (huevos rehidratados, café con pajita, agua de las pilas que no sabe a nada); dos horas
+  de cintas de ejercicio.
+- **23–24 · 044:30** · P2: eco de radar, rumbo dos siete cero, nueve segundos y desaparece. Nada en las cartas. Lo registra.
 
 ## Hilos abiertos
 - La promesa de contarle todo (sostiene la serie; no volver a enunciarla, cumplirla).
+- Tessera: calefactor de más (P1). El eco de radar (P2) volverá en el clip de P4.
+- La antena de alta ganancia ya falló una vez: morirá del todo en el relevamiento.
 
 ## Palabras e imágenes gastadas
 Palabras de contenido que ya aparecieron dos o más veces, o imágenes que ya se usaron. Evitarlas en la crónica siguiente.
 
 - Imágenes: ventanilla "del tamaño de un libro"; tocar la escotilla con el brazo estirado.
 - Fórmulas: "Pulse is …" (dejar pasar varias crónicas), "I'll talk to you again soon".
+- "Logged" (usado en 5 y 24: no repetir antes del clip 35), "within margins" (reservado para Meridian),
+  "nominal", "steady", "nothing" (24).
 - "small thing(s)", "keep it honest" (la honestidad es un tema: reservar para pistas mayores).
 
 ## Ajustes de voz
