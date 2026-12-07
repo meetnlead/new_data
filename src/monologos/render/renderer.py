@@ -16,6 +16,7 @@ import csv
 import hashlib
 import json
 import logging
+import re
 import time
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -211,7 +212,8 @@ class Renderer:
         by_audio = any(groups) and set(groups) != {0}
         a = self.ctx.audio
         gap = A.silence(self.ctx.pauses.segment_ms, a.sample_rate)
-        markers, srt, takes = [], [], []
+        markers, srt, takes, cue_rows = [], [], [], []
+        cues = self._cue_patterns()
         t_total = 0.0
         for audio_no, items in sorted(groups.items()):
             if by_audio:
@@ -225,6 +227,12 @@ class Renderer:
                 self._write_srt(take.with_suffix(".srt"), take_srt)
                 takes.append({"audio": audio_no, "file": f"audios/{take.name}", "duration_s": round(t, 3),
                               "duration": timecode(t)})
+            take_name = (f"audios/{take.name}" if by_audio else take.name)
+            for s0, s1, text in take_srt:
+                for name, pattern in cues.items():
+                    if pattern.search(text):
+                        cue_rows.append({"cue": name, "take": take_name, "start": timecode(s0), "end": timecode(s1),
+                                         "start_s": round(s0, 3), "end_s": round(s1, 3), "text": text})
             srt += [(t_total + s0, t_total + s1, text) for s0, s1, text in take_srt]
             t_total += t + (gap.size / a.sample_rate if by_audio else 0.0)
         t = t_total
@@ -235,6 +243,11 @@ class Renderer:
             w.writeheader()
             w.writerows(markers)
         self._write_srt(self.out_dir / "subtitles.srt", srt)
+        if cues:
+            with (self.out_dir / "cues.csv").open("w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=["cue", "take", "start", "end", "start_s", "end_s", "text"])
+                w.writeheader()
+                w.writerows(cue_rows)
         manifest = {
             "title": self.ctx.title,
             "backend": self.backend.name,
@@ -287,6 +300,13 @@ class Renderer:
                 writer.close()
                 tmp.replace(path)
         return t
+
+    def _cue_patterns(self) -> dict:
+        ep = self.ctx.episode
+        if not ep or not ep.cues:
+            return {}
+        return {name: re.compile(r"\b(" + "|".join(re.escape(k) for k in words) + r")\b", re.I)
+                for name, words in ep.cues.items() if words}
 
     @staticmethod
     def _write_srt(path: Path, entries: list[tuple[float, float, str]]) -> None:

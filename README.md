@@ -71,7 +71,7 @@ Conclusiones (decididas escuchando):
 
 ## Episodio 1: *Dear Dorita: The Vesper Logs*
 
-Fase "ventana de contexto". Un piloto espacial le graba por radio a su hija el detalle de su viaje alrededor de la Luna:
+Fase "ventana de contexto". Un piloto espacial le graba por radio a Dorita, de quien no sabemos quién es, el detalle de su viaje alrededor de la Luna:
 24 h en 6 actos y 48 audios de 30 min. Biblia del relato: [`docs/ventana_de_contexto.md`](docs/ventana_de_contexto.md).
 Contexto de producción: [`examples/vesper/vesper.yaml`](examples/vesper/vesper.yaml).
 
@@ -146,7 +146,7 @@ Mira `examples/lighthouse.yaml`. Campos principales:
 | `emotions` | Paleta de emociones permitidas (hay una por defecto) |
 | `llm` | `provider` (`ollama`, `openai_compat`, `fake`), `model`, `base_url`, `temperature`, `api_key_env` |
 | `tts` | `backend` (`bark`, `chatterbox`, `orpheus`, `kokoro`, `dummy`) y `options` |
-| `episode` | Opcional, para episodios largos: `premise`, `audio_minutes`, `arc` (etapas de cada audio), `registers` (registros en rotación) y `acts` → `audios` (`title`, `premise`, `elements`, `ending`). Cada audio es un arco completo; la salida es un WAV por audio en `audios/` |
+| `episode` | Opcional, para episodios largos: `premise`, `audio_minutes`, `arc` (etapas de cada audio), `registers` (registros en rotación) y `acts` → `audios` (`title`, `premise`, `elements`, `ending`) y `cues` (palabras clave → `cues.csv` con los momentos para diseño sonoro). Cada audio es un arco completo; la salida es un WAV por audio en `audios/` |
 | `drift.instructions` | Opcional: redacción propia de los 4 niveles de deriva (p. ej. cansancio en vez de locura) |
 | `audio` | `sample_rate`, `bit_depth`, `target_lufs`, `peak_dbfs` |
 

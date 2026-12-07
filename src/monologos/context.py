@@ -124,6 +124,9 @@ class Episode(BaseModel):
     ])
     registers: list[str] = Field(default_factory=list)
     acts: list[Act] = Field(default_factory=list)
+    # Sound-design cues for the DAW: cue name -> keywords. Paragraphs that mention a keyword are
+    # listed in cues.csv with their time inside each take (e.g. where to place a designed sound).
+    cues: dict[str, list[str]] = Field(default_factory=dict)
 
     def audios(self) -> list[tuple[int, Act, AudioPlan]]:
         """(act number, act, audio) for every audio, in order."""

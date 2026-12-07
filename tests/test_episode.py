@@ -82,3 +82,29 @@ def test_vesper_example_is_a_24_hour_plan():
     c = load_context(Path(__file__).resolve().parents[1] / "examples" / "vesper" / "vesper.yaml")
     assert len(c.episode.audios()) == 48 and c.segments_per_audio == 12 and c.planned_minutes == 24 * 60
     assert all(audio.ending for _, _, audio in c.episode.audios())
+    # Who Dorita is stays unknown: only the rule that forbids saying it may name a relationship.
+    story = " ".join([c.topic, c.setting, c.character.persona, c.character.speaking_style, *c.narrative_elements,
+                      *(r for r in c.rules if not r.startswith("Never say who Dorita is")),
+                      *(f"{a.title} {a.premise} {' '.join(a.elements)} {a.ending}" for _, _, a in c.episode.audios())])
+    for word in ("daughter", "Lena", "divorce", "wife", "gymnastics", "competition"):
+        assert word.lower() not in story.lower(), word
+    assert "never lands" in story
+
+
+def test_cues_csv_lists_paragraphs_to_design_sounds_for(ctx, tmp_path):
+    import csv
+
+    ctx = _episode(ctx)
+    ctx.episode.cues = {"sea": ["sea"], "nothing": ["zebra"]}
+    gen = ScriptGenerator(ctx, FakeLLM(), tmp_path)
+    segs = list(gen.generate(max_segments=4))
+    r = Renderer(ctx, get_backend(ctx), tmp_path)
+    r.render(segs)
+    r.export()
+    rows = list(csv.DictReader((tmp_path / "cues.csv").open()))
+    assert rows and {row["cue"] for row in rows} == {"sea"}
+    assert all("sea" in row["text"].lower() for row in rows)
+    assert {row["take"] for row in rows} <= {"audios/audio_01.wav", "audios/audio_02.wav"}
+    take2 = [row for row in rows if row["take"] == "audios/audio_02.wav"]
+    take2_len = sf.info(str(tmp_path / "audios" / "audio_02.wav")).duration
+    assert all(float(row["end_s"]) <= take2_len + 0.01 for row in take2)  # times are relative to the take
