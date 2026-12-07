@@ -22,7 +22,7 @@ los nueve días del vuelo. La biblia completa está en `docs/ventana_de_contexto
 | 5 | 010:05 | evento | El encendido hacia la Luna: seis minutos de empuje, el peso que vuelve, la Tierra que se aleja |
 | 6 | 013:40 | situación | Presenta a Tessera: lo que dice el folleto (repetidor para la cara oculta) y lo que no |
 | 7 | 019:20 | problema | P1 · El calefactor de Tessera consume más de lo documentado; Meridian: "dentro de márgenes" |
-| 8 | 026:00 | reflexión | Primera noche atado al saco: la cabina nunca está en silencio (ventiladores, bombas, relés) |
+| 8 | 026:00 | reflexión | Primer sueño atado al saco: los brazos flotan, durará menos de lo previsto |
 | **II. Travesía** ||||
 | 9 | 031:10 | obstáculo | La antena de alta ganancia tartamudea; la reapunta a mano |
 | 10 | 038:45 | situación | La rutina: comida en bolsas, agua que sale de las pilas de combustible, ejercicio con cintas |
