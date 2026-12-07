@@ -134,3 +134,13 @@ def test_wer_ignores_hesitations():
     from monologos.render.qa import word_error_rate
 
     assert word_error_rate("Engine off. We're on our way.", "Uh, engine off. Um... we're on our way.") == 0.0
+
+
+def test_expected_duration_counts_numbers_pauses_and_tags():
+    import numpy as np
+
+    from monologos.render.qa import QAConfig, check
+
+    text = "Translunar injection. Burn in ten. [clears throat] Three... two... one. Ignition."
+    res = check(np.full(24000 * 9, 0.1, dtype=np.float32), 24000, text, QAConfig())
+    assert res.expected_s > 5 and res.ok, res

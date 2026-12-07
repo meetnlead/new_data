@@ -60,8 +60,11 @@ def word_error_rate(reference: str, hypothesis: str) -> float:
 
 
 def check(audio: np.ndarray, sr: int, text: str, cfg: QAConfig) -> QAResult:
-    n_words = max(1, len(_words(text)))
-    expected = n_words / cfg.words_per_minute * 60
+    # Duration counts every spoken word (numbers too) plus the written pauses and non-verbal tags.
+    spoken = re.sub(r"\[[^\]]*\]|<[^>]*>", " ", text)
+    n_words = max(1, len(re.findall(r"[\w']+", spoken)))
+    expected = (n_words / cfg.words_per_minute * 60 + 0.5 * text.count("...")
+                + 0.8 * len(re.findall(r"\[[^\]]*\]", text)))
     duration = audio.size / sr if sr else 0.0
     res = QAResult(ok=True, duration_s=round(duration, 2), expected_s=round(expected, 2))
     # Very short lines have unreliable timing; give them slack.
