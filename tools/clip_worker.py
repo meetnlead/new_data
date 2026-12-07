@@ -45,7 +45,7 @@ def main() -> None:
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--poll", type=float, default=2.0)
-    ap.add_argument("--max-sentences", type=int, default=4,
+    ap.add_argument("--max-sentences", type=int, default=8,
                     help="sentences per Bark generation: a micro-clip under 200 characters reads as one breath")
     ap.add_argument("--start", type=int, default=1, help="ignore clips before this index (already approved)")
     ap.add_argument("--once", action="store_true", help="voice what is pending and exit")
