@@ -112,3 +112,19 @@ def test_rerender_skips_and_edits_invalidate_only_changed_chunks(ctx, tmp_path):
 def test_timecode():
     assert timecode(3661.5) == "01:01:01.500"
     assert timecode(0.25, ",") == "00:00:00,250"
+
+
+def test_bark_defaults_match_the_approved_configuration(ctx):
+    from monologos.tts.bark import BarkBackend, max_duration_s
+
+    bark = BarkBackend(ctx.character, {})
+    assert bark._models() == (False, True, True)  # full text model, small coarse/fine
+    assert bark.temperatures(Line("Help me.", "fear", 0.9)) == (0.7, 0.7, 0.5)
+    assert (bark.max_chars, bark.max_sentences) == (200, 2)
+    assert BarkBackend(ctx.character, {"small_models": True})._models() == (True, True, True)
+    assert BarkBackend(ctx.character, {"models": "full"})._models() == (False, False, False)
+    nudged = BarkBackend(ctx.character, {"emotion_temp": True}).temperatures(Line("Help me.", "fear", 0.9))
+    assert nudged[0] > 0.7
+    # 20 words ~ 9 s spoken: the cap leaves room for slow delivery but stops runaway babble.
+    assert 14 < max_duration_s(" ".join(["word"] * 20)) < 18
+    assert max_duration_s("Wait... wait.") > max_duration_s("Wait wait.")

@@ -58,13 +58,16 @@ Test rápido (`tools/quicktest_bark.py`): 3 muestras de ~25 s (melancolía, mied
 | `transformers` BarkModel **completo**, fp16, lote de 11 fragmentos | 1,3 | 4,2 GB | 0,06 / 0,43 / 0,09 |
 | `transformers` BarkModel **small**, fp16, lote de 11 fragmentos | **0,50** | **2,0 GB** | **0,02 / 0,11 / 0,04** |
 
-Conclusiones:
-- **Bark small en fp16 y por lotes es ~9,4× más rápido que Bark original** y más rápido que tiempo real en una T4, con solo 2 GB
-  de VRAM (caben varios procesos por GPU y se pueden usar las dos T4).
-- En los lotes con relleno (*padding*) la versión completa degradó la muestra de miedo: conviene agrupar fragmentos de largo
-  parecido y pasar la máscara de atención.
-- Bajar la temperatura semántica (0,5–0,6) no redujo las muletillas ("uh", "um") de la muestra de miedo: parecen venir del
-  texto entrecortado y de la voz, no del muestreo. Se mantiene 0,7.
+Conclusiones (decididas escuchando):
+- **Configuración elegida (por defecto en `--tts bark`): Bark original "mixto"**. Usa el modelo de texto completo, que lleva la
+  prosodia (pausas y entonación), y los modelos coarse/fine *small*, que solo aportan detalle acústico. Las temperaturas quedan
+  fijas en 0,7 / 0,7 / 0,5, con 2 frases por fragmento y un tope de duración por fragmento. Va a RTF ~2,5 con 3,5 GB: casi el
+  doble de rápido que Bark completo, sin pérdida audible.
+- La versión `transformers` en fp16 y por lotes es ~5× más rápida, pero **aplana las pausas y la entonación**: se pierde
+  naturalidad. Queda descartada para producción.
+- Bajar la temperatura (0,5–0,6) no mejoró nada. El tono calmo y melancólico de la voz `v2/en_speaker_6` funciona bien incluso
+  en pasajes de miedo.
+- Para ganar velocidad sin tocar la calidad queda repartir el render entre las dos T4: un proceso por GPU, ×2 de rendimiento.
 
 ## Uso rápido
 
@@ -145,7 +148,7 @@ Mira `examples/lighthouse.yaml`. Campos principales:
 
 | Motor | Licencia | Emoción | Notas |
 |---|---|---|---|
-| **Bark** | MIT | Muy expresivo pero impredecible | ~13 s por generación (se trocea en 2–3 frases); presets fijos, sin clonación. Opciones: `small_models`, `offload_cpu`, `text_temp`, `waveform_temp`, `continuity` (`preset`/`chain`), `emotion_cues` |
+| **Bark** | MIT | Muy expresivo pero impredecible | ~13 s por generación (se trocea en 2–3 frases); presets fijos, sin clonación. Opciones: `models` (`mixed` por defecto / `full` / `small`), `text_temp`, `coarse_temp`, `fine_temp`, `emotion_temp`, `max_duration`, `continuity` (`preset`/`chain`), `emotion_cues`, `offload_cpu` |
 | **Chatterbox** | MIT | Control explícito de exageración | Clona una voz desde 5–15 s de audio (`character.voice_ref`). Idea: clonar una voz de Bark para tener voz estable. Tiene modelo multilingüe (español) para más adelante. Añade una marca de agua inaudible (Perth) |
 | **Orpheus** | Código Apache; modelo derivado de Llama 3.2 (revisar licencia) | Etiquetas `<sigh>`, `<laugh>`… | Experimental: usa vLLM y en T4 necesita `dtype=half` |
 | **Kokoro** | Apache | Baja | Rápido en CPU: solo vista previa local |
