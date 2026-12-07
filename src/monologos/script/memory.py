@@ -43,9 +43,11 @@ class Memory:
         self.canon = self.canon[-self.max_canon :]
         self.recent = self.recent[folded:]
 
+    shown: int = 4  # paragraphs shown verbatim to the writer; more makes small models copy phrases
+
     def visible_recent(self, drift: float) -> list[str]:
         # The more the narrator drifts, the less of the recent past it "sees".
-        keep = max(2, round(self.window * (1.0 - 0.6 * drift)))
+        keep = max(2, round(min(self.window, self.shown) * (1.0 - 0.5 * drift)))
         return self.recent[-keep:]
 
     def to_prompt(self, drift: float) -> str:

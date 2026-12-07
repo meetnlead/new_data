@@ -27,6 +27,9 @@ class FakeLLM:
         self.calls += 1
         self.requests.append(messages)
         props = (schema or {}).get("properties", {})
+        if "beats" in props:
+            n = props["beats"].get("minItems", 3)
+            return json.dumps({"beats": [f"Beat {k + 1} of call {self.calls}: event number {k + 1}." for k in range(n)]})
         if "summary" in props:
             return json.dumps({"summary": f"Summary #{self.calls}: the keeper keeps talking.",
                                "new_facts": [f"fact {self.calls}"]})

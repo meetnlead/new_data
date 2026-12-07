@@ -1,3 +1,5 @@
+import json
+
 import soundfile as sf
 
 from monologos.context import Episode
@@ -35,13 +37,19 @@ def test_episode_plan_drives_segments_and_stops(ctx, tmp_path):
     assert [s.audio for s in segs] == [1, 1, 1, 2, 2, 2, 3, 3, 3]
     assert [s.act for s in segs] == [1, 1, 1, 1, 1, 1, 2, 2, 2]
     assert segs[0].stage == "frame" and segs[2].stage == "ending"
-    assert [s.focus for s in segs[:3]] == ["a wick", "a wick", "oil"]
+    # Each audio gets a beat outline first; every segment tells only its own beat.
+    outlines = json.loads((tmp_path / "outlines.json").read_text())
+    assert sorted(outlines) == ["1", "2", "3"] and all(len(b) == 3 for b in outlines.values())
+    assert [s.focus for s in segs[:3]] == outlines["1"]
 
     requests = [m[-1]["content"] for m in llm.requests if "Write segment" in m[-1]["content"]]
-    assert "first segment of a new audio" in requests[3] and "How this audio ends: Nobody is there." in requests[3]
-    assert "The flame steadies." in requests[3]  # previous audio's ending, for continuity
+    outline_reqs = [m[-1]["content"] for m in llm.requests if m[-1]["content"].startswith("Plan audio")]
+    assert len(outline_reqs) == 3 and "only in the last beat): Nobody is there." in outline_reqs[1]
+    assert f"THIS SEGMENT tells this, and only this, in depth and with concrete detail: {outlines['2'][0]}" in requests[3]
+    assert "Nobody is there" not in requests[3] and "Nobody is there" not in requests[4]  # ending kept for the end
+    assert "first segment of a new audio" in requests[3] and "The flame steadies." in requests[3]
+    assert outlines["2"][0] in requests[4] and "ALREADY TOLD" in requests[4]  # earlier beats listed as told
     assert "LAST segment" in requests[5] and "Nobody is there." in requests[5]
-    assert "Dominant register of this segment: operations" in requests[0]
     assert "Act 2: Calm" in llm.requests[0][0]["content"] and "never ends" not in llm.requests[0][0]["content"]
     assert "# Audio 02 (act 1)" in (tmp_path / "script.md").read_text()
 
@@ -108,3 +116,28 @@ def test_cues_csv_lists_paragraphs_to_design_sounds_for(ctx, tmp_path):
     take2 = [row for row in rows if row["take"] == "audios/audio_02.wav"]
     take2_len = sf.info(str(tmp_path / "audios" / "audio_02.wav")).duration
     assert all(float(row["end_s"]) <= take2_len + 0.01 for row in take2)  # times are relative to the take
+
+
+def test_retries_reject_short_segments_and_overused_words_are_flagged(ctx, tmp_path):
+    from monologos.llm.fake import FakeLLM as Base
+
+    class Short(Base):
+        def chat(self, messages, *, schema=None, temperature=None):
+            reply = json.loads(super().chat(messages, schema=schema, temperature=temperature))
+            if "paragraphs" in (schema or {}).get("properties", {}) and self.calls % 2:
+                reply["paragraphs"] = reply["paragraphs"][:1]  # odd calls come back far too short
+            self.temperatures = getattr(self, "temperatures", []) + [temperature]
+            return json.dumps(reply)
+
+    ctx.total_minutes = None
+    ctx.segment_words = 180  # the fake writes ~160 words; a truncated reply has ~40
+    llm = Short()
+    gen = ScriptGenerator(ctx, llm, tmp_path)
+    seg = gen.next_segment()
+    assert seg.words >= 135  # the short attempt was rejected
+    assert any("previous attempt had only" in m[-1]["content"] for m in llm.requests)
+    assert llm.temperatures[1] > llm.temperatures[0]  # the retry explores at a higher temperature
+
+    from monologos.script.models import Paragraph, Segment
+    gen.segments = [Segment(index=1, paragraphs=[Paragraph(text="The paper star glows. " * 9)])]
+    assert gen.overused_words(2)[:2] == ["paper", "star"] or set(gen.overused_words(2)[:2]) == {"paper", "star"}

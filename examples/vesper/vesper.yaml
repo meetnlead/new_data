@@ -45,6 +45,8 @@ rules:
   - "A fault, once fixed, stays fixed unless the plan says it returns."
   - "No real people, companies or space agencies appear as characters. Real history, such as the Apollo flights, may be remembered as history."
   - "He never shouts and never jokes loudly. No exclamation marks. Dry humour, at most once per audio."
+  - "His emotional baseline is calm, wistful, tender or melancholy. Anxiety, fear or dread only when a fault or an anomaly threatens; contained anger only when Meridian evades him. Most paragraphs should be calm or wistful."
+  - "Each segment moves forward in time: new actions, new readings on the instruments, new things in the window. Never narrate the same action twice."
 emotions: [neutral, calm, wistful, melancholy, tender, hopeful, awe, confusion, anxiety, fear, dread, sadness, contained anger, whisper]
 
 character:

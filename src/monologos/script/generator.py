@@ -19,6 +19,10 @@ from .models import Paragraph, Segment, append_segment, dump_json, read_script, 
 log = logging.getLogger(__name__)
 
 _TAG_RE = re.compile(r"\s*(\[[^\]]{1,30}\]|\*[^*]{1,40}\*|<[^>]{1,20}>)\s*")
+_STOPWORDS = set("""the and that this with from have there their what when which while were been into your
+about would could should still just like then them they than only over very more some will even back here
+again because through before after where every those these other being down each such much also around
+dorita""".split())
 _ACTION_WORDS = re.compile(r"sigh|laugh|chuckle|gasp|breath|pause|cough|whisper|sob|groan|silence|clears", re.I)
 
 
@@ -68,10 +72,13 @@ class ScriptGenerator:
         self.out_dir = Path(out_dir)
         self.script_path = self.out_dir / "script.jsonl"
         self.state_path = self.out_dir / "script_state.json"
+        self.outline_path = self.out_dir / "outlines.json"  # one beat list per audio; hand-editable
         self.repeat_threshold = repeat_threshold
         self.max_attempts = max_attempts
         self.segments: list[Segment] = read_script(self.script_path)
         self.memory = self._load_memory()
+        self.outlines: dict[str, list[str]] = (
+            json.loads(self.outline_path.read_text(encoding="utf-8")) if self.outline_path.exists() else {})
 
     # ---- state -------------------------------------------------------------------------------
     def _load_memory(self) -> Memory:
@@ -120,9 +127,57 @@ class ScriptGenerator:
         if ep.arc and pos == spa - 1:
             stage = ep.arc[-1]  # the last segment always carries the ending
         register = ep.registers[(index - 1) % len(ep.registers)] if ep.registers else ""
+        beats = self.outlines.get(str(a_idx + 1), [])
+        beat = beats[pos] if pos < len(beats) else ""
+        if beat:
+            register = ""  # the outline already chose the register of each beat
         return prompts.PlanPosition(act_no=act_no, act=act, audio_no=a_idx + 1, total_audios=len(audios), audio=audio,
                                     previous=audios[a_idx - 1][2] if a_idx else None, segment_no=pos + 1,
-                                    segments=spa, stage=stage, register=register)
+                                    segments=spa, stage=stage, register=register, beat=beat,
+                                    covered=tuple(beats[:pos]), next_beat=beats[pos + 1] if pos + 1 < len(beats) else "")
+
+    def ensure_outline(self, index: int) -> None:
+        """Ask the LLM for the beat sheet of the audio that segment `index` opens, once per audio."""
+        plan = self.plan_position(index)
+        if plan is None or len(self.outlines.get(str(plan.audio_no), [])) == plan.segments:
+            return
+        messages = [{"role": "system", "content": prompts.system_prompt(self.ctx)},
+                    {"role": "user", "content": prompts.outline_request(self.ctx, plan, self.memory)}]
+        beats: list[str] = []
+        for attempt in range(self.max_attempts):
+            try:
+                data = parse_json(self.llm.chat(messages, schema=prompts.outline_schema(plan.segments),
+                                                temperature=self.ctx.llm.temperature))
+                beats = [clean_text(str(b), False) for b in data.get("beats", []) if str(b).strip()]
+            except (LLMError, ValueError, TypeError, AttributeError) as exc:
+                log.warning("outline for audio %d attempt %d failed (%s)", plan.audio_no, attempt + 1, exc)
+                continue
+            if len(beats) >= plan.segments:
+                break
+            log.warning("outline for audio %d has %d beats, need %d", plan.audio_no, len(beats), plan.segments)
+        if len(beats) < plan.segments:
+            log.warning("no usable outline for audio %d; segments will follow the arc stages only", plan.audio_no)
+            return
+        self.outlines[str(plan.audio_no)] = beats[: plan.segments]
+        dump_json(self.outline_path, self.outlines)
+        log.info("outline for audio %d:\n%s", plan.audio_no,
+                 "\n".join(f"  {i + 1}. {b}" for i, b in enumerate(self.outlines[str(plan.audio_no)])))
+
+    def overused_words(self, index: int, limit: int = 8, top: int = 6) -> list[str]:
+        """Content words repeated too often in the current audio (or recent segments without a plan)."""
+        plan = self.plan_position(index)
+        if plan:
+            segs = [s for s in self.segments if s.audio == plan.audio_no]
+        else:
+            segs = self.segments[-6:]
+        counts: dict[str, int] = {}
+        for seg in segs:
+            for p in seg.paragraphs:
+                for w in re.findall(r"[a-z']{4,}", p.text.lower()):
+                    if w not in _STOPWORDS:
+                        counts[w] = counts.get(w, 0) + 1
+        ranked = sorted((c, w) for w, c in counts.items() if c >= limit)
+        return [w for _, w in reversed(ranked)][:top]
 
     # ---- generation --------------------------------------------------------------------------
     def _focus_for(self, index: int) -> str:
@@ -135,16 +190,20 @@ class ScriptGenerator:
 
     def _ask_segment(self, index: int, drift: float, focus: str) -> Segment:
         schema = prompts.segment_schema(self.ctx)
-        temperature = min(1.3, self.ctx.llm.temperature + 0.4 * drift)
-        avoid = ""
+        base_temperature = min(1.3, self.ctx.llm.temperature + 0.4 * drift)
+        avoid, too_short = "", 0
         last_error: Exception | None = None
-        best: Segment | None = None
+        candidates: list[tuple[int, int, Segment]] = []  # (problems, -words, segment)
+        overused = self.overused_words(index)
+        plan = self.plan_position(index)
+        min_words = round(self.ctx.segment_words * 0.75)
         for attempt in range(self.max_attempts):
+            temperature = min(1.3, base_temperature + 0.15 * attempt)  # retries explore further
             messages = [
                 {"role": "system", "content": prompts.system_prompt(self.ctx)},
                 {"role": "user", "content": prompts.segment_request(
-                    self.ctx, self.memory, index=index, drift=drift, focus=focus, avoid=avoid,
-                    plan=self.plan_position(index))},
+                    self.ctx, self.memory, index=index, drift=drift, focus=focus, avoid=avoid, plan=plan,
+                    overused=overused, too_short=too_short)},
             ]
             try:
                 data = parse_json(self.llm.chat(messages, schema=schema, temperature=temperature))
@@ -153,14 +212,19 @@ class ScriptGenerator:
                 last_error = exc
                 log.warning("segment %d attempt %d: bad reply (%s)", index, attempt + 1, exc)
                 continue
-            best = seg
             repeated = self._repeated_text(seg)
-            if repeated is None:
+            short = seg.words < min_words
+            candidates.append((int(repeated is not None) + int(short), -seg.words, seg))
+            if repeated is None and not short:
                 return seg
-            avoid = repeated[:200]
-            log.info("segment %d attempt %d repeats earlier text; retrying", index, attempt + 1)
-        if best is not None:  # accept the repetition rather than stall an endless run
-            return best
+            if repeated is not None:
+                avoid = repeated[:200]
+                log.info("segment %d attempt %d repeats earlier text; retrying", index, attempt + 1)
+            if short:
+                too_short = seg.words
+                log.info("segment %d attempt %d too short (%d words); retrying", index, attempt + 1, seg.words)
+        if candidates:  # accept the least bad attempt rather than stall an endless run
+            return min(candidates, key=lambda c: (c[0], c[1]))[2]
         raise LLMError(f"could not get a valid segment {index}: {last_error}")
 
     def _to_segment(self, data: dict, index: int, drift: float, focus: str) -> Segment:
@@ -179,6 +243,8 @@ class ScriptGenerator:
         if not paragraphs:
             raise ValueError("no usable paragraphs in reply")
         plan = self.plan_position(index)
+        if plan and plan.beat:
+            focus = plan.beat
         return Segment(index=index, beat=str(data.get("beat", "")).strip(), focus=focus, drift=drift,
                        act=plan.act_no if plan else 0, audio=plan.audio_no if plan else 0,
                        stage=plan.stage.split(":")[0] if plan else "", paragraphs=paragraphs)
@@ -208,6 +274,7 @@ class ScriptGenerator:
 
     def next_segment(self) -> Segment:
         index = len(self.segments) + 1
+        self.ensure_outline(index)
         drift = self.ctx.drift_at(self.minutes_written)
         seg = self._ask_segment(index, drift, self._focus_for(index))
         append_segment(self.script_path, seg)

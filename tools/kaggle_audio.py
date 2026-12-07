@@ -94,11 +94,15 @@ run(f"{sys.executable} -m monologos.cli -v script {CTX} --out {OUT} --llm-model 
 print(f"script written in {time.time()-t:.0f}s")
 ollama.terminate()  # free GPU 0 for the voice
 time.sleep(5)
-warm.wait()
-print((LOGS / "bark_warmup.log").read_text()[-1500:])
+if "warm" in globals():
+    warm.wait()
+    print((LOGS / "bark_warmup.log").read_text()[-1500:])
 lines = [json.loads(l) for l in (OUT / "script.jsonl").read_text().splitlines() if l.strip()]
 print(f"{len(lines)} segments, {sum(len(p['text'].split()) for s in lines for p in s['paragraphs'])} words")
 print((OUT / "script.md").read_text()[:3000])
+(WORK / "summary.json").write_text(json.dumps({"audio": AUDIO, "segments": len(lines), "words": [
+    sum(len(p["text"].split()) for p in s["paragraphs"]) for s in lines],
+    "wall_minutes": round((time.time() - T0) / 60, 1)}, indent=2))
 '''
 
 RENDER = r'''
@@ -146,7 +150,7 @@ print(json.dumps(summary, indent=2))
 '''
 
 
-def build(audio: int, branch: str, context: str, model: str, segments: int | None) -> dict:
+def build(audio: int, branch: str, context: str, model: str, segments: int | None, script_only: bool = False) -> dict:
     cfg = f'''
 AUDIO = {audio}
 BRANCH = "{branch}"
@@ -156,8 +160,12 @@ LLM_MODEL = "{model}"
 SEGMENTS = {segments if segments else 12}  # one 30-minute audio = 12 segments of ~350 words
 MAX_RENDER_HOURS = 6
 '''
-    cells = [md(f"# monologos · audio {audio:02d} de punta a punta (guion con Ollama + voz con Bark, 2 × T4)"),
-             code(cfg), code(SETUP), code(BARK_WARMUP), code(OLLAMA), code(SCRIPT), code(RENDER), code(FINISH)]
+    if script_only:  # cheap iteration on the writing: ~15 GPU minutes, no voice
+        cells = [md(f"# monologos · guion del audio {audio:02d} (solo texto, Ollama)"),
+                 code(cfg), code(SETUP), code(OLLAMA), code(SCRIPT)]
+    else:
+        cells = [md(f"# monologos · audio {audio:02d} de punta a punta (guion con Ollama + voz con Bark, 2 × T4)"),
+                 code(cfg), code(SETUP), code(BARK_WARMUP), code(OLLAMA), code(SCRIPT), code(RENDER), code(FINISH)]
     for c in cells:
         if c["cell_type"] == "code":
             ast.parse(c["source"])
@@ -176,11 +184,12 @@ def main() -> None:
     ap.add_argument("--segments", type=int)
     ap.add_argument("--user", default="b1lerfile")
     ap.add_argument("--slug", default="monologos-audio")
+    ap.add_argument("--script-only", action="store_true", help="write the script without voicing it")
     # December 2026: runs pushed with machineShape "NvidiaTeslaT4" sat in a queue that never moved, while
     # "NvidiaTeslaP100" was assigned two T4s at once. Kaggle maps the name to whatever GPU pool it serves.
     ap.add_argument("--machine", default="NvidiaTeslaP100")
     args = ap.parse_args()
-    nb = build(args.audio, args.branch, args.context, args.model, args.segments)
+    nb = build(args.audio, args.branch, args.context, args.model, args.segments, args.script_only)
     body = {"slug": f"{args.user}/{args.slug}", "newTitle": args.slug, "text": json.dumps(nb), "language": "python",
             "kernelType": "notebook", "isPrivate": True, "enableGpu": True, "enableTpu": False,
             "enableInternet": True, "machineShape": args.machine, "datasetDataSources": [],
