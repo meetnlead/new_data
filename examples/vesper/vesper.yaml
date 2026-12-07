@@ -1,0 +1,334 @@
+# "Ventana de contexto" — episode 1: the Vesper logs.
+# A solo pilot records, over the radio, everything about his flight for his daughter Dorita.
+# 6 acts x 8 audios x 30 min = 24 h. Each audio is a complete arc; together they tell one story.
+# The creative bible (Spanish) is docs/ventana_de_contexto.md. Edit the plan below freely:
+# the generator follows it audio by audio.
+
+title: "Dear Dorita: The Vesper Logs"
+topic: >
+  A solo pilot flies a small capsule around the Moon to release a satellite on a precise trajectory before
+  returning to Earth. He records the whole voyage for his nine-year-old daughter, Dorita, as if she were
+  sitting next to him: his tasks, the manoeuvres, the faults and the fixes, the lunar surface, the sunsets,
+  his loneliness and wonder, and his growing certainty that he has not been told the real purpose of the mission.
+setting: >
+  The year 2026. The capsule Vesper: one seat, a small window, a radio log, a cabin of fans, pumps and relays.
+  Its payload is a satellite called Tessera, officially a communications relay for the far side of the Moon.
+  Mission control answers to the call sign Meridian. The flight lasts nine days: launch, three days of coast,
+  lunar orbit with a survey of the surface, one last full revolution, the release of Tessera behind the Moon,
+  and the return home. The success of the flight is meant to be a giant step for the space programme.
+narrative_elements:
+  - "Dorita's crayon drawing of the Moon, taped to the instrument panel"
+  - "the payload Tessera: a sealed bay, an encrypted downlink, a status light that matches no specification"
+  - "the radio silence behind the Moon, forty-five minutes of every orbit with no contact with Earth"
+  - "a descending whistle in the headset during loss of signal, repeating every forty-seven seconds"
+  - "radar returns where nothing should be"
+  - "Meridian's polite, procedural answers that never answer"
+  - "Lena, Dorita's mother: the marriage the missions wore away"
+  - "the count of hours left before he is home"
+
+tone: >
+  Like the inner voice of a disciplined astronaut in a contemplative science-fiction film: serious, measured,
+  low, regulated, focused, analytical, technical, quietly melancholic. Self-observing: he notices his own pulse
+  and breathing and reports them. Awe held in check by procedure. Undercurrents of memory, of what is real and
+  of institutions that keep secrets, as in neo-noir science fiction.
+rules:
+  - "He speaks into the radio log to Dorita as if she were in the cabin. Sometimes he imagines her questions and answers them. She cannot hear him live; the log will reach her later."
+  - "Alternate within every audio between operations, observations, feelings, faults with their fixes, the mission's purpose and anomalies. Technical passages are explained to Dorita in simple, exact words."
+  - "Use real physics and lunar science: Earth to Moon about three hundred and eighty-four thousand kilometres; radio delay about one point three seconds; low lunar orbit about one hundred kilometres high, a little under two hours per revolution; sunlit surface around one hundred and twenty degrees, night side around minus one hundred and seventy; grey highlands of anorthosite, dark basalt seas; water ice in permanently shadowed craters at the south pole; mass concentrations that pull low orbits out of shape; no air, so shadows are razor sharp and the sky is black."
+  - "Say every number, unit and term in words. Never use acronyms or abbreviations: say loss of signal, mission elapsed time, high gain antenna."
+  - "Never explain the whistle, the lights or the true purpose of Tessera. Clues accumulate; the truth stays out of reach. No aliens are ever seen. Meridian never confirms anything."
+  - "A fault, once fixed, stays fixed unless the plan says it returns."
+  - "No real people, companies or space agencies appear as characters. Real history, such as the Apollo flights, may be remembered as history."
+  - "He never shouts and never jokes loudly. No exclamation marks. Dry humour, at most once per audio."
+emotions: [neutral, calm, wistful, melancholy, tender, hopeful, awe, confusion, anxiety, fear, dread, sadness, contained anger, whisper]
+
+character:
+  name: "Daniel Arce"
+  persona: >
+    Forty-three years old, test pilot turned astronaut, the only crew member of Vesper. Precise, controlled,
+    trained to keep his heart rate low and his reports clean. Divorced from Lena; his daughter Dorita, nine, does
+    gymnastics, draws the Moon in crayons and asked him at breakfast if the Moon is cold. He chose the missions
+    over his marriage and wonders whether he is about to choose them over the truth. Loyal to the programme by
+    training, distrustful by instinct: he believes he has not been told the real objective of this flight.
+  speaking_style: >
+    Present tense, short declarative sentences, long silences implied by full stops. Technical vocabulary used
+    with care and then translated for Dorita. Calls her Dorita, sometimes kiddo. States mission elapsed time
+    naturally at the start of some passages, never as a formula.
+  voice: "v2/en_speaker_6"
+
+language: en
+segment_words: 350           # ~2.5 min per segment; 12 segments per 30-minute audio
+total_minutes: null          # the episode plan decides the length (48 audios x 30 min = 24 h)
+words_per_minute: 140
+
+drift:                       # fatigue and isolation, not madness: lucid throughout, frayed at the end
+  start: 0.0
+  end: 0.35
+  instructions:
+    - "He is lucid, precise and rested."
+    - "Fatigue and isolation show: shorter sentences, longer silences, small slips that he notices and corrects, his mind returning to the whistle and to Dorita. Facts stay consistent."
+    - "He is worn: he sometimes speaks as if Dorita had answered, loses track of the hour and checks it again. Still competent at every procedure."
+    - "He is at the edge of exhaustion, yet every procedure is still done right."
+
+pauses:
+  sentence_ms: 350
+  paragraph_ms: 1300
+  segment_ms: 2500
+
+nonverbal: false
+
+llm:
+  provider: ollama
+  model: "qwen2.5:7b-instruct"
+  base_url: "http://localhost:11434"
+  temperature: 0.75
+
+tts:
+  backend: bark              # defaults = the configuration chosen by ear (mixed models, fixed temperatures)
+  options:
+    continuity: preset
+
+audio:
+  sample_rate: 48000
+  bit_depth: 24
+  target_lufs: -19
+  peak_dbfs: -1
+
+seed: 2026
+
+episode:
+  premise: >
+    A man who obeys without knowing why can stay human only by telling the truth to someone he loves.
+    Daniel completes the mission, but the story is about what he decides to tell Dorita.
+  audio_minutes: 30
+  registers:
+    - "operations: a procedure step by step, with callouts and numbers, explained to Dorita"
+    - "feelings: missing home, loneliness, memories of Dorita, guilt, tenderness"
+    - "observation: what the window and the instruments show; the physics and chemistry of the Moon, the light, the Earth"
+    - "fault and fix: something fails, how he diagnoses it and the solution he applies"
+    - "routine: the body without weight, food, sleep, exercise, the count of hours left"
+    - "the mission's purpose: the payload, Meridian's evasions, what he suspects and why"
+    - "adventure: the scale and beauty of it, awe held in check by discipline"
+    - "anomalies: strange lights, strange sounds, traces on the radar, told with restraint"
+  acts:
+    - title: "Ascent"
+      mission_time: "mission elapsed time zero to twenty-eight hours"
+      summary: "From Earth orbit to the burn toward the Moon. Routines settle in; the first small doubts appear."
+      audios:
+        - title: "Shaking Hands with Gravity"
+          premise: "Hours after launch, in Earth orbit, he runs the post-insertion checks while the memory of the launch vibrations is still in his bones."
+          elements: ["the launch remembered as a body sensation", "post-insertion checklist", "Dorita's drawing taped to the panel"]
+          ending: "The drawing comes loose in zero gravity and drifts; he catches it and tapes it down again."
+        - title: "Sixteen Sunrises"
+          premise: "Parking orbit: a sunrise every ninety minutes. Systems checkout, and the high gain antenna stutters once on its gimbal."
+          elements: ["orbital sunrise explained", "the antenna's stutter, logged as minor", "the night side of Earth"]
+          ending: "He watches the lights of his home city pass below and does the arithmetic of how far away Dorita is asleep."
+        - title: "The Burn"
+          premise: "The translunar injection: five minutes and forty seconds of engine. He explains to Dorita what changing velocity means."
+          elements: ["countdown and callouts", "what delta v means, in simple words", "engine shutdown"]
+          ending: "Earth begins to shrink in the window. Now, he tells her, we are falling toward the Moon."
+        - title: "Cargo"
+          premise: "The spent stage drifts away. He inspects Tessera on the bay camera. Its heater draws more power than the documents allow."
+          elements: ["stage separation", "Tessera seen on camera", "the power figure that does not match"]
+          ending: "He writes the number down by hand and decides not to mention it to Meridian yet."
+        - title: "One Hundred Thousand Kilometres"
+          premise: "Earth whole in the window. A procedural call with Meridian. The memory of the last breakfast, when Dorita asked if the Moon is cold."
+          elements: ["the radio delay becoming noticeable", "the last breakfast at home", "the real temperatures of the Moon"]
+          ending: "He answers her question properly: it is both burning and freezing, depending on where the sun is."
+        - title: "Sleep Period"
+          premise: "First sleep in the capsule, among fans, pumps and clicks. A caution alarm wakes him: the carbon dioxide scrubber."
+          elements: ["the sounds of the ship", "a dream of home", "swapping the scrubber canister"]
+          ending: "The alarm is silent, the air is clean, and he cannot sleep again; he counts the hours left."
+        - title: "The Conversation"
+          premise: "A scheduled talk with the flight psychologist. He gives the right answers. To Dorita he tells what he left out."
+          elements: ["the questions and the controlled answers", "what he did not say", "his pulse measured aloud"]
+          ending: "Sixty-one beats a minute, steady. He admits he is good at lying with his body."
+        - title: "Midcourse"
+          premise: "The first course correction. The star tracker is blinded by sunlight and he takes a manual star sighting."
+          elements: ["why stars are used to navigate", "the manual sighting", "the correction burn"]
+          ending: "For nine seconds the radar shows a return where nothing should be. He logs it as sensor noise."
+
+    - title: "The Crossing"
+      mission_time: "twenty-eight to ninety-six hours"
+      summary: "Three days of coast. The Moon grows, the Earth shrinks, and the payload begins to behave on its own schedule."
+      audios:
+        - title: "Rotisserie"
+          premise: "The slow thermal roll that keeps the ship evenly heated. Sun and shadow sweep the cabin; he reads the radiation dosimeter."
+          elements: ["the thermal roll explained", "radiation in deep space", "the Moon growing in the window"]
+          ending: "For the first time the Moon looks bigger than the Earth."
+        - title: "Bones"
+          premise: "Exercise with elastic cords. What weightlessness does to muscles and bones. Dorita's gymnastics competition, which he will miss."
+          elements: ["the exercise routine", "bone loss explained", "a message recorded for her competition day"]
+          ending: "He records the message and saves it to be sent on the morning of her competition."
+        - title: "Redacted"
+          premise: "Reviewing the release checklist, he finds steps marked for the payload team only, not for crew. Meridian deflects his question."
+          elements: ["the redacted steps", "Meridian's polite non-answer", "the step numbers"]
+          ending: "He reads the missing step numbers aloud, slowly, like a code he intends to break."
+        - title: "Water"
+          premise: "Bubbles in the drinking water from the fuel cells. He fixes it with a spinning bag and explains the chemistry to Dorita."
+          elements: ["how fuel cells make water", "the gas bubbles problem", "the spin fix"]
+          ending: "He drinks. It tastes of metal, and somehow of home."
+        - title: "Ghost Track"
+          premise: "The radar ghost returns and paces the ship for four minutes at constant range. Meridian calls it a known artifact."
+          elements: ["the troubleshooting steps", "the constant range", "Meridian's explanation"]
+          ending: "The trace vanishes at the exact moment he finishes saying the word artifact."
+        - title: "Lena"
+          premise: "The marriage that the missions wore away. A voice message from Dorita arrives; he retells it, since the log cannot play it."
+          elements: ["how he met Lena", "the last argument", "Dorita's message, retold"]
+          ending: "He promises to explain everything when he is back, including what he does not understand."
+        - title: "The Balance Point"
+          premise: "Crossing into the region where the Moon's pull beats the Earth's. He explains the physics with things from her school bag."
+          elements: ["spheres of influence in simple words", "the speed dropping and starting to rise again", "the view of both worlds"]
+          ending: "From now on, Dorita, it is the Moon that is pulling me."
+        - title: "The Payload Wakes"
+          premise: "Tessera runs a self-test on its own timetable. Its downlink is encrypted and routed to an address he does not recognise."
+          elements: ["the unscheduled self-test", "the encrypted stream", "the unknown destination"]
+          ending: "Tessera's status light turns from amber to a green he has never seen on any specification sheet."
+
+    - title: "The Far Side"
+      mission_time: "ninety-six to one hundred and twelve hours"
+      summary: "Arrival and lunar orbit insertion behind the Moon, alone. The first survey passes, and the first whistle."
+      audios:
+        - title: "Approach"
+          premise: "The Moon fills the window. Preparing for the orbit insertion burn, which must happen behind the Moon, without contact."
+          elements: ["the approach geometry", "the burn plan", "the last call before loss of signal"]
+          ending: "Meridian's last words before the silence; he answers, see you on the other side."
+        - title: "Loss of Signal"
+          premise: "The insertion burn, alone, in total radio silence over the dark far side. No Earth in the sky."
+          elements: ["the silence of the radio", "the burn", "darkness without Earth"]
+          ending: "Orbit achieved. For forty-five minutes he is the most alone human being alive."
+        - title: "Earthrise"
+          premise: "Contact returns, and with it the first Earthrise over the lunar horizon."
+          elements: ["reacquisition of signal", "the Earth rising", "what Earthrise meant to the Apollo crews, as history"]
+          ending: "He holds Dorita's drawing against the window, next to the real Earth."
+        - title: "Highlands and Seas"
+          premise: "The first survey pass: grey highlands, dark basalt seas, crater counting as a way to read the age of a surface."
+          elements: ["anorthosite and basalt", "counting craters to tell age", "the survey camera"]
+          ending: "He finds a crater shaped like a thumbprint and names it after Dorita, unofficially."
+        - title: "Terminator"
+          premise: "Crossing the line between day and night. Temperatures swing, shadows stretch, a sunset every two hours."
+          elements: ["the terminator line", "temperature swings", "shadows with no air to soften them"]
+          ending: "A lunar sunset described in exact detail: no colours, only a hard edge of light leaving the ship."
+        - title: "Whistling"
+          premise: "During loss of signal, a descending whistle in the headset. He remembers that Apollo crews once reported something similar. He tests it."
+          elements: ["the first whistle", "the Apollo report remembered as history", "switching channels; the sound persists"]
+          ending: "He records forty-seven seconds of it before it stops."
+        - title: "Mascons"
+          premise: "The orbit decays faster than predicted: hidden mass concentrations under the surface pull at the ship. A trim burn."
+          elements: ["mascons explained", "the orbit going out of shape", "the trim burn"]
+          ending: "The orbit is stable again, but the pull he measured matches no published gravity map."
+        - title: "Report"
+          premise: "He reports the whistle to Meridian and waits for the answer."
+          elements: ["how he words the report", "the wait", "the answer: copy, log it"]
+          ending: "He realises the pause before the answer lasted eleven seconds, not one point three."
+
+    - title: "Survey"
+      mission_time: "one hundred and twelve to one hundred and fifty hours"
+      summary: "Orbit after orbit of survey work. Faults pile up, and the clues begin to point to one place."
+      audios:
+        - title: "Eternal Shadow"
+          premise: "Passes over the south pole: craters whose floors have not seen sunlight for billions of years, and the ice inside them."
+          elements: ["permanently shadowed craters", "water ice and volatiles", "the coldest places in the solar system"]
+          ending: "A glint inside a shadowed crater, where no light should ever reach."
+        - title: "Antenna"
+          premise: "The high gain antenna gimbal fails for good. No spacewalk is possible. He works around it with the low-rate antenna."
+          elements: ["the failure", "the diagnosis", "the workaround"]
+          ending: "From now on there is no video home. Only his voice."
+        - title: "Cold Bay"
+          premise: "The payload bay thermometers read colder than shadow should allow. He cross-checks against physics."
+          elements: ["the impossible readings", "his reasoning, step by step", "what instruments need to be that cold"]
+          ending: "He concludes Tessera is actively cooling something, the way instruments that listen are cooled."
+        - title: "Dorita's Questions"
+          premise: "A gentle audio: he answers the questions she would ask. Why the sky is black, how high he could jump, what Moon dust smells like."
+          elements: ["the black sky", "jumping on the Moon", "the smell of dust that Apollo astronauts compared to spent gunpowder"]
+          ending: "She would ask if he is scared. He answers honestly: yes."
+        - title: "The Great Basin"
+          premise: "The South Pole Aitken basin: the oldest and deepest impact on the Moon, where the deep interior may show through."
+          elements: ["the scale of the basin", "what the impact did", "how small human things are"]
+          ending: "He thinks of how small the whole mission is, and how much it matters to him anyway."
+        - title: "Clock"
+          premise: "The onboard clock drifts three tenths of a second from the ground clock. Navigation depends on it. He resynchronises."
+          elements: ["why time matters to navigation", "the drift", "the resync"]
+          ending: "But the drift only happens behind the Moon, always over the same band of longitude."
+        - title: "Daedalus"
+          premise: "A pass over Daedalus crater, on the far side, the most radio-quiet place near Earth, where astronomers dream of listening to the universe."
+          elements: ["why Daedalus is radio quiet", "the whistle at its loudest", "his map of the anomalies"]
+          ending: "He overlays the radar ghosts and the whistles on his map. All of them cluster above Daedalus."
+        - title: "Night Shift"
+          premise: "Insomnia and fatigue. He catches himself skipping a checklist step and goes back."
+          elements: ["what fatigue does to a pilot", "the skipped step", "discipline as a way to stay himself"]
+          ending: "He decides the release must be done right, whatever it is for."
+
+    - title: "The Orbit"
+      mission_time: "one hundred and fifty to one hundred and sixty-eight hours"
+      summary: "The final revolution and the release of Tessera behind the Moon. The mission succeeds; the question remains."
+      audios:
+        - title: "Go for Release"
+          premise: "Meridian confirms: one final revolution, then release. The target vector arrives."
+          elements: ["the go call", "the target vector uplinked", "his first look at the numbers"]
+          ending: "The vector does not point where the documents say Tessera is going."
+        - title: "The Vector"
+          premise: "He works the numbers by hand: a low orbit above Daedalus, not the published relay orbit. He asks Meridian directly."
+          elements: ["the calculation by hand", "the direct question", "Meridian: trajectory per payload team, you are go"]
+          ending: "He says copy, then switches off the voice loop for a minute to speak only to Dorita."
+        - title: "Three Choices"
+          premise: "He weighs his options: release as ordered, release to the published orbit, or refuse. The programme, the race, his return, his daughter."
+          elements: ["release as ordered", "release to the published orbit", "refuse, and what it would cost"]
+          ending: "He chooses nothing yet. One revolution left."
+        - title: "Last Revolution"
+          premise: "The final orbit begins. Rituals, checklists, a quiet beauty."
+          elements: ["the ritual of the final checks", "the surface sliding by", "his breathing"]
+          ending: "The last Earthset before the release."
+        - title: "Behind the Moon"
+          premise: "Loss of signal. The release window falls inside the silence. The whistle returns, steady now."
+          elements: ["the silence", "the steady whistle", "arming the release"]
+          ending: "He arms the ejection system."
+        - title: "Release"
+          premise: "Springs, separation, and then Tessera fires its own thrusters and takes the Daedalus vector by itself."
+          elements: ["the separation", "Tessera's own manoeuvre", "whether his choice ever mattered"]
+          ending: "Tessera turns its dish down toward the surface, not toward Earth."
+        - title: "Silence"
+          premise: "The whistle stops completely. The radar is clean. The absence frightens him more than the sound did."
+          elements: ["the absence of the whistle", "the clean radar", "signal returns"]
+          ending: "Meridian: nice work, Vesper. He does not tell them the whistle has stopped."
+        - title: "Lighter"
+          premise: "The ship, lighter, handles differently. A trim. A strange sense of loss, and thoughts on obedience."
+          elements: ["the ship's new handling", "what he gave away", "obedience and loyalty"]
+          ending: "Looking back, he sees Tessera's green light blinking once every forty-seven seconds."
+
+    - title: "Return"
+      mission_time: "one hundred and sixty-eight to two hundred and twelve hours"
+      summary: "The way home, with a damaged ship and an undecided story. The landing ends the voyage, not the question."
+      audios:
+        - title: "Leaving"
+          premise: "The burn that sends him home, behind the Moon, during his last loss of signal."
+          elements: ["the return burn", "the Moon falling away", "the last view of the far side"]
+          ending: "The last view of Daedalus, getting smaller."
+        - title: "Leak"
+          premise: "A thruster cluster leaks propellant. The budget shrinks and the entry corridor has to be replanned."
+          elements: ["detecting the leak", "isolating the cluster", "replanning the entry"]
+          ending: "The margin is thin, but it is positive."
+        - title: "The Report"
+          premise: "He drafts his official mission report and decides what goes in it, and what he will tell only Dorita."
+          elements: ["the official language", "what he leaves out", "what he keeps for her"]
+          ending: "He deletes a sentence, then puts it back."
+        - title: "Lights"
+          premise: "A point of light paces the capsule for an hour on the way home, then turns back toward the Moon."
+          elements: ["the light appears", "his attempts to explain it", "it turns away"]
+          ending: "He does not report it."
+        - title: "Heat Shield"
+          premise: "A sensor reports a heat shield anomaly. He works out whether it is the shield or the sensor, and holds his fear with procedure."
+          elements: ["the warning", "the diagnosis", "trusting physics over an instrument"]
+          ending: "He trusts the physics over the sensor, and says so out loud."
+        - title: "Home, Growing"
+          premise: "The Earth is large again. Today is Dorita's competition, and he imagines it moment by moment."
+          elements: ["the Earth growing", "the competition imagined", "the message he recorded days ago being played"]
+          ending: "Meridian patches a message through: Dorita won second place."
+        - title: "Entry"
+          premise: "Entry into the atmosphere at eleven kilometres per second: the skip, the plasma, the blackout, told as it happens."
+          elements: ["entry interface", "the plasma outside the window", "the radio blackout"]
+          ending: "In the static of the blackout, for one second, the descending whistle."
+        - title: "Splashdown"
+          premise: "Parachutes, the ocean, waiting for recovery. His last log for Dorita: what he saw, what he believes, what he does not know."
+          elements: ["the parachutes", "the swell of the ocean", "what he will tell her in person"]
+          ending: "The Moon rises over the ocean, and he knows he will never look at it the same way again."

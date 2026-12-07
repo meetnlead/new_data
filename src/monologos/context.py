@@ -55,6 +55,8 @@ class Drift(BaseModel):
     start: float = Field(0.0, ge=0.0, le=1.0)
     end: float = Field(0.0, ge=0.0, le=1.0)
     over_minutes: float | None = Field(None, gt=0)
+    # Optional story-specific wording for the four drift levels (<0.2, <0.5, <0.8, >=0.8).
+    instructions: list[str] = Field(default_factory=list, max_length=4)
 
 
 class Pauses(BaseModel):
@@ -85,6 +87,49 @@ class AudioSettings(BaseModel):
     peak_dbfs: float = -1.0
 
 
+class AudioPlan(BaseModel):
+    """One finished audio of the episode: a self-contained arc inside the larger story."""
+
+    title: str
+    premise: str = Field(description="What happens in this audio: the operation, the complication, the thread.")
+    elements: list[str] = Field(default_factory=list, description="Concrete details to bring in, in order.")
+    ending: str = Field("", description="How this audio closes: the resolution and the final image.")
+
+
+class Act(BaseModel):
+    title: str
+    mission_time: str = ""
+    summary: str = ""
+    audios: list[AudioPlan] = Field(default_factory=list)
+
+
+class Episode(BaseModel):
+    """Structure for long episodes: acts made of audios, each audio with its own arc.
+
+    Every audio lasts `audio_minutes` and is written in segments; the segments of one audio walk
+    through `arc` in order (frame first, ending last), and each segment leans on one `registers`
+    entry in rotation, so the monologue alternates between operations, feelings, faults, etc.
+    """
+
+    premise: str = ""
+    audio_minutes: float = Field(30, gt=0)
+    arc: list[str] = Field(default_factory=lambda: [
+        "frame: drop the listener into the middle of the moment; where and when we are",
+        "context: the task at hand and what is at stake",
+        "development: the operation unfolds; a detail catches the narrator's attention",
+        "complication: something goes wrong or does not add up",
+        "climax: the narrator faces it",
+        "resolution: what was done about it, and what it cost",
+        "ending: a closing image that resolves this audio and leaves one thread open",
+    ])
+    registers: list[str] = Field(default_factory=list)
+    acts: list[Act] = Field(default_factory=list)
+
+    def audios(self) -> list[tuple[int, Act, AudioPlan]]:
+        """(act number, act, audio) for every audio, in order."""
+        return [(n, act, audio) for n, act in enumerate(self.acts, 1) for audio in act.audios]
+
+
 class Context(BaseModel):
     title: str
     topic: str
@@ -103,6 +148,7 @@ class Context(BaseModel):
     pauses: Pauses = Field(default_factory=Pauses)
     nonverbal: bool = False
     emotions: list[str] = Field(default_factory=lambda: list(DEFAULT_EMOTIONS))
+    episode: Episode | None = None
 
     llm: LLMSettings = Field(default_factory=LLMSettings)
     tts: TTSSettings = Field(default_factory=TTSSettings)
@@ -130,9 +176,21 @@ class Context(BaseModel):
     def slug(self) -> str:
         return slugify(self.title)
 
+    @property
+    def segments_per_audio(self) -> int:
+        minutes = self.episode.audio_minutes if self.episode else 30
+        return max(1, round(minutes * self.words_per_minute / self.segment_words))
+
+    @property
+    def planned_minutes(self) -> float | None:
+        """Length of the episode plan, if there is one with audios."""
+        if not self.episode or not self.episode.audios():
+            return None
+        return len(self.episode.audios()) * self.segments_per_audio * self.segment_words / self.words_per_minute
+
     def drift_at(self, minute: float) -> float:
         d = self.drift
-        span = d.over_minutes or self.total_minutes or 120.0
+        span = d.over_minutes or self.total_minutes or self.planned_minutes or 120.0
         t = min(1.0, max(0.0, minute / span))
         return round(d.start + (d.end - d.start) * t, 3)
 

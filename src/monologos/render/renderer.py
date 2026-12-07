@@ -5,6 +5,8 @@ Layout of `out_dir`:
   segments/0001.wav        assembled, normalised segment (48 kHz / 24-bit by default)
   segments/0001.json       paragraph offsets, QA results, fingerprint
   full_take.wav            all segments with segment pauses (rebuilt by export())
+  audios/audio_01.wav      instead of full_take.wav when the context has an episode plan: one take per
+                           planned audio (a 24 h single file would weigh ~12 GB), with its own .srt
   markers.csv, subtitles.srt, manifest.json
 """
 
@@ -178,7 +180,8 @@ class Renderer:
         out = A.resample(out, sr, a.sample_rate)
         out = A.normalize(out, a.sample_rate, a.target_lufs, a.peak_dbfs)
         A.write_wav(wav_path, out, a.sample_rate, a.bit_depth)
-        dump_json(meta_path, {"index": seg.index, "fingerprint": self.fingerprint(seg), "beat": seg.beat,
+        dump_json(meta_path, {"index": seg.index, "act": seg.act, "audio": seg.audio, "stage": seg.stage,
+                              "fingerprint": self.fingerprint(seg), "beat": seg.beat,
                               "drift": seg.drift, "duration_s": round(out.size / a.sample_rate, 3),
                               "backend": self.backend.name, "voice": self.backend.character.voice,
                               "paragraphs": paragraphs_meta})
@@ -191,25 +194,75 @@ class Renderer:
 
     # ---- export ----------------------------------------------------------------------------------
     def export(self, full_take: bool = True) -> dict:
-        """Rebuild full_take.wav, markers.csv, subtitles.srt and manifest.json from rendered segments."""
+        """Rebuild the takes, markers.csv, subtitles.srt and manifest.json from rendered segments.
+
+        Without an episode plan there is one take (full_take.wav). With one, segments are grouped by
+        their planned audio into audios/audio_NN.wav, and marker times are relative to each take.
+        """
         seg_dir = self.out_dir / "segments"
         metas = []
         for meta_path in sorted(seg_dir.glob("[0-9][0-9][0-9][0-9].json")):
             wav = meta_path.with_suffix(".wav")
             if wav.exists():
                 metas.append((json.loads(meta_path.read_text(encoding="utf-8")), wav))
+        groups: dict[int, list] = {}
+        for meta, wav in metas:
+            groups.setdefault(int(meta.get("audio") or 0), []).append((meta, wav))
+        by_audio = any(groups) and set(groups) != {0}
         a = self.ctx.audio
         gap = A.silence(self.ctx.pauses.segment_ms, a.sample_rate)
-        t = 0.0
-        markers, srt = [], []
+        markers, srt, takes = [], [], []
+        t_total = 0.0
+        for audio_no, items in sorted(groups.items()):
+            if by_audio:
+                take = self.out_dir / "audios" / f"audio_{audio_no:02d}.wav"
+            else:
+                take = self.out_dir / "full_take.wav"
+            take_srt: list[tuple[float, float, str]] = []
+            t = self._write_take(take if full_take else None, items, gap, markers, take_srt)
+            if by_audio:
+                take.parent.mkdir(parents=True, exist_ok=True)
+                self._write_srt(take.with_suffix(".srt"), take_srt)
+                takes.append({"audio": audio_no, "file": f"audios/{take.name}", "duration_s": round(t, 3),
+                              "duration": timecode(t)})
+            srt += [(t_total + s0, t_total + s1, text) for s0, s1, text in take_srt]
+            t_total += t + (gap.size / a.sample_rate if by_audio else 0.0)
+        t = t_total
+        with (self.out_dir / "markers.csv").open("w", newline="", encoding="utf-8") as fh:
+            fields = ["audio", "segment", "stage", "start", "end", "start_s", "duration_s", "drift", "beat",
+                      "first_words", "file", "take"]
+            w = csv.DictWriter(fh, fieldnames=fields)
+            w.writeheader()
+            w.writerows(markers)
+        self._write_srt(self.out_dir / "subtitles.srt", srt)
+        manifest = {
+            "title": self.ctx.title,
+            "backend": self.backend.name,
+            "voice": self.backend.character.voice,
+            "segments": len(metas),
+            "total_s": round(t, 3),
+            "total": timecode(t),
+            "takes": takes,
+            "sample_rate": a.sample_rate,
+            "bit_depth": a.bit_depth,
+            "this_run": {"chunks": self.stats.chunks, "cached": self.stats.cached, "retries": self.stats.retries,
+                         "failed_qa": self.stats.failed_qa, "rtf": self.stats.rtf, "warnings": self.stats.warnings},
+        }
+        dump_json(self.out_dir / "manifest.json", manifest)
+        return manifest
+
+    def _write_take(self, path: Path | None, items: list, gap: np.ndarray, markers: list, srt: list) -> float:
+        """Concatenate rendered segments into one WAV (streamed); return its duration in seconds."""
+        a = self.ctx.audio
         writer = None
-        full_path = self.out_dir / "full_take.wav"
-        tmp_full = self.out_dir / "full_take.part.wav"
-        if full_take and metas:
-            writer = sf.SoundFile(str(tmp_full), "w", samplerate=a.sample_rate, channels=1,
+        tmp = path.with_name(path.stem + ".part.wav") if path else None
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            writer = sf.SoundFile(str(tmp), "w", samplerate=a.sample_rate, channels=1,
                                   subtype=A.SUBTYPES.get(a.bit_depth, "PCM_24"))
+        t = 0.0
         try:
-            for i, (meta, wav) in enumerate(metas):
+            for i, (meta, wav) in enumerate(items):
                 if i:
                     if writer:
                         writer.write(gap)
@@ -217,9 +270,12 @@ class Renderer:
                 info = sf.info(str(wav))
                 duration = info.frames / info.samplerate
                 first_words = " ".join(meta["paragraphs"][0]["text"].split()[:10]) if meta["paragraphs"] else ""
-                markers.append({"segment": meta["index"], "start": timecode(t), "end": timecode(t + duration),
-                                "start_s": round(t, 3), "duration_s": round(duration, 3), "drift": meta.get("drift"),
-                                "beat": meta.get("beat", ""), "first_words": first_words, "file": f"segments/{wav.name}"})
+                markers.append({"audio": meta.get("audio", 0), "segment": meta["index"], "stage": meta.get("stage", ""),
+                                "start": timecode(t), "end": timecode(t + duration), "start_s": round(t, 3),
+                                "duration_s": round(duration, 3), "drift": meta.get("drift"),
+                                "beat": meta.get("beat", ""), "first_words": first_words,
+                                "file": f"segments/{wav.name}",
+                                "take": path.relative_to(self.out_dir).as_posix() if path else ""})
                 for par in meta["paragraphs"]:
                     srt.append((t + par["start_s"], t + par["end_s"], par["text"]))
                 if writer:
@@ -229,27 +285,12 @@ class Renderer:
         finally:
             if writer:
                 writer.close()
-                tmp_full.replace(full_path)
-        with (self.out_dir / "markers.csv").open("w", newline="", encoding="utf-8") as fh:
-            fields = ["segment", "start", "end", "start_s", "duration_s", "drift", "beat", "first_words", "file"]
-            w = csv.DictWriter(fh, fieldnames=fields)
-            w.writeheader()
-            w.writerows(markers)
+                tmp.replace(path)
+        return t
+
+    @staticmethod
+    def _write_srt(path: Path, entries: list[tuple[float, float, str]]) -> None:
         lines = []
-        for n, (start, end, text) in enumerate(srt, 1):
+        for n, (start, end, text) in enumerate(entries, 1):
             lines += [str(n), f"{timecode(start, ',')} --> {timecode(end, ',')}", text, ""]
-        (self.out_dir / "subtitles.srt").write_text("\n".join(lines), encoding="utf-8")
-        manifest = {
-            "title": self.ctx.title,
-            "backend": self.backend.name,
-            "voice": self.backend.character.voice,
-            "segments": len(metas),
-            "total_s": round(t, 3),
-            "total": timecode(t),
-            "sample_rate": a.sample_rate,
-            "bit_depth": a.bit_depth,
-            "this_run": {"chunks": self.stats.chunks, "cached": self.stats.cached, "retries": self.stats.retries,
-                         "failed_qa": self.stats.failed_qa, "rtf": self.stats.rtf, "warnings": self.stats.warnings},
-        }
-        dump_json(self.out_dir / "manifest.json", manifest)
-        return manifest
+        path.write_text("\n".join(lines), encoding="utf-8")

@@ -82,7 +82,7 @@ def test_render_and_export(ctx, tmp_path):
     gaps = 2 * ctx.pauses.segment_ms / 1000
     assert abs(info.duration - (seg_total + gaps)) < 0.01
     markers = (tmp_path / "markers.csv").read_text().splitlines()
-    assert len(markers) == 4 and markers[1].startswith("1,00:00:00.000")
+    assert len(markers) == 4 and markers[1].startswith("0,1,,00:00:00.000")
     srt = (tmp_path / "subtitles.srt").read_text()
     assert "-->" in srt and segs[0].paragraphs[0].text in srt
     meta = json.loads((tmp_path / "segments" / "0001.json").read_text())

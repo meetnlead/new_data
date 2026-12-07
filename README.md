@@ -69,6 +69,12 @@ Conclusiones (decididas escuchando):
   en pasajes de miedo.
 - Para ganar velocidad sin tocar la calidad queda repartir el render entre las dos T4: un proceso por GPU, ×2 de rendimiento.
 
+## Episodio 1: *Dear Dorita: The Vesper Logs*
+
+Fase "ventana de contexto". Un piloto espacial le graba por radio a su hija el detalle de su viaje alrededor de la Luna:
+24 h en 6 actos y 48 audios de 30 min. Biblia del relato: [`docs/ventana_de_contexto.md`](docs/ventana_de_contexto.md).
+Contexto de producción: [`examples/vesper/vesper.yaml`](examples/vesper/vesper.yaml).
+
 ## Uso rápido
 
 ```bash
@@ -140,6 +146,8 @@ Mira `examples/lighthouse.yaml`. Campos principales:
 | `emotions` | Paleta de emociones permitidas (hay una por defecto) |
 | `llm` | `provider` (`ollama`, `openai_compat`, `fake`), `model`, `base_url`, `temperature`, `api_key_env` |
 | `tts` | `backend` (`bark`, `chatterbox`, `orpheus`, `kokoro`, `dummy`) y `options` |
+| `episode` | Opcional, para episodios largos: `premise`, `audio_minutes`, `arc` (etapas de cada audio), `registers` (registros en rotación) y `acts` → `audios` (`title`, `premise`, `elements`, `ending`). Cada audio es un arco completo; la salida es un WAV por audio en `audios/` |
+| `drift.instructions` | Opcional: redacción propia de los 4 niveles de deriva (p. ej. cansancio en vez de locura) |
 | `audio` | `sample_rate`, `bit_depth`, `target_lufs`, `peak_dbfs` |
 
 `total_minutes` cuenta palabras habladas; el audio final dura algo más por las pausas.

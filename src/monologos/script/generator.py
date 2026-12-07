@@ -95,12 +95,41 @@ class ScriptGenerator:
     def minutes_written(self) -> float:
         return sum(s.words for s in self.segments) / self.ctx.words_per_minute
 
+    @property
+    def planned_segments(self) -> int | None:
+        ep = self.ctx.episode
+        return len(ep.audios()) * self.ctx.segments_per_audio if ep and ep.audios() else None
+
     def done(self) -> bool:
         total = self.ctx.total_minutes
-        return total is not None and self.minutes_written >= total
+        planned = self.planned_segments
+        return ((total is not None and self.minutes_written >= total)
+                or (planned is not None and len(self.segments) >= planned))
+
+    def plan_position(self, index: int) -> prompts.PlanPosition | None:
+        """Where segment `index` (1-based) falls in the episode plan."""
+        ep = self.ctx.episode
+        audios = ep.audios() if ep else []
+        if not audios:
+            return None
+        spa = self.ctx.segments_per_audio
+        a_idx = min((index - 1) // spa, len(audios) - 1)
+        pos = (index - 1) % spa if (index - 1) // spa < len(audios) else spa - 1
+        act_no, act, audio = audios[a_idx]
+        stage = ep.arc[min(len(ep.arc) - 1, pos * len(ep.arc) // spa)] if ep.arc else ""
+        if ep.arc and pos == spa - 1:
+            stage = ep.arc[-1]  # the last segment always carries the ending
+        register = ep.registers[(index - 1) % len(ep.registers)] if ep.registers else ""
+        return prompts.PlanPosition(act_no=act_no, act=act, audio_no=a_idx + 1, total_audios=len(audios), audio=audio,
+                                    previous=audios[a_idx - 1][2] if a_idx else None, segment_no=pos + 1,
+                                    segments=spa, stage=stage, register=register)
 
     # ---- generation --------------------------------------------------------------------------
     def _focus_for(self, index: int) -> str:
+        plan = self.plan_position(index)
+        if plan and plan.audio.elements:
+            els = plan.audio.elements  # spread the audio's own details across its segments, in order
+            return els[min(len(els) - 1, (plan.segment_no - 1) * len(els) // plan.segments)]
         els = self.ctx.narrative_elements
         return els[(index - 1) % len(els)] if els else ""
 
@@ -114,7 +143,8 @@ class ScriptGenerator:
             messages = [
                 {"role": "system", "content": prompts.system_prompt(self.ctx)},
                 {"role": "user", "content": prompts.segment_request(
-                    self.ctx, self.memory, index=index, drift=drift, focus=focus, avoid=avoid)},
+                    self.ctx, self.memory, index=index, drift=drift, focus=focus, avoid=avoid,
+                    plan=self.plan_position(index))},
             ]
             try:
                 data = parse_json(self.llm.chat(messages, schema=schema, temperature=temperature))
@@ -148,8 +178,10 @@ class ScriptGenerator:
             paragraphs.append(Paragraph(text=text, emotion=emotion, intensity=min(1.0, max(0.0, intensity))))
         if not paragraphs:
             raise ValueError("no usable paragraphs in reply")
+        plan = self.plan_position(index)
         return Segment(index=index, beat=str(data.get("beat", "")).strip(), focus=focus, drift=drift,
-                       paragraphs=paragraphs)
+                       act=plan.act_no if plan else 0, audio=plan.audio_no if plan else 0,
+                       stage=plan.stage.split(":")[0] if plan else "", paragraphs=paragraphs)
 
     def _repeated_text(self, seg: Segment) -> str | None:
         previous = list(self.memory.recent)

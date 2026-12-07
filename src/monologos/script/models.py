@@ -23,6 +23,10 @@ class Segment(BaseModel):
     beat: str = ""  # what this segment advances in the story (written by the LLM)
     focus: str = ""  # narrative element emphasised in this segment
     drift: float = 0.0
+    # Position in the episode plan (0 when the context has no plan).
+    act: int = 0
+    audio: int = 0
+    stage: str = ""
     paragraphs: list[Paragraph]
 
     @property
@@ -55,8 +59,12 @@ def append_segment(path: Path, segment: Segment) -> None:
 def write_markdown(path: Path, title: str, segments: list[Segment]) -> None:
     """Human-readable view of the script (the .jsonl file stays the source of truth)."""
     lines = [f"# {title}", ""]
+    previous_audio = 0
     for seg in segments:
-        lines.append(f"## Segment {seg.index:04d}  (drift {seg.drift:.2f})")
+        if seg.audio and seg.audio != previous_audio:
+            lines += [f"# Audio {seg.audio:02d} (act {seg.act})", ""]
+            previous_audio = seg.audio
+        lines.append(f"## Segment {seg.index:04d}  (drift {seg.drift:.2f})" + (f"  · {seg.stage}" if seg.stage else ""))
         if seg.beat:
             lines.append(f"*Beat:* {seg.beat}")
         lines.append("")
