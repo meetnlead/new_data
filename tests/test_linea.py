@@ -1,4 +1,4 @@
-"""tools/ableton/linea.py against a fake VesperLinea: order of commands, positions, no duplicates."""
+"""tools/ableton/linea.py against a fake VesperLinea: order of commands, positions, no duplicates, hard stop."""
 
 import json
 import socket
@@ -72,10 +72,9 @@ def setup(tmp_path, monkeypatch):
     clips = [{"clip": n, "file": f"c{n}.wav", "item": item, "item_label": f"{item} · x", "duration_s": 2.0,
               "version": "v1"} for n, item in [(1, 1), (2, 1), (3, 2)]]
     (folder / "vesper_s01" / "manifest.json").write_text(json.dumps({"clips": clips}))
-    (folder / "emision.json").write_text(json.dumps({"emitir": True}))
     played = []
 
-    def play(path):
+    def play(path, stop=None):
         played.append(path.name if path else "tono")
         live.played = 2.0
         return 2.0
@@ -110,15 +109,6 @@ def test_line_test_records_a_tone_without_touching_the_state(setup):
     client.close()
 
 
-def test_exits_quietly_when_live_is_closed(setup):
-    folder, _, _, _ = setup
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        free = s.getsockname()[1]
-    assert linea.main(["--dir", str(folder), "--puerto", str(free)]) == 0
-    assert "Live no responde" in (folder / "vesper_sync.log").read_text(encoding="utf-8")
-    assert not (folder / "linea.lock").exists()
-
 
 def test_lock_skips_an_overlapping_run_without_breaking_it(tmp_path):
     lock_path = tmp_path / "linea.lock"
@@ -130,23 +120,45 @@ def test_lock_skips_an_overlapping_run_without_breaking_it(tmp_path):
     assert not lock_path.exists()
 
 
-def test_nothing_plays_unless_the_chat_switched_emission_on(setup):
+def test_detener_cuts_the_clip_stops_live_and_leaves_it_pending(setup):
     folder, live, play, played = setup
-    (folder / "emision.json").unlink()
-    assert linea.main(["--dir", str(folder), "--puerto", str(live.port)]) == 0
-    assert played == [] and live.commands == []  # not even a connection to Live
-    (folder / "emision.json").write_text("{broken")
-    assert linea.emission_on(folder) is False
+    stop = threading.Event()
 
-
-def test_detener_stops_before_the_next_clip(setup):
-    folder, live, play, played = setup
-
-    def refresh(f):  # the chat says "detente" while the first clip is playing
-        if played:
-            (f / "emision.json").write_text(json.dumps({"emitir": False}))
+    def cut_on_second(path, stop_event):
+        played.append(path.name)
+        live.played = 2.0
+        if len(played) == 2:  # Detener pressed while the second clip is sounding
+            stop_event.set()
+            live.played = 0.7
+            raise linea.Stopped()
+        return 2.0
 
     client = linea.Linea(port=live.port)
-    assert linea.run(folder, client, play, refresh=refresh) == 1
-    assert played == ["c1.wav"] and list(json.loads((folder / "colocados.json").read_text())) == ["1"]
+    assert linea.run(folder, client, cut_on_second, stop=stop) == 1
+    assert live.commands[-1] == "parar"  # Live stops recording at once
+    assert list(json.loads((folder / "colocados.json").read_text())) == ["1"]
+    # The next Iniciar records the cut clip again, in full, after what is on the track.
+    played.clear()
+    assert linea.run(folder, client, play, stop=threading.Event()) == 2 and played == ["c2.wav", "c3.wav"]
     client.close()
+
+
+def test_command_line_only_keeps_the_panel_alive(tmp_path, monkeypatch):
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    (tmp_path / "Desktop").mkdir()
+    spawned = []
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        free = s.getsockname()[1]
+    assert linea.main(["--dir", str(tmp_path), "--panel", str(free)], spawn=lambda cmd, **kw: spawned.append(cmd)) == 0
+    assert len(spawned) == 1 and spawned[0][1].endswith("panel.py")
+    assert "127.0.0.1:%d" % free in (tmp_path / "Desktop" / "Vesper.url").read_text()
+    # A panel already answering is left alone.
+    busy = socket.socket()
+    busy.bind(("127.0.0.1", 0))
+    busy.listen(1)
+    spawned.clear()
+    linea.main(["--dir", str(tmp_path), "--panel", str(busy.getsockname()[1])], spawn=lambda cmd, **kw: spawned.append(cmd))
+    assert spawned == []
+    busy.close()
+

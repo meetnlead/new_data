@@ -53,6 +53,7 @@ def test_deliver_writes_wavs_manifest_and_pc_scripts(tmp_path):
     assert manifest["clips"][1]["duration_s"] == 3.2
     for rel in entregar.PC_FILES:
         assert (tree / rel).exists(), rel
+    assert "panel.py" in entregar.PC_FILES and not (tree / "emision.json").exists()
     # Delivering again keeps one entry per clip; a re-rendered take gets a new version.
     first = manifest["clips"][1]["version"]
     _fake = read_script(CLIPS)[31]
@@ -61,9 +62,3 @@ def test_deliver_writes_wavs_manifest_and_pc_scripts(tmp_path):
     manifest = json.loads((tree / "vesper_s01" / "manifest.json").read_text(encoding="utf-8"))
     assert [c["clip"] for c in manifest["clips"]] == [31, 32] and manifest["clips"][1]["version"] != first
 
-
-def test_emission_switch_file(tmp_path):
-    path = entregar.set_emission(True, tree=tmp_path)
-    assert json.loads(path.read_text()) == {"emitir": True}
-    entregar.set_emission(False, tree=tmp_path)
-    assert json.loads(path.read_text()) == {"emitir": False}

@@ -10,7 +10,7 @@
 #   3. VB-Cable: el cable de audio virtual (pide permiso de administrador solo para el driver).
 #   4. Las entregas: clona la rama audio-entregas en D:\abl_pro\b1ler files\vesper_entregas (pide tu login de GitHub).
 #   5. VesperLinea: el Remote Script que pulsa Grabar en el Arrangement.
-#   6. La tarea programada "Vesper sync": corre actualizar.bat cada minuto mientras tu sesión de Windows está abierta.
+#   6. La tarea programada "Vesper sync": cada minuto mantiene abierto el panel http://127.0.0.1:8765 (Iniciar/Detener).
 param(
     [string]$Destino = "D:\abl_pro\b1ler files\vesper_entregas",
     [string]$Repo = "https://github.com/meetnlead/new_data.git",
@@ -109,7 +109,7 @@ $ajustes = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenA
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
 Register-ScheduledTask -TaskName "Vesper sync" -Action $accion -Trigger $cadaMinuto, $alEntrar -Settings $ajustes `
     -Principal $principal -Force | Out-Null
-Ok "corre cada minuto; registro en $Destino\vesper_sync.log"
+Ok "mantiene vivo el panel http://127.0.0.1:8765 (acceso Vesper en el Escritorio); registro en $Destino\vesper_sync.log"
 
 Paso "Falta, en Ableton Live 12 (una vez)"
 Write-Host @"
@@ -122,5 +122,6 @@ Write-Host @"
    4. Settings > Record, Warp & Launch: Count-In = None.
    5. Prueba de línea (graba un tono de 2 s):
         & "$bat" --prueba
-   Desde ahí, cada clip que apruebes en el chat entra solo por la línea a la pista "Daniel · línea".
+   6. Abre el panel (Vesper en el Escritorio o http://127.0.0.1:8765) y pulsa Iniciar: los clips entran por la línea
+      a la pista "Daniel · línea". Detener corta el sonido y la grabación al instante.
 "@

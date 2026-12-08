@@ -94,17 +94,21 @@ entregar.py N  ──push──▶  rama audio-entregas  ──pull──▶  ac
 - **`tools/ableton/instalar.ps1`** (PC, una vez): uv, AbletonMCP (Remote Script + Claude Desktop, con telemetría y
   dataset apagados), VesperLinea, VB-Cable, el clon de `audio-entregas` en `D:\abl_pro\b1ler files\vesper_entregas` y
   la tarea programada "Vesper sync" (cada minuto, con la sesión de Windows abierta, sin ventana).
-- **`linea.py`** (PC): si Live no responde, sale y reintenta al minuto. Si responde:
+- **`actualizar.bat`** (tarea "Vesper sync", cada minuto): ya no graba; solo se asegura de que el panel esté abierto.
+- **`linea.py`** (lo usa el panel tras Iniciar): si Live no responde, lo muestra y reintenta. Si responde:
   - prepara la pista "Daniel · línea" (entrada Ext. In 1, armada, monitor Off, 60 BPM: 1 beat = 1 s);
   - por cada clip pendiente, en orden: VesperLinea pone el cursor al final de lo grabado + 1,5 s (4 s y un locator si
     empieza un ítem nuevo de la escaleta) y pulsa Grabar; `linea.py` reproduce el WAV en "CABLE Input"; al terminar,
     VesperLinea para;
   - anota lo grabado en `colocados.json`. Un clip rehecho (versión nueva) se graba otra vez al final.
   - `actualizar.bat --prueba` graba un tono de 2 s para probar la línea.
-- **Emisión solo a pedido:** el PC no reproduce nada mientras `emision.json` (en `audio-entregas`) no diga
-  `{"emitir": true}`. Cuando el usuario escribe **"emite"**: `entregar.py --emitir`; con **"detente"**:
-  `entregar.py --detener`, y el PC para antes del clip siguiente (antes de cada clip vuelve a leer la rama).
-  Entregar clips no activa la emisión.
+- **Panel local `http://127.0.0.1:8765`** (`tools/ableton/panel.py`, acceso "Vesper" en el Escritorio): **la única
+  llave**. Arranca siempre en *Detenido*.
+  - **Iniciar:** el gestor sincroniza la rama cada 30 s y graba por la línea todo lo pendiente.
+  - **Detener:** corta el sonido y la grabación al instante; el clip cortado no se marca y se graba completo en el
+    próximo Iniciar (borra el trozo en Live si quieres).
+  - Entregar clips desde el chat **no** los hace sonar.
+  - Solo escucha en 127.0.0.1 y solo acepta los botones desde su propia página.
 - **VesperLinea** (`tools/ableton/VesperLinea/`): Remote Script propio, puerto 9878. Existe porque AbletonMCP no puede
   pulsar Grabar en el Arrangement. AbletonMCP sigue instalado para pedirle cosas a Claude Desktop (mezcla, efectos).
 
@@ -118,11 +122,12 @@ entregar.py N  ──push──▶  rama audio-entregas  ──pull──▶  ac
 ### Problemas frecuentes
 | Síntoma | Causa y arreglo |
 |---|---|
-| El log dice "Live no responde en el puerto 9878" | Live cerrado, o VesperLinea no está elegido en Control Surface |
+| El panel no abre | Espera un minuto (la tarea lo arranca) o corre `actualizar.bat` |
+| El panel dice "Live no responde" | Live cerrado, o VesperLinea no está elegido en Control Surface |
 | `no input called 'Ext. In'` | La pista no ofrece entradas externas: revisa Settings → Audio → Input Device |
 | La pista graba silencio | Input Device no es "CABLE Output", o la entrada de la pista no es Ext. In 1 |
 | Suena entrecortado | Sube el Buffer Size en Settings → Audio (MME necesita 512 o más) |
-| No pasa nada | ¿Está la emisión activada ("emite" en el chat)? Revisa `vesper_sync.log` en la carpeta de entregas y la tarea "Vesper sync" en el Programador de tareas |
+| No pasa nada | ¿Pulsaste Iniciar en el panel? Revisa `vesper_sync.log` en la carpeta de entregas y la tarea "Vesper sync" en el Programador de tareas |
 
 ### Stop: borrar el audio de la nube
 `python tools/entregar.py --purge` lista lo que se borraría; con `--si` borra la rama remota `audio-entregas`, su
