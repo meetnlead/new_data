@@ -60,3 +60,10 @@ def test_deliver_writes_wavs_manifest_and_pc_scripts(tmp_path):
     entregar.deliver([32], CLIPS, ESCALETA, out, "vesper_s01", tree=tree)
     manifest = json.loads((tree / "vesper_s01" / "manifest.json").read_text(encoding="utf-8"))
     assert [c["clip"] for c in manifest["clips"]] == [31, 32] and manifest["clips"][1]["version"] != first
+
+
+def test_emission_switch_file(tmp_path):
+    path = entregar.set_emission(True, tree=tmp_path)
+    assert json.loads(path.read_text()) == {"emitir": True}
+    entregar.set_emission(False, tree=tmp_path)
+    assert json.loads(path.read_text()) == {"emitir": False}

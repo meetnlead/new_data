@@ -72,6 +72,7 @@ def setup(tmp_path, monkeypatch):
     clips = [{"clip": n, "file": f"c{n}.wav", "item": item, "item_label": f"{item} · x", "duration_s": 2.0,
               "version": "v1"} for n, item in [(1, 1), (2, 1), (3, 2)]]
     (folder / "vesper_s01" / "manifest.json").write_text(json.dumps({"clips": clips}))
+    (folder / "emision.json").write_text(json.dumps({"emitir": True}))
     played = []
 
     def play(path):
@@ -127,3 +128,25 @@ def test_lock_skips_an_overlapping_run_without_breaking_it(tmp_path):
             assert second is None
         assert lock_path.exists()
     assert not lock_path.exists()
+
+
+def test_nothing_plays_unless_the_chat_switched_emission_on(setup):
+    folder, live, play, played = setup
+    (folder / "emision.json").unlink()
+    assert linea.main(["--dir", str(folder), "--puerto", str(live.port)]) == 0
+    assert played == [] and live.commands == []  # not even a connection to Live
+    (folder / "emision.json").write_text("{broken")
+    assert linea.emission_on(folder) is False
+
+
+def test_detener_stops_before_the_next_clip(setup):
+    folder, live, play, played = setup
+
+    def refresh(f):  # the chat says "detente" while the first clip is playing
+        if played:
+            (f / "emision.json").write_text(json.dumps({"emitir": False}))
+
+    client = linea.Linea(port=live.port)
+    assert linea.run(folder, client, play, refresh=refresh) == 1
+    assert played == ["c1.wav"] and list(json.loads((folder / "colocados.json").read_text())) == ["1"]
+    client.close()

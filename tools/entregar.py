@@ -1,12 +1,15 @@
 """Deliver approved Vesper clips to the user's PC through the orphan git branch `audio-entregas`.
 
     python tools/entregar.py 32            # deliver clip 32 (or a range: 1-32, or several: 30 31 32)
+    python tools/entregar.py --emitir      # the PC starts playing pending clips into Ableton
+    python tools/entregar.py --detener     # the PC stops before the next clip (nothing plays until --emitir)
     python tools/entregar.py --purge       # list what the stop would delete
     python tools/entregar.py --purge --si  # stop: delete the remote branch, the worktree and the WAVs in out/
 
 The branch holds only audio and the PC-side scripts:
 
     vesper_s01/<clip>.wav, vesper_s01/manifest.json    the approved takes and what linea.py needs to record them
+    emision.json                                      {"emitir": true|false}: the PC plays only while it is true
     linea.py, actualizar.bat, VesperLinea/            copied from tools/ableton on every delivery (self-updating)
 
 Audio never enters the working branch, so deleting `audio-entregas` at the stop leaves no audio in the cloud.
@@ -150,6 +153,13 @@ def deliver(numbers: list[int], clips_path: Path, outline_path: Path, out_dir: P
     return entries
 
 
+def set_emission(on: bool, tree: Path | None = None) -> Path:
+    tree = tree or ensure_worktree()
+    path = tree / "emision.json"
+    path.write_text(json.dumps({"emitir": on}) + "\n", encoding="utf-8")
+    return path
+
+
 def purge(out_dirs: list[Path], really: bool) -> list[str]:
     actions = []
     if remote_has_branch():
@@ -178,6 +188,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--escaleta", type=Path, default=ROOT / "examples/vesper/s01/escaleta.md")
     ap.add_argument("--out", type=Path, default=ROOT / "out" / SERIES)
     ap.add_argument("--prefix", default=SERIES)
+    switch = ap.add_mutually_exclusive_group()
+    switch.add_argument("--emitir", action="store_true", help="let the PC play pending clips into Ableton")
+    switch.add_argument("--detener", action="store_true", help="stop the PC before its next clip")
     ap.add_argument("--purge", action="store_true", help="stop: delete all delivered and rendered audio")
     ap.add_argument("--si", action="store_true", help="with --purge: really delete (otherwise only list)")
     args = ap.parse_args(argv)
@@ -187,8 +200,14 @@ def main(argv: list[str] | None = None) -> int:
         for a in actions or ["nada que borrar"]:
             print(" -", a)
         return 0
+    if args.emitir or args.detener:
+        set_emission(args.emitir)
+        pushed = push(WORKTREE, "Emisión " + ("activada" if args.emitir else "detenida"))
+        print(("emisión ACTIVADA" if args.emitir else "emisión DETENIDA") + ("" if pushed else " (ya estaba así)"))
+        if not args.clips:
+            return 0
     if not args.clips:
-        ap.error("give clip numbers, or --purge")
+        ap.error("give clip numbers, --emitir/--detener, or --purge")
     numbers = parse_clips(args.clips)
     entries = deliver(numbers, args.clips_file, args.escaleta, args.out, args.prefix)
     label = f"{numbers[0]:03d}" if len(numbers) == 1 else f"{numbers[0]:03d}-{numbers[-1]:03d}"

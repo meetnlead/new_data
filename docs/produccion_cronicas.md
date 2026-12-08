@@ -101,6 +101,10 @@ entregar.py N  ──push──▶  rama audio-entregas  ──pull──▶  ac
     VesperLinea para;
   - anota lo grabado en `colocados.json`. Un clip rehecho (versión nueva) se graba otra vez al final.
   - `actualizar.bat --prueba` graba un tono de 2 s para probar la línea.
+- **Emisión solo a pedido:** el PC no reproduce nada mientras `emision.json` (en `audio-entregas`) no diga
+  `{"emitir": true}`. Cuando el usuario escribe **"emite"**: `entregar.py --emitir`; con **"detente"**:
+  `entregar.py --detener`, y el PC para antes del clip siguiente (antes de cada clip vuelve a leer la rama).
+  Entregar clips no activa la emisión.
 - **VesperLinea** (`tools/ableton/VesperLinea/`): Remote Script propio, puerto 9878. Existe porque AbletonMCP no puede
   pulsar Grabar en el Arrangement. AbletonMCP sigue instalado para pedirle cosas a Claude Desktop (mezcla, efectos).
 
@@ -118,7 +122,7 @@ entregar.py N  ──push──▶  rama audio-entregas  ──pull──▶  ac
 | `no input called 'Ext. In'` | La pista no ofrece entradas externas: revisa Settings → Audio → Input Device |
 | La pista graba silencio | Input Device no es "CABLE Output", o la entrada de la pista no es Ext. In 1 |
 | Suena entrecortado | Sube el Buffer Size en Settings → Audio (MME necesita 512 o más) |
-| No pasa nada | Revisa `vesper_sync.log` en la carpeta de entregas y la tarea "Vesper sync" en el Programador de tareas |
+| No pasa nada | ¿Está la emisión activada ("emite" en el chat)? Revisa `vesper_sync.log` en la carpeta de entregas y la tarea "Vesper sync" en el Programador de tareas |
 
 ### Stop: borrar el audio de la nube
 `python tools/entregar.py --purge` lista lo que se borraría; con `--si` borra la rama remota `audio-entregas`, su

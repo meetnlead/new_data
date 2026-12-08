@@ -80,8 +80,10 @@ el sufijo `_a`.)
 - **Si lo aprueba:**
   - Agrega el clip a `libro.md`: el hecho nuevo, las palabras o imágenes que quedan gastadas y la fila de "Ajustes de voz".
   - Si cubrió un ítem, márcalo en la escaleta.
-  - **Entrégalo a Ableton:** `$PY tools/entregar.py N` (sube el WAV a la rama `audio-entregas`; en el PC entra solo por
-    la línea en uno o dos minutos).
+  - **Entrégalo:** `$PY tools/entregar.py N` (sube el WAV a la rama `audio-entregas`). Entregar **no** lo hace sonar.
+- **Emisión a Ableton, solo cuando el usuario lo pida:** "emite" → `$PY tools/entregar.py --emitir` (el PC reproduce
+  por la línea lo pendiente); "detente" → `$PY tools/entregar.py --detener` (para antes del clip siguiente). Nunca
+  actives la emisión por tu cuenta.
   - Haz commit y push a la rama de trabajo.
 - **Si pide cambios:** edita esa línea de `clips.jsonl` (el texto, `tts` o `emotion`). El worker la vuelve a grabar sola.
   Vuelve al paso 3.
