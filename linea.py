@@ -9,6 +9,10 @@ order: the VesperLinea Remote Script (127.0.0.1:9878) puts the playhead after th
 and switches Arrangement Record on, this script plays the WAV into "CABLE Input" (VB-Audio Virtual Cable), and
 VesperLinea stops. Live records it from "CABLE Output" on the armed track. If Live is not open it exits quietly and
 the next run tries again. A lock file keeps two runs from overlapping.
+
+Nothing is played unless the user asked for it in the chat: <dir>/emision.json must say {"emitir": true}. The chat
+switches it with `tools/entregar.py --emitir` / `--detener`; before every clip this script pulls the branch again
+and stops at once if emission was switched off. `--prueba` (a 2 s tone) is a manual command and ignores the switch.
 """
 from __future__ import annotations
 
@@ -76,6 +80,22 @@ def write_json(path: Path, data) -> None:
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     os.replace(tmp, path)
+
+
+def emission_on(folder: Path) -> bool:
+    """True only when the chat switched emission on (a missing or broken file means off)."""
+    try:
+        return read_json(folder / "emision.json", {}).get("emitir") is True
+    except ValueError:
+        return False
+
+
+def git_pull(folder: Path) -> None:
+    if (folder / ".git").exists():
+        import subprocess
+
+        subprocess.run(["git", "pull", "--ff-only", "--quiet", "origin", "audio-entregas"], cwd=folder,
+                       capture_output=True, timeout=60)
 
 
 def pending(manifest: dict, placed: dict) -> list[dict]:
@@ -153,8 +173,8 @@ def record(live: Linea, play, wav: Path | None, start_s: float) -> None:
         live.send("parar")
 
 
-def run(folder: Path, live: Linea, play, track: str = TRACK, test: bool = False) -> int:
-    """Record every pending clip; returns how many were recorded."""
+def run(folder: Path, live: Linea, play, track: str = TRACK, test: bool = False, refresh=git_pull) -> int:
+    """Record every pending clip while emission stays on; returns how many were recorded."""
     ready = live.send("preparar", nombre=track, entrada="Ext. In", canal="1")
     log.info("Live listo: pista %r, entrada %s %s, armada %s", ready.get("nombre"), ready.get("entrada"),
              ready.get("canal"), ready.get("armada"))
@@ -170,7 +190,12 @@ def run(folder: Path, live: Linea, play, track: str = TRACK, test: bool = False)
     manifest = read_json(folder / "vesper_s01" / "manifest.json", {"clips": []})
     todo = pending(manifest, placed)
     last_item = max(placed.values(), key=lambda p: p.get("inicio_s", 0), default={}).get("item")
+    recorded = 0
     for clip in todo:
+        refresh(folder)
+        if not emission_on(folder):
+            log.info("emisión detenida desde el chat: quedan %d clip(s) en espera", len(todo) - recorded)
+            break
         new_item = clip.get("item") != last_item
         start = (end + (ITEM_GAP_S if new_item else GAP_S)) if end else FIRST_S
         record(live, play, folder / "vesper_s01" / clip["file"], start)
@@ -181,8 +206,9 @@ def run(folder: Path, live: Linea, play, track: str = TRACK, test: bool = False)
                                      "file": clip["file"]}
         write_json(placed_path, placed)
         last_item = clip.get("item")
+        recorded += 1
         log.info("clip %s grabado en %.1f s (%s)", clip["clip"], start, clip["file"])
-    return len(todo)
+    return recorded
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -206,7 +232,8 @@ def main(argv: list[str] | None = None) -> int:
             log.info("otra corrida sigue en curso")
             return 0
         manifest = read_json(args.dir / "vesper_s01" / "manifest.json", {"clips": []})
-        if not args.prueba and not pending(manifest, read_json(args.dir / "colocados.json", {})):
+        if not args.prueba and (not emission_on(args.dir)
+                                or not pending(manifest, read_json(args.dir / "colocados.json", {}))):
             return 0
         try:
             live = Linea(port=args.puerto)
