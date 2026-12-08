@@ -9,6 +9,7 @@ import re
 import numpy as np, soundfile as sf
 from num2words import num2words
 from faster_whisper import WhisperModel
+from monologos.render.audio import resample
 from monologos.render.qa import word_error_rate
 
 run, clips, n = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
@@ -38,7 +39,7 @@ for wav in sorted(run.glob("*_[ab].wav")):
     for q in inner:
         cur = cur + 1 if q else 0
         longest = max(longest, cur)
-    segs, _ = model.transcribe(str(wav), language="en", beam_size=5, initial_prompt=PROMPT)
+    segs, _ = model.transcribe(resample(a, sr, 16000), language="en", beam_size=5, initial_prompt=PROMPT)
     hyp = " ".join(s.text.strip() for s in segs)
     wer = word_error_rate(spell(ref), spell(hyp))
     wpm = words / dur * 60
