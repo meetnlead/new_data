@@ -1,0 +1,8 @@
+.git
+.venv
+out
+.audio-entregas
+**/__pycache__
+*.egg-info
+.pytest_cache
+notebooks

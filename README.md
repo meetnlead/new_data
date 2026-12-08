@@ -19,6 +19,12 @@ contexto.yaml ─► [1. GUION] LLM (Ollama) ─► script.jsonl (editable) ─�
   controles. Puedes cambiar de motor sin rehacer el guion.
 - **Guion y voz separados**: lees/editas el texto antes de gastar GPU; si editas un párrafo, solo se re-sintetiza ese trozo.
 
+## Instalar en otro servidor
+Todo lo necesario para producir (Bark en CPU con int8, Whisper para revisar, el worker y las entregas) se instala con
+`bash scripts/instalar_servidor.sh` en cualquier Linux, en Kaggle (`--sin-venv`) o con el `Dockerfile`. Guía:
+[`docs/instalar_servidor.md`](docs/instalar_servidor.md). La IA que escriba (Claude u otra) sigue
+[`AGENTS.md`](AGENTS.md). El panel de Ableton corre en tu PC: [`docs/produccion_cronicas.md`](docs/produccion_cronicas.md).
+
 ## Dónde corre cada cosa
 
 Tu PC (Windows, NVIDIA 2 GB) **no puede** correr los modelos expresivos (Bark pide ≥8 GB de VRAM). El reparto es:
