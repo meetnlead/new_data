@@ -103,7 +103,8 @@ def main() -> None:
     ap.add_argument("--max-chars", type=int, default=230, help="characters per Bark generation")
     ap.add_argument("--head", type=float, default=0.25, help="seconds of silence before the voice")
     ap.add_argument("--tail", type=float, default=0.6, help="seconds of silence after the voice")
-    ap.add_argument("--int8", action="store_true", help="experimental: int8 dynamic quantization on CPU")
+    ap.add_argument("--int8", action=argparse.BooleanOptionalAction, default=True,
+                    help="int8 dynamic quantization on CPU: about 4x faster, approved by ear (--no-int8 to disable)")
     ap.add_argument("--start", type=int, default=1, help="ignore clips before this index (already approved)")
     ap.add_argument("--only", type=int, nargs="+", help="voice only these clips")
     ap.add_argument("--once", action="store_true", help="voice what is pending and exit")

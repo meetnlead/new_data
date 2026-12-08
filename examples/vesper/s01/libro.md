@@ -72,7 +72,8 @@ Palabras de contenido que ya aparecieron dos o más veces, o imágenes que ya se
 ## Ajustes de voz
 Temperatura de Bark por crónica (semántica/gruesa/fina) y lo que se corrigió tras escuchar.
 
-**Vigente:** voz `v2/en_speaker_6` (preset) · temperaturas 0.7/0.7/0.5 · sin int8.
+**Vigente:** voz `v2/en_speaker_6` (preset) · temperaturas 0.7/0.7/0.5 · int8 (aprobado: la toma B del 004 sonó "MUY MUY buena").
+La voz ancla (004 A como referencia) dio la naturalidad buscada, incluida una risa espontánea, pero cuesta reintentos: en evaluación.
 
 | # | Toma elegida | Temperaturas | Error de pronunciación | Duración | Nota |
 |---|---|---|---|---|---|

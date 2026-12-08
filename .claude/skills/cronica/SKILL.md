@@ -29,7 +29,8 @@ pgrep -f clip_worker.py || (cd "$(git rev-parse --show-toplevel)" && PYTHONPATH=
 ```
 - Si el venv no existe, el entorno no tiene el script de instalación: díselo al usuario y sigue `docs/produccion_cronicas.md`.
 - La voz ancla y la temperatura base vigentes están en `libro.md`, en "Ajustes de voz". Úsalas.
-- El worker vigila `clips.jsonl` y graba cada clip nuevo o editado. Tarda unos 15 s en cargar.
+- El worker usa int8 por defecto (aprobado por el usuario: unas 4 veces más rápido, sin pérdida audible). Vigila
+  `clips.jsonl`, graba cada clip nuevo o editado y tarda unos 15 s en cargar.
 
 ## 2. Escribir el clip
 Lee la escaleta, el libro y los tres últimos clips de `clips.jsonl`. Después agrega **una** línea:
@@ -60,7 +61,7 @@ until grep -q "clip N ->" /tmp/clip_worker.log || grep -q Traceback /tmp/clip_wo
 grep -E "clip N |segment N" /tmp/clip_worker.log
 ```
 Corre esto en segundo plano (`run_in_background`) y no lo repitas en un bucle de esperas cortas.
-En CPU tarda entre 2 y 3 minutos. Si el log dice "split into N generations", acorta el texto.
+Con int8 tarda alrededor de 30 a 60 s por intento. Si el log dice "split into N generations", acorta el texto.
 
 ## 4. Control de calidad y entrega
 ```bash

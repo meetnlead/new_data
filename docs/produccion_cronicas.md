@@ -34,7 +34,7 @@ día es `/cronica` (`.claude/skills/cronica/SKILL.md`): una vuelta escribe, grab
 |---|---|
 | `--start N` / `--only N …` | Grabar desde el clip N / solo esos clips |
 | `--voice <npz>` | Voz ancla (experimental): una toma aprobada como referencia de timbre y cadencia. En la prueba, 2 de 3 intentos salieron como balbuceo y el control de calidad los descartó: cuesta reintentos |
-| `--int8` | Cuantización int8 en CPU. Con el clip 004 bajó de unos 70 a 31 s por intento (unas 4 veces más rápido) y dio 0 % de WER. Se adopta como opción por defecto si el oído la aprueba |
+| `--int8` | Cuantización int8 en CPU. Con el clip 004 bajó de unos 70 a 31 s por intento (unas 4 veces más rápido) y dio 0 % de WER. **Aprobada por el usuario: es el modo por defecto** (`--no-int8` para desactivarla) |
 | `--head/--tail` | Silencio antes y después de la voz, para editar en Ableton |
 | `--max-chars 230`, `--max-sentences 8` | Un clip de 12–14 s entra en una sola toma de Bark |
 
