@@ -25,7 +25,7 @@ Habla con el usuario en español. Los clips se escriben en inglés.
 ```bash
 PY=${MONOLOGOS_PY:-/opt/monologos/venv/bin/python}; $PY -c "import bark, faster_whisper, monologos" && echo listo
 pgrep -f clip_worker.py || (cd "$(git rev-parse --show-toplevel)" && PYTHONPATH=src nohup $PY tools/clip_worker.py \
-    --start <primer clip pendiente> [--voice out/vesper_s01/voces/<voz ancla>.npz] > /tmp/clip_worker.log 2>&1 &)
+    --start <primer clip pendiente> --voice examples/vesper/voces/daniel_004_corta.npz > /tmp/clip_worker.log 2>&1 &)
 ```
 - Si el venv no existe, el entorno no tiene el script de instalación: díselo al usuario y sigue `docs/produccion_cronicas.md`.
 - La voz ancla y la temperatura base vigentes están en `libro.md`, en "Ajustes de voz". Úsalas.
@@ -35,7 +35,7 @@ pgrep -f clip_worker.py || (cd "$(git rev-parse --show-toplevel)" && PYTHONPATH=
 ## 2. Escribir el clip
 Lee la escaleta, el libro y los tres últimos clips de `clips.jsonl`. Después agrega **una** línea:
 ```json
-{"index": N, "met": "HHH:MM", "stage": "<tipo>", "title": "...", "speaker": "", "tts": {"text_temp": 0.7, "coarse_temp": 0.7, "fine_temp": 0.5},
+{"index": N, "met": "HHH:MM", "stage": "<tipo>", "title": "...", "speaker": "", "tts": {"text_temp": 0.85, "coarse_temp": 0.7, "fine_temp": 0.5},
  "paragraphs": [{"text": "...", "emotion": "<emoción>", "intensity": 0.5}]}
 ```
 Reglas para el texto:

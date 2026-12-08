@@ -8,7 +8,7 @@ día es `/cronica` (`.claude/skills/cronica/SKILL.md`): una vuelta escribe, grab
 1. **Escritura:** Claude escribe el clip en `examples/vesper/s01/clips.jsonl` (una línea JSON por clip), siguiendo
    `escaleta.md` (qué toca) y `libro.md` (reglas, voz, hechos ya contados, palabras gastadas).
 2. **Voz:** `tools/clip_worker.py` corre en segundo plano en el contenedor con Bark cargado. Ve la línea nueva o
-   editada y la graba en una sola toma: modelo de texto grande y modelos coarse/fine chicos, a 0.7/0.7/0.5 salvo que el
+   editada y la graba en una sola toma: modelo de texto grande y modelos coarse/fine chicos, a 0.85/0.7/0.5 (base desde el 032) salvo que el
    clip diga otra cosa.
    - **Control de calidad por toma:** whisper `base.en` la transcribe. Si la transcripción no coincide o la duración no
      cuadra, la regraba con otra semilla, hasta 2 veces.

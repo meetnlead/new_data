@@ -25,8 +25,7 @@ media frase si la nueva crónica lo necesita.
   - De vez en cuando, una frase que se apaga o un arranque en falso.
   - MAYÚSCULAS en una palabra.
   - Una etiqueta como máximo: `[sighs]`, `[clears throat]`, `[laughs]` o `[gasps]`.
-- **Temperatura base:** 0.7/0.7/0.5. En el clip 032 se comparan 0.7 y 0.85 de texto, y la elegida queda abajo, en
-  "Ajustes de voz".
+- **Temperatura base (desde el 032):** 0.85/0.7/0.5 (texto/gruesa/fina). El usuario eligió 0.85 frente a 0.7.
 - **Voz ancla:** si el usuario elige una toma como referencia, su `.npz` va en "Ajustes de voz" y el worker se
   reinicia con `--voice`.
 
@@ -54,6 +53,7 @@ media frase si la nueva crónica lo necesita.
 - **21–22 · 038:45** · Desayuno (huevos rehidratados, café con pajita, agua de las pilas que no sabe a nada); dos horas
   de cintas de ejercicio.
 - **23–24 · 044:30** · P2: eco de radar, rumbo dos siete cero, nueve segundos y desaparece. Nada en las cartas. Lo registra.
+- **32 · 069:40** · Tapa la Tierra con el pulgar desde la ventanilla; siente que hizo algo malo y baja la mano.
 
 ## Hilos abiertos
 - La promesa de contarle todo (sostiene la serie; no volver a enunciarla, cumplirla).
@@ -72,9 +72,10 @@ Palabras de contenido que ya aparecieron dos o más veces, o imágenes que ya se
 ## Ajustes de voz
 Temperatura de Bark por crónica (semántica/gruesa/fina) y lo que se corrigió tras escuchar.
 
-**Vigente:** voz `v2/en_speaker_6` (preset) · temperaturas 0.7/0.7/0.5 · int8 (aprobado: la toma B del 004 sonó "MUY MUY buena").
-La voz ancla (004 A como referencia) dio la naturalidad buscada, incluida una risa espontánea, pero cuesta reintentos: en evaluación.
+**Vigente desde el 032:** voz ancla corta `examples/vesper/voces/daniel_004_corta.npz` · temperaturas 0.85/0.7/0.5 · int8.
+(Antes, 001–031: preset `v2/en_speaker_6` a 0.7/0.7/0.5. El 032 se grabó a 0.7 y a 0.85; el usuario eligió 0.85 "definitivamente".)
 
 | # | Toma elegida | Temperaturas | Error de pronunciación | Duración | Nota |
 |---|---|---|---|---|---|
 | 1 | a (semilla 2131) | 0.7 / 0.7 / 0.5 | 3,7 % | 51,4 s | Rehecha: la primera versión trababa la hora y el nombre en la apertura |
+| 32 | b (0.85) | 0.85 / 0.7 / 0.5 | 15,6 % | 12,6 s | Primera con voz ancla corta. La toma a 0.7 (14,7 s) quedó descartada |
