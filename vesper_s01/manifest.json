@@ -1,0 +1,325 @@
+{
+ "serie": "vesper_s01",
+ "clips": [
+  {
+   "clip": 1,
+   "file": "vesper_s01_001_00040.wav",
+   "speaker": "daniel",
+   "met": "000:40",
+   "item": 1,
+   "item_label": "1 · 000:40 situación",
+   "duration_s": 51.42,
+   "version": "d43981301aa6"
+  },
+  {
+   "clip": 2,
+   "file": "vesper_s01_002_00215.wav",
+   "speaker": "daniel",
+   "met": "002:15",
+   "item": 2,
+   "item_label": "2 · 002:15 problema",
+   "duration_s": 7.563,
+   "version": "60151ca036ae"
+  },
+  {
+   "clip": 3,
+   "file": "vesper_s01_003_00217.wav",
+   "speaker": "daniel",
+   "met": "002:17",
+   "item": 2,
+   "item_label": "2 · 002:15 problema",
+   "duration_s": 9.63,
+   "version": "fbdd10629092"
+  },
+  {
+   "clip": 4,
+   "file": "vesper_s01_004_00220.wav",
+   "speaker": "daniel",
+   "met": "002:20",
+   "item": 2,
+   "item_label": "2 · 002:15 problema",
+   "duration_s": 8.14,
+   "version": "a955e20f7690"
+  },
+  {
+   "clip": 5,
+   "file": "vesper_s01_005_00450.wav",
+   "speaker": "daniel",
+   "met": "004:50",
+   "item": 3,
+   "item_label": "3 · 004:50 evento",
+   "duration_s": 8.86,
+   "version": "6e32ecefde38"
+  },
+  {
+   "clip": 6,
+   "file": "vesper_s01_006_00452.wav",
+   "speaker": "daniel",
+   "met": "004:52",
+   "item": 3,
+   "item_label": "3 · 004:50 evento",
+   "duration_s": 9.16,
+   "version": "900a82e5c028"
+  },
+  {
+   "clip": 7,
+   "file": "vesper_s01_007_00458.wav",
+   "speaker": "daniel",
+   "met": "004:58",
+   "item": 3,
+   "item_label": "3 · 004:50 evento",
+   "duration_s": 10.91,
+   "version": "a2a53cab046b"
+  },
+  {
+   "clip": 8,
+   "file": "vesper_s01_008_00730.wav",
+   "speaker": "daniel",
+   "met": "007:30",
+   "item": 4,
+   "item_label": "4 · 007:30 recuerdo",
+   "duration_s": 11.99,
+   "version": "0bf3e1b42599"
+  },
+  {
+   "clip": 9,
+   "file": "vesper_s01_009_00733.wav",
+   "speaker": "daniel",
+   "met": "007:33",
+   "item": 4,
+   "item_label": "4 · 007:30 recuerdo",
+   "duration_s": 6.57,
+   "version": "cbd6ff0a5f3c"
+  },
+  {
+   "clip": 10,
+   "file": "vesper_s01_010_01005.wav",
+   "speaker": "daniel",
+   "met": "010:05",
+   "item": 5,
+   "item_label": "5 · 010:05 evento",
+   "duration_s": 9.03,
+   "version": "66832f64747b"
+  },
+  {
+   "clip": 11,
+   "file": "vesper_s01_011_01007.wav",
+   "speaker": "daniel",
+   "met": "010:07",
+   "item": 5,
+   "item_label": "5 · 010:05 evento",
+   "duration_s": 6.95,
+   "version": "350982dc289f"
+  },
+  {
+   "clip": 12,
+   "file": "vesper_s01_012_01012.wav",
+   "speaker": "daniel",
+   "met": "010:12",
+   "item": 5,
+   "item_label": "5 · 010:05 evento",
+   "duration_s": 10.63,
+   "version": "ebfdb6bdf6f7"
+  },
+  {
+   "clip": 13,
+   "file": "vesper_s01_013_01340.wav",
+   "speaker": "daniel",
+   "met": "013:40",
+   "item": 6,
+   "item_label": "6 · 013:40 situación",
+   "duration_s": 11.33,
+   "version": "769f9918b6fa"
+  },
+  {
+   "clip": 14,
+   "file": "vesper_s01_014_01342.wav",
+   "speaker": "daniel",
+   "met": "013:42",
+   "item": 6,
+   "item_label": "6 · 013:40 situación",
+   "duration_s": 7.773,
+   "version": "aa0bd43b5b4e"
+  },
+  {
+   "clip": 15,
+   "file": "vesper_s01_015_01920.wav",
+   "speaker": "daniel",
+   "met": "019:20",
+   "item": 7,
+   "item_label": "7 · 019:20 problema",
+   "duration_s": 9.52,
+   "version": "62e8695a487e"
+  },
+  {
+   "clip": 16,
+   "file": "vesper_s01_016_01924.wav",
+   "speaker": "daniel",
+   "met": "019:24",
+   "item": 7,
+   "item_label": "7 · 019:20 problema",
+   "duration_s": 10.3,
+   "version": "b8ed59fd3037"
+  },
+  {
+   "clip": 17,
+   "file": "vesper_s01_017_02600.wav",
+   "speaker": "daniel",
+   "met": "026:00",
+   "item": 8,
+   "item_label": "8 · 026:00 reflexión",
+   "duration_s": 13.78,
+   "version": "4b9c1b70b899"
+  },
+  {
+   "clip": 18,
+   "file": "vesper_s01_018_02604.wav",
+   "speaker": "daniel",
+   "met": "026:04",
+   "item": 8,
+   "item_label": "8 · 026:00 reflexión",
+   "duration_s": 5.25,
+   "version": "5202851aa7ec"
+  },
+  {
+   "clip": 19,
+   "file": "vesper_s01_019_03110.wav",
+   "speaker": "daniel",
+   "met": "031:10",
+   "item": 9,
+   "item_label": "9 · 031:10 obstáculo",
+   "duration_s": 9.75,
+   "version": "e9c6f0ef09de"
+  },
+  {
+   "clip": 20,
+   "file": "vesper_s01_020_03114.wav",
+   "speaker": "daniel",
+   "met": "031:14",
+   "item": 9,
+   "item_label": "9 · 031:10 obstáculo",
+   "duration_s": 9.96,
+   "version": "273ddaa4d514"
+  },
+  {
+   "clip": 21,
+   "file": "vesper_s01_021_03845.wav",
+   "speaker": "daniel",
+   "met": "038:45",
+   "item": 10,
+   "item_label": "10 · 038:45 situación",
+   "duration_s": 12.13,
+   "version": "868f95090f2d"
+  },
+  {
+   "clip": 22,
+   "file": "vesper_s01_022_03850.wav",
+   "speaker": "daniel",
+   "met": "038:50",
+   "item": 10,
+   "item_label": "10 · 038:45 situación",
+   "duration_s": 8.13,
+   "version": "e9c352e78df1"
+  },
+  {
+   "clip": 23,
+   "file": "vesper_s01_023_04430.wav",
+   "speaker": "daniel",
+   "met": "044:30",
+   "item": 11,
+   "item_label": "11 · 044:30 evento",
+   "duration_s": 7.25,
+   "version": "8ed4370b3726"
+  },
+  {
+   "clip": 24,
+   "file": "vesper_s01_024_04433.wav",
+   "speaker": "daniel",
+   "met": "044:33",
+   "item": 11,
+   "item_label": "11 · 044:30 evento",
+   "duration_s": 7.23,
+   "version": "8e4dbbf26cea"
+  },
+  {
+   "clip": 25,
+   "file": "vesper_s01_025_05000.wav",
+   "speaker": "daniel",
+   "met": "050:00",
+   "item": 12,
+   "item_label": "12 · 050:00 recuerdo",
+   "duration_s": 13.16,
+   "version": "3649ae0de5f8"
+  },
+  {
+   "clip": 26,
+   "file": "vesper_s01_026_05003.wav",
+   "speaker": "daniel",
+   "met": "050:03",
+   "item": 12,
+   "item_label": "12 · 050:00 recuerdo",
+   "duration_s": 10.49,
+   "version": "00246f1e9ede"
+  },
+  {
+   "clip": 27,
+   "file": "vesper_s01_027_05720.wav",
+   "speaker": "daniel",
+   "met": "057:20",
+   "item": 13,
+   "item_label": "13 · 057:20 problema",
+   "duration_s": 7.33,
+   "version": "1109a1ec1d6a"
+  },
+  {
+   "clip": 28,
+   "file": "vesper_s01_028_05724.wav",
+   "speaker": "daniel",
+   "met": "057:24",
+   "item": 13,
+   "item_label": "13 · 057:20 problema",
+   "duration_s": 7.15,
+   "version": "61027c701719"
+  },
+  {
+   "clip": 29,
+   "file": "vesper_s01_029_05740.wav",
+   "speaker": "daniel",
+   "met": "057:40",
+   "item": 13,
+   "item_label": "13 · 057:20 problema",
+   "duration_s": 6.73,
+   "version": "078d871af11d"
+  },
+  {
+   "clip": 30,
+   "file": "vesper_s01_030_06300.wav",
+   "speaker": "daniel",
+   "met": "063:00",
+   "item": 14,
+   "item_label": "14 · 063:00 evento",
+   "duration_s": 9.0,
+   "version": "1f1346285b87"
+  },
+  {
+   "clip": 31,
+   "file": "vesper_s01_031_06303.wav",
+   "speaker": "daniel",
+   "met": "063:03",
+   "item": 14,
+   "item_label": "14 · 063:00 evento",
+   "duration_s": 8.017,
+   "version": "dbe2ab9ab0ae"
+  },
+  {
+   "clip": 32,
+   "file": "vesper_s01_032_06940.wav",
+   "speaker": "daniel",
+   "met": "069:40",
+   "item": 15,
+   "item_label": "15 · 069:40 reflexión",
+   "duration_s": 12.57,
+   "version": "70fb774b9077"
+  }
+ ]
+}
