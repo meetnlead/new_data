@@ -80,8 +80,16 @@ el sufijo `_a`.)
 - **Si lo aprueba:**
   - Agrega el clip a `libro.md`: el hecho nuevo, las palabras o imágenes que quedan gastadas y la fila de "Ajustes de voz".
   - Si cubrió un ítem, márcalo en la escaleta.
+  - **Entrégalo a Ableton:** `$PY tools/entregar.py N` (sube el WAV a la rama `audio-entregas`; en el PC entra solo por
+    la línea en uno o dos minutos).
   - Haz commit y push a la rama de trabajo.
 - **Si pide cambios:** edita esa línea de `clips.jsonl` (el texto, `tts` o `emotion`). El worker la vuelve a grabar sola.
   Vuelve al paso 3.
 - **Si quiere esa toma como voz ancla:** reinicia el worker con `--voice out/vesper_s01/voces/<archivo>.npz` y anótalo
   en "Ajustes de voz".
+
+
+## Stop
+Si el usuario dice "stop" (fin de la producción): corre `$PY tools/entregar.py --purge`, muéstrale la lista y **pide
+confirmación**. Solo con su sí, `$PY tools/entregar.py --purge --si`: borra la rama `audio-entregas` y los WAV de
+`out/`. Los textos quedan en git.

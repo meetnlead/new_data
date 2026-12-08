@@ -6,3 +6,4 @@ out/
 *.wav
 !examples/**/*.wav
 qt_body.json
+.audio-entregas/

@@ -76,7 +76,51 @@ $P install -e .
 ```
 Los modelos (unos 5 GB) se descargan en la primera grabación.
 
-## Llevar los audios a Ableton (Live 11)
-- Agrega en **Places** la carpeta donde guardas los WAV: los clips nuevos aparecen en el navegador.
-- Mientras la carpeta "claude files" no aparezca disponible para sesiones en la nube (Remote Control en la app de
-  Claude de Windows), los WAV llegan por el chat.
+## Llevar los audios a Ableton Live 12 (entrada de línea)
+Cada clip aprobado entra solo en Live, **como una entrada de línea real**: suena por un cable de audio virtual y Live
+lo graba en una pista armada.
+
+```
+chat (nube)                 GitHub                        tu PC (cada minuto)                    Ableton Live 12
+entregar.py N  ──push──▶  rama audio-entregas  ──pull──▶  actualizar.bat → linea.py  ──▶  VB-Cable ──▶ "Daniel · línea"
+                          (solo WAV + manifiesto)           (tarea "Vesper sync")      VesperLinea pulsa Grabar
+```
+
+- **`tools/entregar.py N`** (nube):
+  - copia el WAV aprobado a la rama huérfana `audio-entregas` (worktree en `.audio-entregas/`) y actualiza
+    `vesper_s01/manifest.json`: clip, archivo, hora, ítem de la escaleta, duración y versión (hash del WAV);
+  - copia allí también los archivos del PC (`linea.py`, `actualizar.bat`, `VesperLinea/`), así se actualizan solos;
+  - el audio **nunca** entra en la rama de trabajo.
+- **`tools/ableton/instalar.ps1`** (PC, una vez): uv, AbletonMCP (Remote Script + Claude Desktop, con telemetría y
+  dataset apagados), VesperLinea, VB-Cable, el clon de `audio-entregas` en `D:\abl_pro\b1ler files\vesper_entregas` y
+  la tarea programada "Vesper sync" (cada minuto, con la sesión de Windows abierta, sin ventana).
+- **`linea.py`** (PC): si Live no responde, sale y reintenta al minuto. Si responde:
+  - prepara la pista "Daniel · línea" (entrada Ext. In 1, armada, monitor Off, 60 BPM: 1 beat = 1 s);
+  - por cada clip pendiente, en orden: VesperLinea pone el cursor al final de lo grabado + 1,5 s (4 s y un locator si
+    empieza un ítem nuevo de la escaleta) y pulsa Grabar; `linea.py` reproduce el WAV en "CABLE Input"; al terminar,
+    VesperLinea para;
+  - anota lo grabado en `colocados.json`. Un clip rehecho (versión nueva) se graba otra vez al final.
+  - `actualizar.bat --prueba` graba un tono de 2 s para probar la línea.
+- **VesperLinea** (`tools/ableton/VesperLinea/`): Remote Script propio, puerto 9878. Existe porque AbletonMCP no puede
+  pulsar Grabar en el Arrangement. AbletonMCP sigue instalado para pedirle cosas a Claude Desktop (mezcla, efectos).
+
+### Ajustes de Live (una vez)
+- Settings → Link, Tempo & MIDI → Control Surface: fila 1 **AbletonMCP**, fila 2 **VesperLinea** (Input/Output: None).
+- Settings → Audio: **Driver Type MME/DirectX**, Input **CABLE Output (VB-Audio Virtual Cable)**, Output tu interfaz,
+  48 000 Hz. Con ASIO, Live usa un solo dispositivo para entrar y salir y no puede leer el cable.
+- Settings → Record, Warp & Launch: **Count-In None**.
+- Requiere Live 12.
+
+### Problemas frecuentes
+| Síntoma | Causa y arreglo |
+|---|---|
+| El log dice "Live no responde en el puerto 9878" | Live cerrado, o VesperLinea no está elegido en Control Surface |
+| `no input called 'Ext. In'` | La pista no ofrece entradas externas: revisa Settings → Audio → Input Device |
+| La pista graba silencio | Input Device no es "CABLE Output", o la entrada de la pista no es Ext. In 1 |
+| Suena entrecortado | Sube el Buffer Size en Settings → Audio (MME necesita 512 o más) |
+| No pasa nada | Revisa `vesper_sync.log` en la carpeta de entregas y la tarea "Vesper sync" en el Programador de tareas |
+
+### Stop: borrar el audio de la nube
+`python tools/entregar.py --purge` lista lo que se borraría; con `--si` borra la rama remota `audio-entregas`, su
+worktree y los WAV de `out/`. Pide confirmación al usuario antes de usar `--si`. En git quedan solo los textos; lo
+grabado vive en el proyecto de Ableton (usa "Collect All and Save") y en la carpeta de entregas del PC.
