@@ -1,15 +1,15 @@
 ﻿# Vesper -> Ableton Live 12: instalación única en Windows.
 #
-# Abre PowerShell (no hace falta como administrador) en la carpeta de este archivo y corre:
+# Guarda este archivo en cualquier carpeta, abre PowerShell (no como administrador) en ella y corre:
 #   powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 #
 # Qué hace, en orden (cada paso se salta si ya está hecho):
 #   1. Git y uv (el gestor de Python que usa AbletonMCP).
 #   2. AbletonMCP (ahujasid/ableton-mcp): su Remote Script en la User Library y su bloque en la configuración de
 #      Claude Desktop, con telemetría y dataset apagados.
-#   3. VesperLinea: el Remote Script que pulsa Grabar en el Arrangement.
-#   4. VB-Cable: el cable de audio virtual (pide permiso de administrador solo para el driver).
-#   5. Las entregas: clona la rama audio-entregas en D:\abl_pro\b1ler files\vesper_entregas.
+#   3. VB-Cable: el cable de audio virtual (pide permiso de administrador solo para el driver).
+#   4. Las entregas: clona la rama audio-entregas en D:\abl_pro\b1ler files\vesper_entregas (pide tu login de GitHub).
+#   5. VesperLinea: el Remote Script que pulsa Grabar en el Arrangement.
 #   6. La tarea programada "Vesper sync": corre actualizar.bat cada minuto mientras tu sesión de Windows está abierta.
 param(
     [string]$Destino = "D:\abl_pro\b1ler files\vesper_entregas",
@@ -65,12 +65,7 @@ foreach ($config in $configs) {
     Ok "Claude Desktop configurado: $config (respaldo en .respaldo)"
 }
 
-Paso "3. VesperLinea"
-Copy-Item -Recurse -Force (Join-Path $PSScriptRoot "VesperLinea") $RemoteScripts
-[Environment]::SetEnvironmentVariable("VESPER_REMOTE_SCRIPTS", $RemoteScripts, "User")
-Ok "VesperLinea en $RemoteScripts"
-
-Paso "4. VB-Cable"
+Paso "3. VB-Cable"
 $cable = Get-CimInstance Win32_SoundDevice | Where-Object { $_.Name -like "*VB-Audio*" }
 if ($cable) { Ok "ya instalado: $($cable.Name)" }
 else {
@@ -88,13 +83,18 @@ else {
     }
 }
 
-Paso "5. Entregas"
+Paso "4. Entregas"
 if (Test-Path (Join-Path $Destino ".git")) { git -C "$Destino" pull --ff-only origin audio-entregas }
 else {
     New-Item -ItemType Directory -Force -Path (Split-Path $Destino) | Out-Null
     git clone --single-branch --branch audio-entregas $Repo "$Destino"
 }
 Ok "entregas en $Destino"
+
+Paso "5. VesperLinea"
+Copy-Item -Recurse -Force (Join-Path $Destino "VesperLinea") $RemoteScripts
+[Environment]::SetEnvironmentVariable("VESPER_REMOTE_SCRIPTS", $RemoteScripts, "User")
+Ok "VesperLinea en $RemoteScripts"
 
 Paso "6. Tarea programada 'Vesper sync'"
 $vbs = Join-Path $Destino "vesper_sync.vbs"
