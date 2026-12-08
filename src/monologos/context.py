@@ -152,6 +152,8 @@ class Context(BaseModel):
     nonverbal: bool = False
     emotions: list[str] = Field(default_factory=lambda: list(DEFAULT_EMOTIONS))
     episode: Episode | None = None
+    # Extra voices for multi-speaker sessions: speaker name -> TTS voice (preset or reference file).
+    voices: dict[str, str] = Field(default_factory=dict)
 
     llm: LLMSettings = Field(default_factory=LLMSettings)
     tts: TTSSettings = Field(default_factory=TTSSettings)

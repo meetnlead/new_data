@@ -103,6 +103,10 @@ audio:
 
 seed: 2026
 
+# Other voices for short-clip sessions (a clip picks one with "speaker"). Meridian's preset is chosen by ear
+# in an audition before its first clip. Meridian never mentions Dorita.
+voices: {}
+
 episode:
   premise: >
     A man who obeys without knowing why can stay human only by telling the truth to someone he loves.

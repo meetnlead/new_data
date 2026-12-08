@@ -30,6 +30,10 @@ class Segment(BaseModel):
     # Short-chronicle sessions: spoken mission time and a working title (empty for long episodes).
     met: str = ""
     title: str = ""
+    # Short clips: who speaks (a key of the context's `voices`, empty = the narrator) and TTS overrides
+    # for this clip only (e.g. {"text_temp": 0.85}). Both are part of the render fingerprint.
+    speaker: str = ""
+    tts: dict[str, float] = Field(default_factory=dict)
     paragraphs: list[Paragraph]
 
     @property

@@ -63,6 +63,8 @@ class BarkBackend(TTSBackend):
         super().__init__(*args, **kwargs)
         self._loaded = False
         self._prev_full = None
+        # Full Bark history of recent takes, by seed: a kept take can be saved and reused as a voice.
+        self.histories: dict[int, dict] = {}
 
     def _models(self) -> tuple[bool, bool, bool]:
         """(text_small, coarse_small, fine_small)."""
@@ -110,6 +112,9 @@ class BarkBackend(TTSBackend):
                                  use_kv_caching=True)
         fine = generate_fine(coarse, history_prompt=history, temp=fine_temp, silent=True)
         self._prev_full = {"semantic_prompt": semantic, "coarse_prompt": coarse, "fine_prompt": fine}
+        self.histories[line.seed] = self._prev_full
+        while len(self.histories) > 16:
+            self.histories.pop(next(iter(self.histories)))
         return to_mono_float(codec_decode(fine))
 
 
