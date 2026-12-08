@@ -17,6 +17,19 @@ media frase si la nueva crónica lo necesita.
   como máximo, en medio de la frase y antes de un dato o de una decisión. El control de calidad no las cuenta como error.
 - Humor seco y escaso. Nada de frases poéticas largas: una imagen concreta y corta por clip.
 
+## Guía de realismo (desde el clip 032: un clip de 12–14 s a la vez)
+- **Duración:** de 26 a 34 palabras y menos de 220 caracteres, en una sola toma de Bark.
+- **Curva tonal con medida:**
+  - `...` para una pausa corta y `—` para un corte o una autocorrección ("I— I checked.").
+  - Una muletilla como máximo, antes de un dato o de una decisión.
+  - De vez en cuando, una frase que se apaga o un arranque en falso.
+  - MAYÚSCULAS en una palabra.
+  - Una etiqueta como máximo: `[sighs]`, `[clears throat]`, `[laughs]` o `[gasps]`.
+- **Temperatura base:** 0.7/0.7/0.5. En el clip 032 se comparan 0.7 y 0.85 de texto, y la elegida queda abajo, en
+  "Ajustes de voz".
+- **Voz ancla:** si el usuario elige una toma como referencia, su `.npz` va en "Ajustes de voz" y el worker se
+  reinicia con `--voice`.
+
 ## Hechos establecidos (por crónica)
 - **Fórmula de apertura que funciona en Bark:** "<tiempo> into the mission." y el nombre al final de una frase
   ("This is the first entry, Dorita."). Evitar "Mission hour …" al inicio y "Dorita..." tras pausa: Bark los traba.
@@ -58,6 +71,8 @@ Palabras de contenido que ya aparecieron dos o más veces, o imágenes que ya se
 
 ## Ajustes de voz
 Temperatura de Bark por crónica (semántica/gruesa/fina) y lo que se corrigió tras escuchar.
+
+**Vigente:** voz `v2/en_speaker_6` (preset) · temperaturas 0.7/0.7/0.5 · sin int8.
 
 | # | Toma elegida | Temperaturas | Error de pronunciación | Duración | Nota |
 |---|---|---|---|---|---|

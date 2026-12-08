@@ -8,7 +8,8 @@ context's audio settings, with a little silence at both ends for editing), and r
 Every chunk is transcribed with faster-whisper and re-voiced with another seed if it fails QA.
 
 Per clip, clips.jsonl may set:
-  "tts": {"text_temp": 0.85, ...}   TTS options for this clip only
+  "tts": {"text_temp": 0.85, ...}   TTS options for this clip only; "take": 1, 2... voices the same text again
+                                    with other seeds (a new take without editing the text)
   "speaker": "meridian"             a voice from the context's `voices:` table (default: the narrator)
 Editing a clip's text, options or speaker re-voices it.
 
@@ -120,6 +121,7 @@ def main() -> None:
     backend.max_sentences = args.max_sentences
     backend.max_chars = args.max_chars
     narrator_voice = args.voice or ctx.character.voice
+    base_seed = ctx.seed
     base_options = dict(backend.options)
     if args.int8:
         base_options["int8"] = True  # part of the cache key: quantized takes never mix with full-precision ones
@@ -148,6 +150,7 @@ def main() -> None:
         for seg in segments:
             if seg.index < args.start or (args.only and seg.index not in args.only):
                 continue
+            ctx.seed = base_seed + 1000 * int(seg.tts.get("take", 0))
             try:
                 apply_clip_settings(backend, base_options, ctx.voices, narrator_voice, seg)
             except ValueError as exc:
