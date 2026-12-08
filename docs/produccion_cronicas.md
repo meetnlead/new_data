@@ -38,6 +38,19 @@ día es `/cronica` (`.claude/skills/cronica/SKILL.md`): una vuelta escribe, grab
 | `--head/--tail` | Silencio antes y después de la voz, para editar en Ableton |
 | `--max-chars 230`, `--max-sentences 8` | Un clip de 12–14 s entra en una sola toma de Bark |
 
+## Voz ancla (`examples/vesper/voces/`)
+Son historias de Bark sacadas de la toma A del clip 004, la que dio la naturalidad y la risa espontánea que busca el
+usuario. Se usan con `--voice examples/vesper/voces/<archivo>.npz`.
+
+| Archivo | Prueba con int8, 6 textos | Nota |
+|---|---|---|
+| `daniel_004_completa.npz` (7,5 s) | 3 de 6 bien a la primera, con 2 balbuceos | Más continuidad de cadencia |
+| `daniel_004_corta.npz` (los últimos 3,4 s) | 4 de 6 bien a la primera, sin balbuceos (los 2 restantes son errores menores de transcripción) | Más confiable |
+
+- Una voz ancla **nunca** debe decir su propio texto: Bark repite la grabación de referencia (el clip 004 con su propia
+  ancla falló 3 de 3 veces).
+- Con ancla, cada toma tarda más o menos el doble que con el preset: unos 60–130 s por clip contra unos 35.
+
 ## Lecciones de los clips 001–031
 - **Dorita** sonaba robótica: queda fuera hasta que la voz sea natural.
 - **"Mission hour …" o "Dorita..." al inicio** se trababan. Funciona "<tiempo> into the mission." y el nombre al
