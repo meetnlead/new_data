@@ -15,13 +15,15 @@ Todos los comandos, desde la raíz del repo con `PY=${MONOLOGOS_PY:-/opt/monolog
    ```
    - La central (Tierra) entra solo con **conflicto**; la estación, solo cuando Víctor **necesita a un par**; en la
      cara oculta nadie contesta; un freno mantiene a Víctor solo en la mayoría de los clips.
-   - Escribe **según la decisión**: si dice `null`, Víctor está solo (cierra "Víctor, fuera."); si elige un coro, ese
-     coro tiene 1 o 2 réplicas cortas.
+   - Escribe **según la decisión**: si dice `null`, Víctor está solo; si elige un coro, su réplica va como **otro
+     fragmento corto, aparte**, después del de Víctor.
 3. **Escribe** una línea en `clips.jsonl` con la decisión copiada en `director` y los **elementos narrativos** que
    introduce o mueve (`tipo`: conflicto, obstáculo, aliado, antagonista, certeza, duda, pista o recuerdo; `estado`:
-   abierto, tensando o resuelto; `con`: central, estacion o null). Cada línea hablada, de hasta ~20 palabras.
-   - Víctor: calmado, preciso, frases cortas; técnico, con fisuras que corta con un dato. Números en letras. Mundo
-     abstracto: sin países ni lugares reales.
+   abierto, tensando o resuelto; `con`: central, estacion o null).
+   - **Un fragmento = una línea de 3 a 12 s** (de 6 a 25 palabras), una sola toma: se graba en 25–50 s.
+   - Natural, no guion: sin "Víctor, cambio/fuera" en cada audio; muletillas, pausas y cortes (ver `personaje.md` y
+     `aprendizajes.md`). Números en letras. Mundo abstracto: sin países ni lugares reales.
+   - Uno por uno: el siguiente se escribe improvisando sobre lo que acaba de sonar.
 4. **Graba**: `$PY tools/umbral/escena.py <N>` → `out/umbral/<nnn>_<fase>.wav` (radio) y las tomas secas.
 5. **Muestra** el WAV al usuario con su ficha (quién habla, voz, decisión del director y por qué, WER) y **espera su
    visto bueno**.

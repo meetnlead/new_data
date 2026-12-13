@@ -6,7 +6,8 @@ ahora y los interlocutores son dos **coros de voces** que eligen al azar quién 
 
 ## Concepto
 
-Radios cortas de un piloto espacial, de 10 a 40 segundos **y nunca más de 40**. La historia no tiene una duración
+**Fragmentos de pocos segundos (3 a 12 s)**: lo que un piloto dice al micrófono mientras trabaja, y queda registrado como
+parte de la comunicación. Nunca más de 40 s. La historia no tiene una duración
 objetivo: se estira tanto como se pueda. El oyente la arma de a poco, a medida que el piloto acumula transmisiones.
 Las voces van de fondo, como una radio lejana sobre música ambiental. La música se produce aparte.
 
@@ -57,11 +58,15 @@ La mayoría de las transmisiones son de **Víctor solo** (entre el 65 y el 75 %)
 **Los silencios.** A veces la Tierra contesta y a veces nadie responde. En la cara oculta de la Luna la radio queda
 bloqueada, y él habla igual. Esas son las transmisiones más íntimas.
 
-## Rituales de radio
+## Cómo suena (realismo, no guion)
 
-- **Apertura:** "Central, aquí Víctor…" (o "Estación, aquí Víctor…") y, en órbita, la cuenta de vueltas.
-- **Cierre con respuesta:** "Víctor, cambio."
-- **Cierre sin respuesta:** "Víctor, fuera."
+- **Nada de rituales en cada audio.** Sin "Víctor, cambio" ni "Víctor, fuera" de cierre: solo cuando la situación lo
+  pide (llama a la central, se despide antes de la cara oculta).
+- Habla **mientras hace algo**: lee un dato, ajusta una válvula, se interrumpe, retoma.
+- **Marcas de realismo** (con medida, como en Vesper): "eh", "a ver", "bueno" antes de un dato o una decisión; `...`
+  para una pausa; `—` para un corte o una autocorrección; una palabra en MAYÚSCULAS; a veces una etiqueta:
+  `[sighs]`, `[laughs]`, `[clears throat]`.
+- Palabras cortas y comunes: Bark traba las largas ("acoplamiento", "despegue").
 
 ## Fases (se alternan, no siguen el orden de los hechos)
 
