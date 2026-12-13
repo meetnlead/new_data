@@ -580,6 +580,16 @@
    "item_label": "058 · orbita · central",
    "duration_s": 19.69,
    "version": "e664da38df4c"
+  },
+  {
+   "clip": 59,
+   "file": "059_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 59,
+   "item_label": "059 · orbita · solo",
+   "duration_s": 8.383,
+   "version": "a148f66ad115"
   }
  ],
  "pista": "Víctor · línea"
