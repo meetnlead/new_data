@@ -462,7 +462,7 @@
  },
  "soltar o no": {
   "tipo": "duda",
-  "descripcion": "decide: no lo suelta en la cara oculta; espera a ver las balizas con sus propios ojos",
+  "descripcion": "última vuelta antes del ultimátum: decide llevarla él mismo, despacio",
   "primer_clip": 29,
   "apariciones": [
    {
@@ -479,10 +479,15 @@
     "clip": 35,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 67,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 35
+  "ultimo_clip": 67
  },
  "la órbita real": {
   "tipo": "pista",
@@ -659,5 +664,19 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 63
+ },
+ "la entrega en manual": {
+  "tipo": "conflicto",
+  "descripcion": "no suelta la carga: la va a bajar él, en manual, para ver quién la espera",
+  "primer_clip": 68,
+  "apariciones": [
+   {
+    "clip": 68,
+    "estado": "abierto",
+    "con": "central"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 68
  }
 }
