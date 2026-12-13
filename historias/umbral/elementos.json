@@ -59,7 +59,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "cambia de táctica: le ofrece volver antes a casa",
+  "descripcion": "la enfrenta con lo que vio dentro de la carga",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -101,10 +101,15 @@
     "clip": 52,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 58,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 52
+  "ultimo_clip": 58
  },
  "las balizas": {
   "tipo": "pista",
@@ -574,7 +579,7 @@
  },
  "la carga": {
   "tipo": "pista",
-  "descripcion": "dentro no hay instrumentos: hay una baliza igual a las del cráter",
+  "descripcion": "la baliza a bordo parpadea al mismo ritmo que las de abajo: se están hablando",
   "primer_clip": 55,
   "apariciones": [
    {
@@ -586,9 +591,14 @@
     "clip": 56,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 57,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 56
+  "ultimo_clip": 57
  }
 }
