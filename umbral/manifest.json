@@ -40,6 +40,16 @@
    "item_label": "004 · tierra · solo",
    "duration_s": 18.21,
    "version": "26c432543cb3"
+  },
+  {
+   "clip": 5,
+   "file": "005_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 5,
+   "item_label": "005 · orbita · solo",
+   "duration_s": 15.01,
+   "version": "511cf894d869"
   }
  ],
  "pista": "Víctor · línea"
