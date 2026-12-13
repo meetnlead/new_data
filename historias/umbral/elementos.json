@@ -127,7 +127,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "pide ayuda para leer la órbita real antes de soltar el satélite",
+  "descripcion": "les cuenta que las balizas responden a su paso",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -149,10 +149,15 @@
     "clip": 30,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 39,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 30
+  "ultimo_clip": 39
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -426,5 +431,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 34
+ },
+ "el instructor de la torre": {
+  "tipo": "recuerdo",
+  "descripcion": "en la torre le enseñaron a no apurar una decisión: mirar dos veces",
+  "primer_clip": 40,
+  "apariciones": [
+   {
+    "clip": 40,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 40
  }
 }
