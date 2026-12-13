@@ -107,7 +107,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "los busca para hablar de las luces que la central niega",
+  "descripcion": "les cuenta lo del simulador; uno le responde con calma y un dato a favor",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -119,10 +119,15 @@
     "clip": 12,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 26,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 12
+  "ultimo_clip": 26
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -301,5 +306,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 24
+ },
+ "el mismo propulsor": {
+  "tipo": "pista",
+  "descripcion": "en el simulador fallaba el mismo lateral: ¿lo sabían?",
+  "primer_clip": 25,
+  "apariciones": [
+   {
+    "clip": 25,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 25
  }
 }
