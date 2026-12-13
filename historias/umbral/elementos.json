@@ -243,17 +243,22 @@
  },
  "qué esconde la misión": {
   "tipo": "duda",
-  "descripcion": "pregunta a la estación si saben qué hay en las balizas",
+  "descripcion": "decide seguir mirando aunque no le den permiso",
   "primer_clip": 20,
   "apariciones": [
    {
     "clip": 20,
     "estado": "abierto",
     "con": "estacion"
+   },
+   {
+    "clip": 23,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 20
+  "estado": "tensando",
+  "ultimo_clip": 23
  },
  "las bitácoras del satélite": {
   "tipo": "pista",
@@ -282,5 +287,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 22
+ },
+ "las prácticas en la torre": {
+  "tipo": "recuerdo",
+  "descripcion": "simulador: falló el mismo propulsor tres veces seguidas",
+  "primer_clip": 24,
+  "apariciones": [
+   {
+    "clip": 24,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 24
  }
 }
