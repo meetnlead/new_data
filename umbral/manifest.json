@@ -710,6 +710,16 @@
    "item_label": "071 · orbita · solo",
    "duration_s": 10.623,
    "version": "a2ec682b6f5e"
+  },
+  {
+   "clip": 72,
+   "file": "072_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 72,
+   "item_label": "072 · satelite · solo",
+   "duration_s": 14.757,
+   "version": "4a2731c238f5"
   }
  ],
  "pista": "Víctor · línea"
