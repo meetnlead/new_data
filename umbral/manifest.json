@@ -830,6 +830,16 @@
    "item_label": "083 · satelite · solo",
    "duration_s": 10.637,
    "version": "f148ac199c6c"
+  },
+  {
+   "clip": 84,
+   "file": "084_regreso.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 84,
+   "item_label": "084 · regreso · central",
+   "duration_s": 17.903,
+   "version": "88f4cecddb99"
   }
  ],
  "pista": "Víctor · línea"
