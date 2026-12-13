@@ -157,7 +157,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les pregunta qué harían ellos con la oferta de volver",
+  "descripcion": "les pide que le digan quién espera la entrega",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -199,10 +199,15 @@
     "clip": 54,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 62,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 54
+  "ultimo_clip": 62
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -281,7 +286,7 @@
  },
  "la nave como compañera": {
   "tipo": "aliado",
-  "descripcion": "le pide a la nave que no deje que la tomen desde abajo",
+  "descripcion": "la nave le devuelve calma: los ruidos de siempre",
   "primer_clip": 15,
   "apariciones": [
    {
@@ -293,10 +298,15 @@
     "clip": 43,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 61,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 43
+  "ultimo_clip": 61
  },
  "la camioneta del padre": {
   "tipo": "recuerdo",
@@ -610,5 +620,19 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 57
+ },
+ "quién espera la entrega": {
+  "tipo": "pista",
+  "descripcion": "primera pista sobre el destinatario",
+  "primer_clip": 62,
+  "apariciones": [
+   {
+    "clip": 62,
+    "estado": "abierto",
+    "con": "estacion"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 62
  }
 }
