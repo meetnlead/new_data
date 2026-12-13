@@ -571,5 +571,24 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 54
+ },
+ "la carga": {
+  "tipo": "pista",
+  "descripcion": "dentro no hay instrumentos: hay una baliza igual a las del cráter",
+  "primer_clip": 55,
+  "apariciones": [
+   {
+    "clip": 55,
+    "estado": "abierto",
+    "con": null
+   },
+   {
+    "clip": 56,
+    "estado": "tensando",
+    "con": null
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 56
  }
 }
