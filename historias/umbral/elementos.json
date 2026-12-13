@@ -1,7 +1,7 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "en la cara oculta le habla al padre: por primera vez tiene miedo",
+  "descripcion": "frente a la cúpula que se abre, recuerda al padre mirando desde la camioneta",
   "primer_clip": 1,
   "apariciones": [
    {
@@ -28,10 +28,15 @@
     "clip": 60,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 77,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 60
+  "ultimo_clip": 77
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -69,7 +74,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "último intento: abortar el aterrizaje",
+  "descripcion": "por primera vez suena asustada: le pide que no entre",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -126,10 +131,15 @@
     "clip": 73,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 78,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 73
+  "ultimo_clip": 78
  },
  "las balizas": {
   "tipo": "pista",
