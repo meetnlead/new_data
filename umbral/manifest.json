@@ -1210,6 +1210,16 @@
    "item_label": "121 · cuarentena · solo",
    "duration_s": 12.357,
    "version": "4524ec57f921"
+  },
+  {
+   "clip": 122,
+   "file": "122_cuarentena.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 122,
+   "item_label": "122 · cuarentena · solo",
+   "duration_s": 5.93,
+   "version": "beea42f75b83"
   }
  ],
  "pista": "Víctor · línea"
