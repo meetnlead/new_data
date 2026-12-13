@@ -162,7 +162,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les pide que le digan quién espera la entrega",
+  "descripcion": "le ofrecen un plan de regreso por su cuenta si no suelta",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -209,10 +209,15 @@
     "clip": 62,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 66,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 62
+  "ultimo_clip": 66
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -580,7 +585,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "ahora el regreso depende de soltar la carga",
+  "descripcion": "calcula el combustible: sin la ventana de regreso no alcanza",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -602,10 +607,15 @@
     "clip": 64,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 65,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 64
+  "ultimo_clip": 65
  },
  "la carga": {
   "tipo": "pista",
