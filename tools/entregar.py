@@ -153,6 +153,45 @@ def deliver(numbers: list[int], clips_path: Path, outline_path: Path, out_dir: P
     return entries
 
 
+def deliver_umbral(numbers: list[int], clips_path: Path = ROOT / "historias/umbral/clips.jsonl",
+                   out_dir: Path = ROOT / "out/umbral", tree: Path | None = None) -> list[dict]:
+    """Misión Umbral: one finished transmission per number -> umbral/ on the branch, and Umbral becomes the story the
+    PC's panel plays (serie.json)."""
+    import json as _json
+
+    clips = {}
+    for line in clips_path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            c = _json.loads(line)
+            clips[c["clip"]] = c
+    tree = tree or ensure_worktree()
+    dest = tree / "umbral"
+    dest.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for n in numbers:
+        clip = clips[n]
+        src = out_dir / f"{n:03d}_{clip.get('fase', 'x')}.wav"
+        if not src.exists():
+            raise SystemExit(f"missing {src}: voice the transmission first")
+        shutil.copy2(src, dest / src.name)
+        who = clip.get("director", {}).get("interlocutor") or "solo"
+        entries.append({"clip": n, "file": src.name, "speaker": who, "met": "", "item": n,
+                        "item_label": f"{n:03d} · {clip.get('fase', '')} · {who}",
+                        "duration_s": round(sf.info(str(dest / src.name)).duration, 3),
+                        "version": hashlib.sha1((dest / src.name).read_bytes()).hexdigest()[:12]})
+    path = dest / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    merged = update_manifest(manifest, entries)
+    merged.update(serie="umbral", pista="Víctor · línea")
+    path.write_text(json.dumps(merged, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (tree / "serie.json").write_text(json.dumps({"activa": "umbral"}) + "\n", encoding="utf-8")
+    for rel in PC_FILES:
+        target = tree / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / "tools" / "ableton" / rel, target)
+    return entries
+
+
 def purge(out_dirs: list[Path], really: bool) -> list[str]:
     actions = []
     if remote_has_branch():
@@ -181,6 +220,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--escaleta", type=Path, default=ROOT / "examples/vesper/s01/escaleta.md")
     ap.add_argument("--out", type=Path, default=ROOT / "out" / SERIES)
     ap.add_argument("--prefix", default=SERIES)
+    ap.add_argument("--serie", default=SERIES, help="vesper_s01 (default) or umbral")
     ap.add_argument("--purge", action="store_true", help="stop: delete all delivered and rendered audio")
     ap.add_argument("--si", action="store_true", help="with --purge: really delete (otherwise only list)")
     args = ap.parse_args(argv)
@@ -193,6 +233,11 @@ def main(argv: list[str] | None = None) -> int:
     if not args.clips:
         ap.error("give clip numbers, or --purge")
     numbers = parse_clips(args.clips)
+    if args.serie == "umbral":
+        entries = deliver_umbral(numbers)
+        pushed = push(WORKTREE, f"Umbral {numbers[0]:03d}" + (f"-{numbers[-1]:03d}" if len(numbers) > 1 else ""))
+        print(f"umbral {numbers} {'subido a' if pushed else 'sin cambios en'} origin/{BRANCH}")
+        return 0
     entries = deliver(numbers, args.clips_file, args.escaleta, args.out, args.prefix)
     label = f"{numbers[0]:03d}" if len(numbers) == 1 else f"{numbers[0]:03d}-{numbers[-1]:03d}"
     pushed = push(WORKTREE, f"Entrega {label}")

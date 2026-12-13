@@ -1,8 +1,9 @@
 """Play the approved Vesper clips into Ableton Live 12 through a virtual cable, as a real line input.
 
 The user's local panel (panel.py, http://127.0.0.1:8765) drives this: Iniciar runs `run()` in a loop, Detener cuts
-the sound and the recording at once. For each clip in <dir>/vesper_s01/manifest.json that is not yet in
-<dir>/colocados.json (or whose WAV changed), in order: the VesperLinea Remote Script (127.0.0.1:9878) puts the
+the sound and the recording at once. The active story is named in <dir>/serie.json ({"activa": "umbral"}; default
+vesper_s01). For each clip in <dir>/<serie>/manifest.json that is not yet in its colocados file (or whose WAV
+changed), in order: the VesperLinea Remote Script (127.0.0.1:9878) puts the
 playhead after the last recording on the line track and switches Arrangement Record on, this module plays the WAV
 into "CABLE Input" (VB-Audio Virtual Cable), and VesperLinea stops. Live records it from "CABLE Output" on the armed
 track. A clip cut by Detener is not marked, so the next Iniciar records it again in full.
@@ -95,6 +96,13 @@ def git_pull(folder: Path) -> None:
                        capture_output=True, timeout=60)
 
 
+def active(folder: Path) -> tuple[str, Path, Path]:
+    """(series, its manifest, its record of placed clips). Vesper keeps its original colocados.json."""
+    name = read_json(folder / "serie.json", {}).get("activa") or "vesper_s01"
+    placed = folder / ("colocados.json" if name == "vesper_s01" else f"colocados_{name}.json")
+    return name, folder / name / "manifest.json", placed
+
+
 def pending(manifest: dict, placed: dict) -> list[dict]:
     """Clips in manifest order whose current version has not been recorded yet."""
     return [c for c in manifest.get("clips", []) if placed.get(str(c["clip"]), {}).get("version") != c["version"]]
@@ -183,11 +191,14 @@ def record(live: Linea, play, wav: Path | None, start_s: float, stop: threading.
         live.send("parar")
 
 
-def run(folder: Path, live: Linea, play, track: str = TRACK, test: bool = False,
+def run(folder: Path, live: Linea, play, track: str | None = None, test: bool = False,
         stop: threading.Event | None = None, status=None) -> int:
     """Record every pending clip until done or stopped; returns how many were recorded completely."""
     stop = stop or threading.Event()
     status = status or (lambda text: None)
+    series, manifest_path, placed_path = active(folder)
+    manifest = read_json(manifest_path, {"clips": []})
+    track = track or manifest.get("pista") or TRACK
     ready = live.send("preparar", nombre=track, entrada="Ext. In", canal="1")
     log.info("Live listo: pista %r, entrada %s %s, armada %s", ready.get("nombre"), ready.get("entrada"),
              ready.get("canal"), ready.get("armada"))
@@ -198,9 +209,7 @@ def run(folder: Path, live: Linea, play, track: str = TRACK, test: bool = False,
         live.send("locator", segundos=start, nombre="prueba de línea")
         log.info("prueba: tono de 2 s grabado en %.1f s", start)
         return 1
-    placed_path = folder / "colocados.json"
     placed = read_json(placed_path, {})
-    manifest = read_json(folder / "vesper_s01" / "manifest.json", {"clips": []})
     last_item = max(placed.values(), key=lambda p: p.get("inicio_s", 0), default={}).get("item")
     recorded = 0
     for clip in pending(manifest, placed):
@@ -210,7 +219,7 @@ def run(folder: Path, live: Linea, play, track: str = TRACK, test: bool = False,
         start = (end + (ITEM_GAP_S if new_item else GAP_S)) if end else FIRST_S
         status(f"grabando clip {clip['clip']}")
         try:
-            record(live, play, folder / "vesper_s01" / clip["file"], start, stop)
+            record(live, play, manifest_path.parent / clip["file"], start, stop)
         except Stopped:
             log.info("detenido: clip %s cortado; se grabará completo en el próximo Iniciar", clip["clip"])
             break
@@ -281,7 +290,7 @@ def main(argv: list[str] | None = None, spawn=subprocess.Popen) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dir", type=Path, default=Path(__file__).resolve().parent)
     ap.add_argument("--dispositivo", default="CABLE Input")
-    ap.add_argument("--pista", default=TRACK)
+    ap.add_argument("--pista", default=None, help="track name (default: the active story's, or " + TRACK + ")")
     ap.add_argument("--puerto", type=int, default=9878, help="VesperLinea's port in Live")
     ap.add_argument("--panel", type=int, default=PANEL_PORT, help="the local panel's port")
     ap.add_argument("--prueba", action="store_true", help="record a 2 s tone to check the line")

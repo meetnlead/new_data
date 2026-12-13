@@ -1,6 +1,8 @@
 """Misión Umbral — voice transmissions with Bark (int8, KV cache) and build them as radio.
 
-    python tools/umbral/escena.py 1 2 3
+    python tools/umbral/escena.py 1 2 3          # these transmissions, one after the other
+    python tools/umbral/escena.py --continuo     # live: voice every new line of clips.jsonl as it appears, deliver
+                                                 # it to the PC's line at once and register it
 
 Each spoken line of historias/umbral/clips.jsonl is its own Bark take (Víctor with his voice; the central or the
 station with the voice and temperature the director chose), checked with Spanish Whisper (up to 2 takes, best WER
@@ -27,7 +29,7 @@ sys.path.insert(0, str(HERE.parent))
 from comun import OUT, STORY, get_clip, load_config, wer  # noqa: E402
 from radio import SR, montage, to_48k, treat  # noqa: E402
 
-TAKES = 2
+TAKES = 1          # live: one take per line; Whisper only measures (--tomas 2 keeps the better of two)
 GOOD_WER = 0.25
 
 
@@ -76,14 +78,14 @@ class Voices:
         return " ".join(s.text.strip() for s in segs)
 
 
-def render(clip: dict, voices: Voices, cfg: dict, out: Path) -> dict:
+def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES) -> dict:
     folder = out / f"{clip['clip']:03d}"
     folder.mkdir(parents=True, exist_ok=True)
     qa, parts = {}, []
     for k, line in enumerate(clip["lineas"], 1):
         voice, temp, treatment = voice_of(line, clip, cfg)
         best = None
-        for attempt in range(TAKES):
+        for attempt in range(takes):
             seed = int(cfg["semilla"]) * 1009 + clip["clip"] * 101 + k * 13 + 7919 * attempt
             started = time.time()
             audio = voices.take(line["texto"], voice, temp, seed)
@@ -111,9 +113,34 @@ def render(clip: dict, voices: Voices, cfg: dict, out: Path) -> dict:
     return qa
 
 
+def live(story: Path, out: Path, cfg: dict, voices: Voices, takes: int, poll: float = 2.0) -> None:
+    """Voice each transmission as soon as it is written, deliver it to the PC's line and register it."""
+    import entregar
+    import registro
+    from comun import read_jsonl
+
+    done = {e["clip"] for e in read_jsonl(story / "registro.jsonl")}
+    print(f"en vivo: esperando transmisiones nuevas en {story / 'clips.jsonl'}", flush=True)
+    while True:
+        for clip in read_jsonl(story / "clips.jsonl"):
+            if clip["clip"] in done:
+                continue
+            started = time.time()
+            render(clip, voices, cfg, out, takes)
+            entregar.deliver_umbral([clip["clip"]])
+            entregar.push(entregar.WORKTREE, f"Umbral {clip['clip']:03d} (en vivo)")
+            registro.main([str(clip["clip"]), "--nota", "emitido en vivo"])
+            done.add(clip["clip"])
+            print(f"clip {clip['clip']} entregado a la línea {time.time() - started:.0f} s después de escrito",
+                  flush=True)
+        time.sleep(poll)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("clips", type=int, nargs="+")
+    ap.add_argument("clips", type=int, nargs="*")
+    ap.add_argument("--continuo", action="store_true", help="live mode: voice, deliver and register each new clip")
+    ap.add_argument("--tomas", type=int, default=TAKES)
     ap.add_argument("--historia", type=Path, default=STORY)
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
@@ -124,7 +151,9 @@ def main(argv: list[str] | None = None) -> int:
             voice_of(line, clip, cfg)
     voices = Voices(cfg)
     for clip in clips:
-        render(clip, voices, cfg, args.out)
+        render(clip, voices, cfg, args.out, args.tomas)
+    if args.continuo:
+        live(args.historia, args.out, cfg, voices, args.tomas)
     return 0
 
 

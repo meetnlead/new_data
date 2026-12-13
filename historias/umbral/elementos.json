@@ -1,0 +1,16 @@
+{
+ "nadie te va a apurar": {
+  "tipo": "certeza",
+  "descripcion": "la frase del padre en el observatorio: lo sostiene en la rutina",
+  "primer_clip": 1,
+  "apariciones": [
+   {
+    "clip": 1,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 1
+ }
+}

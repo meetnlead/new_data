@@ -23,13 +23,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import linea  # noqa: E402
 
 log = linea.log
-INTERVAL_S = 30.0
+INTERVAL_S = 5.0  # new transmissions go into Live within seconds of being delivered
 
 
 class Manager:
     """Runs linea.run in a background thread between Iniciar and Detener."""
 
-    def __init__(self, folder: Path, live_port: int = 9878, device: str = "CABLE Input", track: str = linea.TRACK,
+    def __init__(self, folder: Path, live_port: int = 9878, device: str = "CABLE Input", track: str | None = None,
                  connect=None, player_factory=None, refresh=None, interval: float = INTERVAL_S):
         self.folder, self.live_port, self.device, self.track = folder, live_port, device, track
         self.connect = connect or (lambda: linea.Linea(port=self.live_port))
@@ -75,8 +75,8 @@ class Manager:
             try:
                 self._set("sincronizando")
                 self.refresh(self.folder)
-                todo = linea.pending(linea.read_json(self.folder / "vesper_s01" / "manifest.json", {"clips": []}),
-                                     linea.read_json(self.folder / "colocados.json", {}))
+                _, manifest_path, placed_path = linea.active(self.folder)
+                todo = linea.pending(linea.read_json(manifest_path, {"clips": []}), linea.read_json(placed_path, {}))
                 if todo:
                     self._pass()
                 else:
@@ -107,11 +107,12 @@ class Manager:
             self._set("esperando clips nuevos")
 
     def state(self) -> dict:
-        manifest = linea.read_json(self.folder / "vesper_s01" / "manifest.json", {"clips": []})
-        placed = linea.read_json(self.folder / "colocados.json", {})
+        series, manifest_path, placed_path = linea.active(self.folder)
+        manifest = linea.read_json(manifest_path, {"clips": []})
+        placed = linea.read_json(placed_path, {})
         return {"iniciado": self.running and not self.stop.is_set(), "actividad": self.activity,
                 "pendientes": len(linea.pending(manifest, placed)), "grabados": len(placed),
-                "total": len(manifest.get("clips", [])), "registro": list(LOG_TAIL)}
+                "total": len(manifest.get("clips", [])), "serie": series, "registro": list(LOG_TAIL)}
 
 
 LOG_TAIL: collections.deque[str] = collections.deque(maxlen=12)
@@ -151,7 +152,7 @@ async function refrescar(){
   document.getElementById("estado").className="estado"+(s.iniciado?" on":"");
   document.getElementById("modo").textContent=s.iniciado?"Iniciado":"Detenido";
   document.getElementById("actividad").textContent=s.actividad;
-  document.getElementById("cuenta").textContent=s.grabados+" grabados · "+s.pendientes+" pendientes · "+s.total+" entregados";
+  document.getElementById("cuenta").textContent=s.serie+" · "+s.grabados+" grabados · "+s.pendientes+" pendientes · "+s.total+" entregados";
   document.getElementById("registro").textContent=s.registro.join("\\n");
   document.getElementById("iniciar").disabled=s.iniciado;document.getElementById("detener").disabled=!s.iniciado;
  }catch(e){document.getElementById("modo").textContent="Panel apagado";}
