@@ -180,6 +180,16 @@
    "item_label": "018 · orbita · solo",
    "duration_s": 6.93,
    "version": "959bbced284c"
+  },
+  {
+   "clip": 19,
+   "file": "019_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 19,
+   "item_label": "019 · tierra · solo",
+   "duration_s": 11.25,
+   "version": "3c10ab4c417d"
   }
  ],
  "pista": "Víctor · línea"
