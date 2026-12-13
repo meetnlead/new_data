@@ -60,6 +60,16 @@
    "item_label": "006 · orbita · solo",
    "duration_s": 6.93,
    "version": "67f1c333363f"
+  },
+  {
+   "clip": 7,
+   "file": "007_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 7,
+   "item_label": "007 · orbita · solo",
+   "duration_s": 11.09,
+   "version": "c3736a91fb4f"
   }
  ],
  "pista": "Víctor · línea"
