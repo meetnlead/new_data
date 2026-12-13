@@ -1,7 +1,7 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "frente a la cúpula que se abre, recuerda al padre mirando desde la camioneta",
+  "descripcion": "última cara oculta antes de volver: la frase del padre cierra un ciclo",
   "primer_clip": 1,
   "apariciones": [
    {
@@ -33,10 +33,15 @@
     "clip": 77,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 90,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 77
+  "ultimo_clip": 90
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -845,5 +850,19 @@
   ],
   "estado": "resuelto",
   "ultimo_clip": 87
+ },
+ "lo que vio": {
+  "tipo": "certeza",
+  "descripcion": "acepta el silencio en voz alta, pero guarda la grabación de la estación",
+  "primer_clip": 89,
+  "apariciones": [
+   {
+    "clip": 89,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 89
  }
 }
