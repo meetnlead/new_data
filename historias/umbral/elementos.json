@@ -59,7 +59,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "exige el informe de la expulsión que no ocurrió",
+  "descripcion": "amenaza con el control remoto: ya no pide, ordena",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -86,10 +86,15 @@
     "clip": 36,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 42,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 36
+  "ultimo_clip": 42
  },
  "las balizas": {
   "tipo": "pista",
@@ -445,5 +450,33 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 40
+ },
+ "mirar dos veces": {
+  "tipo": "certeza",
+  "descripcion": "aplica la regla del instructor a las balizas: una vuelta más para mirar",
+  "primer_clip": 41,
+  "apariciones": [
+   {
+    "clip": 41,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 41
+ },
+ "el control remoto": {
+  "tipo": "obstaculo",
+  "descripcion": "la central puede soltar el satélite sin él",
+  "primer_clip": 42,
+  "apariciones": [
+   {
+    "clip": 42,
+    "estado": "abierto",
+    "con": "central"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 42
  }
 }
