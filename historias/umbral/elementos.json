@@ -79,7 +79,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "le anuncia cuarentena y aislamiento: nadie lo escuchará",
+  "descripcion": "ahora en persona: le piden firmar que no vio nada",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -166,10 +166,15 @@
     "clip": 103,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 113,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 103
+  "ultimo_clip": 113
  },
  "las balizas": {
   "tipo": "pista",
@@ -923,7 +928,7 @@
  },
  "lo que vio": {
   "tipo": "certeza",
-  "descripcion": "última transmisión desde la nave antes de la cuarentena",
+  "descripcion": "se niega a firmar",
   "primer_clip": 89,
   "apariciones": [
    {
@@ -950,10 +955,15 @@
     "clip": 111,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 113,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 111
+  "ultimo_clip": 113
  },
  "el encendido de regreso": {
   "tipo": "obstaculo",
@@ -990,7 +1000,7 @@
  },
  "la cuarentena": {
   "tipo": "obstaculo",
-  "descripcion": "llegan los botes de recuperación con la orden de aislarlo",
+  "descripcion": "día uno en una sala blanca; le dejaron solo una grabadora",
   "primer_clip": 103,
   "apariciones": [
    {
@@ -1007,10 +1017,15 @@
     "clip": 111,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 112,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 111
+  "ultimo_clip": 112
  },
  "la reentrada": {
   "tipo": "obstaculo",
