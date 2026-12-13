@@ -200,6 +200,16 @@
    "item_label": "020 · orbita · estacion",
    "duration_s": 16.797,
    "version": "750eab2d6625"
+  },
+  {
+   "clip": 21,
+   "file": "021_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 21,
+   "item_label": "021 · satelite · solo",
+   "duration_s": 15.41,
+   "version": "8e28c97a23d5"
   }
  ],
  "pista": "Víctor · línea"
