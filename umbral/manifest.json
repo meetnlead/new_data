@@ -240,6 +240,16 @@
    "item_label": "024 · tierra · solo",
    "duration_s": 9.157,
    "version": "de03ef244e75"
+  },
+  {
+   "clip": 25,
+   "file": "025_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 25,
+   "item_label": "025 · orbita · solo",
+   "duration_s": 9.223,
+   "version": "d419a8a75513"
   }
  ],
  "pista": "Víctor · línea"
