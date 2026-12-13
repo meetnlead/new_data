@@ -1,7 +1,7 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "la frase del padre se vuelve decisión",
+  "descripcion": "en la cara oculta le habla al padre: por primera vez tiene miedo",
   "primer_clip": 1,
   "apariciones": [
    {
@@ -23,10 +23,15 @@
     "clip": 35,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 60,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 35
+  "ultimo_clip": 60
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -333,7 +338,7 @@
  },
  "qué esconde la misión": {
   "tipo": "duda",
-  "descripcion": "decide seguir mirando aunque no le den permiso",
+  "descripcion": "¿para quién son las balizas? ¿quién las espera?",
   "primer_clip": 20,
   "apariciones": [
    {
@@ -345,10 +350,15 @@
     "clip": 23,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 59,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 23
+  "ultimo_clip": 59
  },
  "las bitácoras del satélite": {
   "tipo": "pista",
