@@ -69,7 +69,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "ultimátum: sin entrega no hay regreso",
+  "descripcion": "último intento: abortar el aterrizaje",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -121,10 +121,15 @@
     "clip": 64,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 73,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 64
+  "ultimo_clip": 73
  },
  "las balizas": {
   "tipo": "pista",
@@ -658,7 +663,7 @@
  },
  "quién espera la entrega": {
   "tipo": "pista",
-  "descripcion": "al acercarse, todas las balizas se encienden a la vez, fijas: lo están esperando",
+  "descripcion": "queda encendida una sola luz, al final de la pista",
   "primer_clip": 62,
   "apariciones": [
    {
@@ -675,10 +680,15 @@
     "clip": 72,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 74,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 72
+  "ultimo_clip": 74
  },
  "la entrega en manual": {
   "tipo": "conflicto",
@@ -696,7 +706,7 @@
  },
  "el descenso": {
   "tipo": "obstaculo",
-  "descripcion": "pulsos cortos, contando; la pista se acerca",
+  "descripcion": "tocó la pista; silencio total, todas las luces se apagan menos una",
   "primer_clip": 69,
   "apariciones": [
    {
@@ -708,9 +718,14 @@
     "clip": 71,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 74,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 71
+  "estado": "resuelto",
+  "ultimo_clip": 74
  }
 }

@@ -71,14 +71,16 @@
   null,
   "estacion",
   null,
+  null,
+  "central",
   null
  ],
  "vuelta": 14,
  "fase": "satelite",
  "cara_oculta": false,
- "ultimo_clip": 72,
+ "ultimo_clip": 74,
  "ultima_voz": {
-  "central": "v2/en_speaker_9",
+  "central": "v2/en_speaker_0",
   "estacion": "v2/en_speaker_7"
  }
 }
