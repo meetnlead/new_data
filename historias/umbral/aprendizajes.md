@@ -6,3 +6,9 @@
 - Las voces suenan planas si el texto es formal: usar muletillas, pausas, cortes, una MAYÚSCULA y a veces una etiqueta, como en Vesper.
 - Velocidad: una toma por fragmento; nunca transmisiones que tarden minutos en grabarse.
 - En vivo, registrar la reacción real del usuario (no marcar todo como aprobado).
+
+## 2026-12-13 (segunda pausa)
+- La voz ancla en español balbuceó 2 de 3 tomas y duplicó el tiempo (86–96 s por toma): descartada por ahora.
+- Abrir un fragmento con números ('Tres... cuatro... cinco') trabó todas las tomas: abrir con palabras.
+- El usuario pidió más temperatura para que Víctor no suene plano: texto entre 0.90 y 0.95, sorteado por fragmento.
+- Un fragmento balbuceado nunca se entrega: se descarta y se reescribe con otras palabras.

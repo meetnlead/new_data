@@ -119,3 +119,34 @@ def test_learnings_accumulate(tmp_path):
 def test_spanish_words_and_wer():
     assert comun.words("Aquí Víctor, año ÑANDÚ") == ["aqui", "victor", "año", "ñandu"]
     assert comun.wer("Víctor, recibido.", "victor recibido") == 0
+
+
+def test_victor_temperature_range_is_drawn_per_clip_and_reproducible():
+    import escena
+
+    temps = {escena.victor_temp(CFG, n) for n in range(1, 60)}
+    assert all(0.90 <= t <= 0.95 for t in temps) and len(temps) > 1
+    assert escena.victor_temp(CFG, 7) == escena.victor_temp(CFG, 7)
+    assert escena.victor_temp({"victor": {"text_temp": 0.85}, "semilla": 1}, 3) == 0.85
+
+
+def test_babble_is_never_delivered(tmp_path):
+    import numpy as np
+    import escena
+
+    class Babbler:
+        last_history = {"semantic_prompt": np.zeros(1), "coarse_prompt": np.zeros((2, 1)), "fine_prompt": np.zeros((8, 1))}
+        takes = 0
+
+        def take(self, text, voice, temp, seed):
+            Babbler.takes += 1
+            return np.zeros(24000, "float32")
+
+        def heard(self, audio):
+            return "luxobia vialis bist no spite"
+
+    clip = {"clip": 9, "fase": "orbita", "director": {"interlocutor": None},
+            "lineas": [{"quien": "victor", "texto": "La válvula dos cerró por fin."}]}
+    qa = escena.render(clip, Babbler(), CFG, tmp_path)
+    assert qa["descartado"][0]["linea"] == 1 and Babbler.takes == escena.MAX_TAKES
+    assert (tmp_path / "009" / "descartado.json").exists() and not (tmp_path / "009_orbita.wav").exists()

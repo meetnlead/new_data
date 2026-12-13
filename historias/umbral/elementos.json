@@ -82,5 +82,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 4
+ },
+ "la válvula dos": {
+  "tipo": "obstaculo",
+  "descripcion": "no cierra del todo; la resuelve a golpes, a la vieja usanza",
+  "primer_clip": 5,
+  "apariciones": [
+   {
+    "clip": 5,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 5
  }
 }

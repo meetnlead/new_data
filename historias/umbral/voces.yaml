@@ -3,8 +3,8 @@ semilla: 4100            # semilla de la historia: la decisión del clip N usa s
 
 victor:
   voz: v2/es_speaker_2   # aprobada en la prueba de voces (13 dic)
-  ancla: historias/umbral/voces/victor_ancla.npz   # toma natural de 4.7 s ("Eh... a ver. Presión estable..."): nunca repetir ese texto
-  text_temp: 0.85
+  # ancla descartada (13 dic): en español balbuceó 2 de 3 tomas y duplicó el tiempo. Queda en voces/victor_ancla.npz.
+  text_temp: [0.90, 0.95]   # sorteada en cada fragmento (semilla del clip): más variación de tono y ritmo
   radio: piloto
 
 coros:

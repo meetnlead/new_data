@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -35,13 +36,22 @@ BABBLE_WER = 0.6   # a take this far from the text is Bark babbling: always voic
 MAX_TAKES = 3
 
 
+def victor_temp(cfg: dict, clip_number: int) -> float:
+    """Víctor's text temperature: fixed, or drawn from a [low, high] range with the clip's seed."""
+    temp = cfg["victor"]["text_temp"]
+    if isinstance(temp, (list, tuple)):
+        rng = random.Random(int(cfg["semilla"]) * 7907 + int(clip_number))
+        return round(rng.uniform(float(temp[0]), float(temp[1])), 2)
+    return float(temp)
+
+
 def voice_of(line: dict, clip: dict, cfg: dict) -> tuple[str, float, str]:
     """(Bark voice, text temperature, radio treatment) for one spoken line."""
     if line["quien"] == "victor":
         voice = cfg["victor"].get("ancla") or cfg["victor"]["voz"]
         if voice.endswith(".npz") and not Path(voice).is_absolute():
             voice = str(HERE.parents[1] / voice)
-        return voice, float(cfg["victor"]["text_temp"]), cfg["victor"]["radio"]
+        return voice, victor_temp(cfg, clip["clip"]), cfg["victor"]["radio"]
     d = clip.get("director", {})
     if d.get("interlocutor") != line["quien"]:
         raise ValueError(f"clip {clip['clip']}: {line['quien']} speaks but the director chose {d.get('interlocutor')}")
@@ -87,7 +97,7 @@ class Voices:
 def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES) -> dict:
     folder = out / f"{clip['clip']:03d}"
     folder.mkdir(parents=True, exist_ok=True)
-    qa, parts = {}, []
+    qa, parts, discarded = {}, [], []
     for k, line in enumerate(clip["lineas"], 1):
         voice, temp, treatment = voice_of(line, clip, cfg)
         best = None
@@ -106,12 +116,18 @@ def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES)
             if score <= GOOD_WER:
                 break
         score, audio, hyp, seed, history = best
+        if score > BABBLE_WER:
+            discarded.append({"linea": k, "quien": line["quien"], "wer": round(score, 2), "oido": hyp})
         audio48 = to_48k(audio, 24000)
         sf.write(folder / f"{k}_{line['quien']}.wav", audio48, SR, subtype="PCM_24")
         np.savez(folder / f"{k}_{line['quien']}.npz", **history)  # Bark history: a natural take can become an anchor
         parts.append(treat(audio48, cfg["radio"][treatment]))
         qa[str(k)] = {"quien": line["quien"], "voz": voice, "text_temp": temp, "semilla": seed, "wer": round(score, 2),
                       "oido": hyp, "dur_s": round(len(audio) / 24000, 2)}
+    if discarded:  # never deliver babble: the writer rewrites this fragment with other words
+        (folder / "descartado.json").write_text(json.dumps(discarded, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"clip {clip['clip']} descartado: balbuceo en {[d['linea'] for d in discarded]}", flush=True)
+        return {"descartado": discarded}
     mix = montage(parts)
     path = out / f"{clip['clip']:03d}_{clip.get('fase', 'x')}.wav"
     sf.write(path, mix, SR, subtype="PCM_24")
@@ -135,7 +151,10 @@ def live(story: Path, out: Path, cfg: dict, voices: Voices, takes: int, poll: fl
             if clip["clip"] in done:
                 continue
             started = time.time()
-            render(clip, voices, cfg, out, takes)
+            qa = render(clip, voices, cfg, out, takes)
+            done.add(clip["clip"])
+            if qa.get("descartado"):
+                continue
             entregar.deliver_umbral([clip["clip"]])
             entregar.push(entregar.WORKTREE, f"Umbral {clip['clip']:03d} (en vivo)")
             registro.main([str(clip["clip"]), "--nota", "emitido en vivo"])
