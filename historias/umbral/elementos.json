@@ -74,7 +74,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "por primera vez suena asustada: le pide que no entre",
+  "descripcion": "cambia el tono: ahora lo quiere de vuelta",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -136,10 +136,15 @@
     "clip": 78,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 84,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 78
+  "ultimo_clip": 84
  },
  "las balizas": {
   "tipo": "pista",
@@ -317,17 +322,22 @@
  },
  "el satélite y su viaje largo": {
   "tipo": "certeza",
-  "descripcion": "le habla al satélite: su viaje es mucho más largo que el de él",
+  "descripcion": "ahora entiende: el viaje largo no era de la carga, era del mensaje",
   "primer_clip": 14,
   "apariciones": [
    {
     "clip": 14,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 83,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 14
+  "estado": "tensando",
+  "ultimo_clip": 83
  },
  "la nave como compañera": {
   "tipo": "aliado",
@@ -640,7 +650,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "calcula el combustible: sin la ventana de regreso no alcanza",
+  "descripcion": "la central abre otra ventana de regreso",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -667,10 +677,15 @@
     "clip": 65,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 84,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 65
+  "ultimo_clip": 84
  },
  "la carga": {
   "tipo": "pista",
