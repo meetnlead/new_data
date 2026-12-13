@@ -800,6 +800,16 @@
    "item_label": "080 · satelite · solo",
    "duration_s": 8.917,
    "version": "ccf226bef9d6"
+  },
+  {
+   "clip": 81,
+   "file": "081_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 81,
+   "item_label": "081 · satelite · solo",
+   "duration_s": 10.263,
+   "version": "8b9164a0da54"
   }
  ],
  "pista": "Víctor · línea"
