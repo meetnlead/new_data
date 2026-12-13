@@ -352,17 +352,22 @@
  },
  "soltar o no": {
   "tipo": "duda",
-  "descripcion": "le habla al satélite antes de la expulsión adelantada",
+  "descripcion": "la mano en el interruptor; cuenta para no apurarse",
   "primer_clip": 29,
   "apariciones": [
    {
     "clip": 29,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 33,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 29
+  "ultimo_clip": 33
  },
  "la órbita real": {
   "tipo": "pista",
@@ -377,5 +382,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 31
+ },
+ "la cara oculta": {
+  "tipo": "obstaculo",
+  "descripcion": "pierde la señal con la mano en el interruptor: nadie ve lo que decide",
+  "primer_clip": 34,
+  "apariciones": [
+   {
+    "clip": 34,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 34
  }
 }

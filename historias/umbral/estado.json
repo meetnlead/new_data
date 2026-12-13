@@ -31,12 +31,14 @@
   null,
   "estacion",
   null,
-  "central"
+  "central",
+  null,
+  null
  ],
  "vuelta": 7,
- "fase": "satelite",
- "cara_oculta": false,
- "ultimo_clip": 32,
+ "fase": "orbita",
+ "cara_oculta": true,
+ "ultimo_clip": 34,
  "ultima_voz": {
   "central": "v2/en_speaker_4",
   "estacion": "v2/en_speaker_5"
