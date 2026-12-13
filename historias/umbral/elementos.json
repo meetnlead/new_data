@@ -222,7 +222,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "de noche vuelve a probar la frecuencia del papel",
+  "descripcion": "les pregunta si publicar la grabación",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -319,10 +319,15 @@
     "clip": 116,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 121,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 116
+  "ultimo_clip": 121
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1088,16 +1093,26 @@
  },
  "volver a volar": {
   "tipo": "conflicto",
-  "descripcion": "la tentación de otra misión a cambio del silencio",
+  "descripcion": "la estación también arriesga si publica",
   "primer_clip": 119,
   "apariciones": [
    {
     "clip": 119,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 120,
+    "estado": "tensando",
+    "con": null
+   },
+   {
+    "clip": 121,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 119
+  "estado": "tensando",
+  "ultimo_clip": 121
  }
 }
