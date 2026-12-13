@@ -79,7 +79,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "le dicta la versión oficial: despliegue nominal",
+  "descripcion": "sabe de la respuesta; ahora tiene miedo de lo que él diga",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -156,10 +156,15 @@
     "clip": 96,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 100,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 96
+  "ultimo_clip": 100
  },
  "las balizas": {
   "tipo": "pista",
@@ -845,7 +850,7 @@
  },
  "la señal de la cúpula": {
   "tipo": "pista",
-  "descripcion": "la estación nota que la señal cambió de ritmo",
+  "descripcion": "la cúpula recibió una respuesta",
   "primer_clip": 82,
   "apariciones": [
    {
@@ -862,10 +867,15 @@
     "clip": 98,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 99,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 98
+  "ultimo_clip": 99
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
