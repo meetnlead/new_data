@@ -333,17 +333,22 @@
  },
  "la expulsión adelantada": {
   "tipo": "conflicto",
-  "descripcion": "la central ordena soltar el satélite una vuelta antes de lo previsto",
+  "descripcion": "la central cuenta hacia atrás; él sabe adónde va el satélite",
   "primer_clip": 28,
   "apariciones": [
    {
     "clip": 28,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 32,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 28
+  "estado": "tensando",
+  "ultimo_clip": 32
  },
  "soltar o no": {
   "tipo": "duda",
@@ -358,5 +363,19 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 29
+ },
+ "la órbita real": {
+  "tipo": "pista",
+  "descripcion": "los números de la estación: el satélite no va lejos, va al cráter de las balizas",
+  "primer_clip": 31,
+  "apariciones": [
+   {
+    "clip": 31,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 31
  }
 }
