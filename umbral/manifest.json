@@ -440,6 +440,16 @@
    "item_label": "044 · orbita · estacion",
    "duration_s": 18.45,
    "version": "b991e42d399b"
+  },
+  {
+   "clip": 45,
+   "file": "045_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 45,
+   "item_label": "045 · orbita · solo",
+   "duration_s": 12.01,
+   "version": "457b69078204"
   }
  ],
  "pista": "Víctor · línea"
