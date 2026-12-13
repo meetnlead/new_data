@@ -1,0 +1,132 @@
+"""Misión Umbral — voice transmissions with Bark (int8, KV cache) and build them as radio.
+
+    python tools/umbral/escena.py 1 2 3
+
+Each spoken line of historias/umbral/clips.jsonl is its own Bark take (Víctor with his voice; the central or the
+station with the voice and temperature the director chose), checked with Spanish Whisper (up to 2 takes, best WER
+kept). Writes out/umbral/<nnn>_<fase>.wav (radio, 48 kHz / 24-bit), out/umbral/<nnn>/<k>_<quien>.wav (dry lines) and
+out/umbral/<nnn>/qa.json.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / "src"))
+sys.path.insert(0, str(HERE.parent))
+
+from comun import OUT, STORY, get_clip, load_config, wer  # noqa: E402
+from radio import SR, montage, to_48k, treat  # noqa: E402
+
+TAKES = 2
+GOOD_WER = 0.25
+
+
+def voice_of(line: dict, clip: dict, cfg: dict) -> tuple[str, float, str]:
+    """(Bark voice, text temperature, radio treatment) for one spoken line."""
+    if line["quien"] == "victor":
+        return cfg["victor"]["voz"], float(cfg["victor"]["text_temp"]), cfg["victor"]["radio"]
+    d = clip.get("director", {})
+    if d.get("interlocutor") != line["quien"]:
+        raise ValueError(f"clip {clip['clip']}: {line['quien']} speaks but the director chose {d.get('interlocutor')}")
+    return d["voz"], float(d["text_temp"]), cfg["coros"][line["quien"]]["radio"]
+
+
+class Voices:
+    def __init__(self, cfg: dict):
+        os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
+        import torch
+        from bark.generation import preload_models
+        from clip_worker import quantize_bark_int8
+        from faster_whisper import WhisperModel
+
+        torch.set_num_threads(os.cpu_count() or 4)
+        started = time.time()
+        preload_models(text_use_small=False, coarse_use_small=True, fine_use_small=True)
+        quantize_bark_int8()
+        self.asr = WhisperModel("small", device="cpu", compute_type="int8")
+        self.cfg, self.torch = cfg, torch
+        print(f"bark y whisper listos en {time.time() - started:.0f} s", flush=True)
+
+    def take(self, text: str, voice: str, text_temp: float, seed: int) -> np.ndarray:
+        from bark.generation import codec_decode, generate_coarse, generate_fine, generate_text_semantic
+        from monologos.tts.bark import max_duration_s
+
+        self.torch.manual_seed(seed)
+        np.random.seed(seed)
+        sem = generate_text_semantic(text, history_prompt=voice, temp=text_temp, silent=True, use_kv_caching=True,
+                                     max_gen_duration_s=max_duration_s(text))
+        coarse = generate_coarse(sem, history_prompt=voice, temp=self.cfg["coarse_temp"], silent=True,
+                                 use_kv_caching=True)
+        fine = generate_fine(coarse, history_prompt=voice, temp=self.cfg["fine_temp"], silent=True)
+        return codec_decode(fine)
+
+    def heard(self, audio24: np.ndarray) -> str:
+        x16 = np.interp(np.arange(0, len(audio24), 1.5), np.arange(len(audio24)), audio24).astype(np.float32)
+        segs, _ = self.asr.transcribe(x16, language="es", beam_size=3, initial_prompt=self.cfg.get("pista_whisper"))
+        return " ".join(s.text.strip() for s in segs)
+
+
+def render(clip: dict, voices: Voices, cfg: dict, out: Path) -> dict:
+    folder = out / f"{clip['clip']:03d}"
+    folder.mkdir(parents=True, exist_ok=True)
+    qa, parts = {}, []
+    for k, line in enumerate(clip["lineas"], 1):
+        voice, temp, treatment = voice_of(line, clip, cfg)
+        best = None
+        for attempt in range(TAKES):
+            seed = int(cfg["semilla"]) * 1009 + clip["clip"] * 101 + k * 13 + 7919 * attempt
+            started = time.time()
+            audio = voices.take(line["texto"], voice, temp, seed)
+            hyp = voices.heard(audio)
+            score = wer(line["texto"], hyp)
+            print(f"  {clip['clip']}.{k} {line['quien']:8s} toma {attempt + 1}: {len(audio) / 24000:4.1f} s en "
+                  f"{time.time() - started:3.0f} s  WER {score:.2f}  «{hyp}»", flush=True)
+            if best is None or score < best[0]:
+                best = (score, audio, hyp, seed)
+            if score <= GOOD_WER:
+                break
+        score, audio, hyp, seed = best
+        audio48 = to_48k(audio, 24000)
+        sf.write(folder / f"{k}_{line['quien']}.wav", audio48, SR, subtype="PCM_24")
+        parts.append(treat(audio48, cfg["radio"][treatment]))
+        qa[str(k)] = {"quien": line["quien"], "voz": voice, "text_temp": temp, "semilla": seed, "wer": round(score, 2),
+                      "oido": hyp, "dur_s": round(len(audio) / 24000, 2)}
+    mix = montage(parts)
+    path = out / f"{clip['clip']:03d}_{clip.get('fase', 'x')}.wav"
+    sf.write(path, mix, SR, subtype="PCM_24")
+    qa["total_s"] = round(len(mix) / SR, 2)
+    qa["archivo"] = str(path)
+    (folder / "qa.json").write_text(json.dumps(qa, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"clip {clip['clip']} -> {path} ({qa['total_s']} s)", flush=True)
+    return qa
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("clips", type=int, nargs="+")
+    ap.add_argument("--historia", type=Path, default=STORY)
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args(argv)
+    cfg = load_config(args.historia)
+    clips = [get_clip(args.historia, n) for n in args.clips]
+    for clip in clips:  # fail fast on a clip the director did not allow
+        for line in clip["lineas"]:
+            voice_of(line, clip, cfg)
+    voices = Voices(cfg)
+    for clip in clips:
+        render(clip, voices, cfg, args.out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

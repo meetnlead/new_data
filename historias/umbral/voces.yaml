@@ -1,0 +1,34 @@
+# Misión Umbral: voces, director y radio. Lo leen tools/umbral/director.py, escena.py y retrospectiva.py.
+semilla: 4100            # semilla de la historia: la decisión del clip N usa semilla * 100003 + N
+
+victor:
+  voz: v2/es_speaker_2   # aprobada en la prueba de voces (13 dic)
+  text_temp: 0.85
+  radio: piloto
+
+coros:
+  central:               # la Tierra: entra solo con conflicto
+    voces: [v2/es_speaker_9, v2/es_speaker_8, v2/es_speaker_0, v2/es_speaker_1, v2/es_speaker_5]
+    p: 0.8               # probabilidad de que conteste cuando hay conflicto (si no: silencio)
+    radio: directora
+  estacion:              # los pares: entra solo cuando Víctor necesita a un colega
+    voces: [v2/es_speaker_4, v2/es_speaker_3, v2/es_speaker_6, v2/es_speaker_7]
+    p: 0.7
+    radio: capitan
+
+text_temp_coros: [0.75, 0.95]   # se sortea en cada aparición: otra cadencia
+coarse_temp: 0.7
+fine_temp: 0.5
+
+freno:
+  ventana: 6             # en las últimas 6 transmisiones...
+  min_solos: 4           # ...al menos 4 de Víctor solo; si no, esta es solo (simulado: 65-70 % de solos)
+
+# Tratamiento de radio (guion/traspaso.md): estática antes de filtrar, doble paso alto y bajo, compresión.
+radio:
+  piloto:    {hp: 320, lp: 3000, estatica: 0.012, extra: "acompressor=threshold=0.08:ratio=6,volume=1.6"}
+  directora: {hp: 450, lp: 2600, estatica: 0.028, extra: "acompressor=threshold=0.08:ratio=8,volume=1.8"}
+  capitan:   {hp: 260, lp: 3400, estatica: 0.018, extra: "acompressor=threshold=0.1:ratio=5,volume=1.5"}
+
+# Whisper: pista con los nombres propios del mundo, para que la revisión no los confunda.
+pista_whisper: "Víctor, Central, Estación, excrutor lateral, balizas, bitácoras, cambio, fuera."
