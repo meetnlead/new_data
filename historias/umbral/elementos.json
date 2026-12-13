@@ -20,7 +20,7 @@
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
-  "descripcion": "en la cara oculta el lateral thruster tose; nadie lo oye",
+  "descripcion": "la tos del thruster: la central dice que está dentro de márgenes",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -37,14 +37,19 @@
     "clip": 16,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 17,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 16
+  "ultimo_clip": 17
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "niega lo de las balizas: 'fuera de tu lista de tareas'",
+  "descripcion": "minimiza la falla",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -56,10 +61,15 @@
     "clip": 8,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 17,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 8
+  "ultimo_clip": 17
  },
  "las balizas": {
   "tipo": "pista",
@@ -197,5 +207,19 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 15
+ },
+ "la camioneta del padre": {
+  "tipo": "recuerdo",
+  "descripcion": "dentro de márgenes, como la camioneta de su padre antes de quedarse sin frenos",
+  "primer_clip": 18,
+  "apariciones": [
+   {
+    "clip": 18,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 18
  }
 }
