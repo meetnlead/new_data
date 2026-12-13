@@ -310,6 +310,16 @@
    "item_label": "031 · satelite · solo",
    "duration_s": 10.277,
    "version": "c4a7d9872430"
+  },
+  {
+   "clip": 32,
+   "file": "032_satelite.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 32,
+   "item_label": "032 · satelite · central",
+   "duration_s": 13.943,
+   "version": "ad3250695ba2"
   }
  ],
  "pista": "Víctor · línea"
