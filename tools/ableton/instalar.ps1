@@ -9,7 +9,7 @@
 #      Claude Desktop, con telemetría y dataset apagados.
 #   3. VB-Cable: el cable de audio virtual (pide permiso de administrador solo para el driver).
 #   4. Las entregas: clona la rama audio-entregas en D:\abl_pro\b1ler files\vesper_entregas (pide tu login de GitHub).
-#   5. VesperLinea: el Remote Script que pulsa Grabar en el Arrangement.
+#   5. (Nada se instala dentro de Ableton: el panel solo envía audio por la línea.)
 #   6. La tarea programada "Vesper sync": cada minuto mantiene abierto el panel http://127.0.0.1:8765 (Iniciar/Detener).
 param(
     [string]$Destino = "D:\abl_pro\b1ler files\vesper_entregas",
@@ -91,11 +91,6 @@ else {
 }
 Ok "entregas en $Destino"
 
-Paso "5. VesperLinea"
-Copy-Item -Recurse -Force (Join-Path $Destino "VesperLinea") $RemoteScripts
-[Environment]::SetEnvironmentVariable("VESPER_REMOTE_SCRIPTS", $RemoteScripts, "User")
-Ok "VesperLinea en $RemoteScripts"
-
 Paso "6. Tarea programada 'Vesper sync'"
 $vbs = Join-Path $Destino "vesper_sync.vbs"
 $bat = Join-Path $Destino "actualizar.bat"
@@ -115,7 +110,7 @@ Paso "Falta, en Ableton Live 12 (una vez)"
 Write-Host @"
    1. Reinicia Claude Desktop y abre Live 12 (12.0.5 o posterior).
    2. Settings > Link, Tempo & MIDI > Control Surface:
-        fila 1 = AbletonMCP, fila 2 = VesperLinea (Input y Output en None en las dos).
+        fila 1 = AbletonMCP (opcional, para Claude Desktop). Nada más.
    3. Settings > Audio:
         Driver Type = MME/DirectX (con ASIO Live no puede leer el cable y tu interfaz a la vez),
         Audio Input Device = CABLE Output (VB-Audio Virtual Cable), Output = tu interfaz, Sample Rate = 48000.

@@ -7,7 +7,7 @@
 The branch holds only audio and the PC-side scripts:
 
     vesper_s01/<clip>.wav, vesper_s01/manifest.json    the approved takes and what linea.py needs to record them
-    linea.py, panel.py, actualizar.bat, VesperLinea/  copied from tools/ableton on every delivery (self-updating)
+    linea.py, panel.py, actualizar.bat                copied from tools/ableton on every delivery (self-updating)
 
 Delivering never makes a clip sound: the user plays them from the local panel (http://127.0.0.1:8765, Iniciar).
 
@@ -34,7 +34,7 @@ from monologos.script.models import Segment, read_script  # noqa: E402
 BRANCH = "audio-entregas"
 SERIES = "vesper_s01"
 WORKTREE = ROOT / ".audio-entregas"
-PC_FILES = ("linea.py", "panel.py", "actualizar.bat", "VesperLinea/__init__.py")
+PC_FILES = ("linea.py", "panel.py", "actualizar.bat")
 
 
 def clip_file(prefix: str, seg: Segment) -> str:
