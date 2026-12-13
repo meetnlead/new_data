@@ -710,7 +710,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "la Tierra ya ocupa toda la ventana",
+  "descripcion": "amerizaje: el olor del aire de la Tierra al abrir la válvula",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -757,10 +757,15 @@
     "clip": 106,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 110,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 106
+  "estado": "resuelto",
+  "ultimo_clip": 110
  },
  "la carga": {
   "tipo": "pista",
@@ -999,7 +1004,7 @@
  },
  "la reentrada": {
   "tipo": "obstaculo",
-  "descripcion": "plasma, vibración, la radio se corta por el calor",
+  "descripcion": "se abren los paracaídas",
   "primer_clip": 107,
   "apariciones": [
    {
@@ -1011,9 +1016,14 @@
     "clip": 108,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 109,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 108
+  "estado": "resuelto",
+  "ultimo_clip": 109
  }
 }
