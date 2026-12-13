@@ -197,7 +197,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "lo acompañan en el despegue",
+  "descripcion": "se despide de la estación antes del encendido de regreso",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -269,10 +269,15 @@
     "clip": 86,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 92,
+    "estado": "resuelto",
+    "con": "estacion"
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 86
+  "estado": "resuelto",
+  "ultimo_clip": 92
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -670,7 +675,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "la ventana de regreso tiene un precio: no contar nada",
+  "descripcion": "sale de la cara oculta y ve la Tierra asomar sobre el horizonte lunar",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -707,10 +712,15 @@
     "clip": 88,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 91,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 88
+  "ultimo_clip": 91
  },
  "la carga": {
   "tipo": "pista",

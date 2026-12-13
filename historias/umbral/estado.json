@@ -89,14 +89,16 @@
   null,
   "central",
   null,
-  null
+  null,
+  null,
+  "estacion"
  ],
  "vuelta": 16,
  "fase": "regreso",
- "cara_oculta": true,
- "ultimo_clip": 90,
+ "cara_oculta": false,
+ "ultimo_clip": 92,
  "ultima_voz": {
   "central": "v2/en_speaker_0",
-  "estacion": "v2/en_speaker_3"
+  "estacion": "v2/en_speaker_5"
  }
 }
