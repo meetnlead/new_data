@@ -500,6 +500,16 @@
    "item_label": "050 · orbita · solo",
    "duration_s": 12.543,
    "version": "c35a81757874"
+  },
+  {
+   "clip": 51,
+   "file": "051_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 51,
+   "item_label": "051 · tierra · solo",
+   "duration_s": 11.37,
+   "version": "34f690b7e345"
   }
  ],
  "pista": "Víctor · línea"
