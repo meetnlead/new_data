@@ -20,6 +20,16 @@
    "item_label": "002 · orbita · central",
    "duration_s": 21.41,
    "version": "3d6a38d0f89c"
+  },
+  {
+   "clip": 3,
+   "file": "003_orbita.wav",
+   "speaker": "estacion",
+   "met": "",
+   "item": 3,
+   "item_label": "003 · orbita · estacion",
+   "duration_s": 18.157,
+   "version": "be0f560ad39d"
   }
  ],
  "pista": "Víctor · línea"
