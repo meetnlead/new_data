@@ -16,3 +16,8 @@
 ## 2026-12-13 (tercera pausa)
 - Bark en español no da la calidad necesaria (balbuceo, mezcla de idiomas, palabras largas trabadas): la historia sigue en inglés.
 - A 0.90–0.95 en español la primera toma salió en inglés mezclado: subir la temperatura aumenta el balbuceo.
+
+## 2026-12-13 (cuarta pausa)
+- En inglés Víctor sale bien en la segunda toma cuando la primera balbucea: ~80–90 s por fragmento hasta la línea.
+- Réplicas largas de los coros balbucean (en_speaker_0, 3 de 3): réplicas de 4 a 8 palabras, directas.
+- Si la réplica de un coro balbucea, se omite y queda Víctor solo: no se pierde el fragmento.
