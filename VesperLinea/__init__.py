@@ -27,7 +27,7 @@ from _Framework.ControlSurface import ControlSurface
 
 HOST = "127.0.0.1"
 PORT = 9878
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MAX_TICKS = 100  # about 10 s at Live's ~100 ms display tick
 MONITOR_OFF = 2  # Track.current_monitoring_state: 0 In, 1 Auto, 2 Off
 
@@ -236,6 +236,9 @@ class VesperLinea(ControlSurface):
         if channel is not None:
             track.input_routing_channel = channel
         track.current_monitoring_state = MONITOR_OFF
+        for other in song.tracks:  # Live records every armed track: only the line track may be armed
+            if other is not track and getattr(other, "can_be_armed", False) and other.arm:
+                other.arm = False
         if track.can_be_armed:
             track.arm = True
         yield
@@ -251,12 +254,18 @@ class VesperLinea(ControlSurface):
             song.stop_playing()
             yield
         song.record_mode = False
+        if getattr(song, "loop", False):
+            song.loop = False  # an Arrangement loop would send the playhead back over what was just recorded
         song.current_song_time = target
         while abs(float(song.current_song_time) - target) > 1e-3:
             yield
         song.record_mode = True
-        song.start_playing()
+        # continue_playing starts where the playhead is; start_playing would start from Live's start marker
+        song.continue_playing()
         while not song.is_playing:
+            yield
+        if abs(float(song.current_song_time) - target) > 0.5:  # Live started elsewhere: jump to the target
+            song.current_song_time = target
             yield
         return {"grabando": bool(song.record_mode), "segundos": self._seconds(song.current_song_time)}
 

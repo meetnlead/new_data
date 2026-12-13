@@ -226,7 +226,9 @@ def run(folder: Path, live: Linea, play, track: str | None = None, test: bool = 
             break
         if new_item and clip.get("item_label"):
             live.send("locator", segundos=start, nombre=clip["item_label"])
-        end = float(live.send("estado", nombre=track).get("fin_s", start + clip.get("duration_s", 0)))
+        # Never trust a stale end from Live: the next clip always starts after this one.
+        reported = float(live.send("estado", nombre=track).get("fin_s", 0.0))
+        end = max(reported, start + float(clip.get("duration_s", 0)))
         placed[str(clip["clip"])] = {"version": clip["version"], "inicio_s": round(start, 3), "item": clip.get("item"),
                                      "file": clip["file"]}
         write_json(placed_path, placed)
