@@ -497,7 +497,7 @@
  },
  "soltar o no": {
   "tipo": "duda",
-  "descripcion": "última vuelta antes del ultimátum: decide llevarla él mismo, despacio",
+  "descripcion": "frente al hueco: duda una última vez antes de colocar la baliza",
   "primer_clip": 29,
   "apariciones": [
    {
@@ -519,10 +519,15 @@
     "clip": 67,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 80,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 67
+  "ultimo_clip": 80
  },
  "la órbita real": {
   "tipo": "pista",
@@ -683,7 +688,7 @@
  },
  "quién espera la entrega": {
   "tipo": "pista",
-  "descripcion": "junto a la última luz hay una cúpula, como las del observatorio de su padre",
+  "descripcion": "camina hacia la cúpula con la baliza en brazos; dentro hay un hueco con su misma forma",
   "primer_clip": 62,
   "apariciones": [
    {
@@ -710,10 +715,15 @@
     "clip": 76,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 79,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 76
+  "ultimo_clip": 79
  },
  "la entrega en manual": {
   "tipo": "conflicto",
