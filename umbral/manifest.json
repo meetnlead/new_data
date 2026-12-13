@@ -100,6 +100,16 @@
    "item_label": "010 · tierra · solo",
    "duration_s": 11.263,
    "version": "d48f4697bdba"
+  },
+  {
+   "clip": 11,
+   "file": "011_orbita.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 11,
+   "item_label": "011 · orbita · central",
+   "duration_s": 22.21,
+   "version": "084c4fc510c0"
   }
  ],
  "pista": "Víctor · línea"
