@@ -59,7 +59,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "amenaza con el control remoto: ya no pide, ordena",
+  "descripcion": "descubre que perdió el control; por primera vez la voz duda",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -91,10 +91,15 @@
     "clip": 42,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 46,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 42
+  "ultimo_clip": 46
  },
  "las balizas": {
   "tipo": "pista",
@@ -477,16 +482,21 @@
  },
  "el control remoto": {
   "tipo": "obstaculo",
-  "descripcion": "la central puede soltar el satélite sin él",
+  "descripcion": "tira del interruptor nueve: la nave queda solo en manual",
   "primer_clip": 42,
   "apariciones": [
    {
     "clip": 42,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 45,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 42
+  "estado": "tensando",
+  "ultimo_clip": 45
  }
 }
