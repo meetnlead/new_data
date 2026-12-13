@@ -1,7 +1,7 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "se la repite solo, para no apurarse",
+  "descripcion": "la frase del padre se vuelve decisión",
   "primer_clip": 1,
   "apariciones": [
    {
@@ -18,10 +18,15 @@
     "clip": 27,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 35,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 27
+  "ultimo_clip": 35
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -54,7 +59,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "le corta la pregunta",
+  "descripcion": "exige el informe de la expulsión que no ocurrió",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -76,10 +81,15 @@
     "clip": 22,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 36,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 22
+  "ultimo_clip": 36
  },
  "las balizas": {
   "tipo": "pista",
@@ -333,7 +343,7 @@
  },
  "la expulsión adelantada": {
   "tipo": "conflicto",
-  "descripcion": "la central cuenta hacia atrás; él sabe adónde va el satélite",
+  "descripcion": "no la hizo; ahora tiene que dar explicaciones",
   "primer_clip": 28,
   "apariciones": [
    {
@@ -345,14 +355,19 @@
     "clip": 32,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 36,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 32
+  "ultimo_clip": 36
  },
  "soltar o no": {
   "tipo": "duda",
-  "descripcion": "la mano en el interruptor; cuenta para no apurarse",
+  "descripcion": "decide: no lo suelta en la cara oculta; espera a ver las balizas con sus propios ojos",
   "primer_clip": 29,
   "apariciones": [
    {
@@ -364,10 +379,15 @@
     "clip": 33,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 35,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 33
+  "ultimo_clip": 35
  },
  "la órbita real": {
   "tipo": "pista",
