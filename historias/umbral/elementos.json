@@ -376,7 +376,7 @@
  },
  "la nave como compañera": {
   "tipo": "aliado",
-  "descripcion": "vuelve a la cabina: la nave lo recibe con sus ruidos de siempre",
+  "descripcion": "la nave sigue con él camino a casa; le pone nombre",
   "primer_clip": 15,
   "apariciones": [
    {
@@ -398,10 +398,15 @@
     "clip": 85,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 102,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 85
+  "ultimo_clip": 102
  },
  "la camioneta del padre": {
   "tipo": "recuerdo",
@@ -898,7 +903,7 @@
  },
  "lo que vio": {
   "tipo": "certeza",
-  "descripcion": "se niega a repetir la versión oficial palabra por palabra",
+  "descripcion": "decide contarlo al aterrizar",
   "primer_clip": 89,
   "apariciones": [
    {
@@ -910,10 +915,15 @@
     "clip": 96,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 101,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 96
+  "ultimo_clip": 101
  },
  "el encendido de regreso": {
   "tipo": "obstaculo",
