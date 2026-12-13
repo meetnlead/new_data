@@ -217,7 +217,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "un mensaje de la estación se cuela en la cuarentena",
+  "descripcion": "de noche vuelve a probar la frecuencia del papel",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -309,10 +309,15 @@
     "clip": 114,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 116,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 114
+  "ultimo_clip": 116
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -885,7 +890,7 @@
  },
  "la señal de la cúpula": {
   "tipo": "pista",
-  "descripcion": "la cúpula recibió una respuesta",
+  "descripcion": "el patrón de la respuesta: tres pulsos y una pausa, como las balizas que contaban",
   "primer_clip": 82,
   "apariciones": [
    {
@@ -907,10 +912,20 @@
     "clip": 99,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 116,
+    "estado": "tensando",
+    "con": "estacion"
+   },
+   {
+    "clip": 117,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 99
+  "ultimo_clip": 117
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
