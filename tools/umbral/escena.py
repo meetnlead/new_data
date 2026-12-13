@@ -38,7 +38,10 @@ MAX_TAKES = 3
 def voice_of(line: dict, clip: dict, cfg: dict) -> tuple[str, float, str]:
     """(Bark voice, text temperature, radio treatment) for one spoken line."""
     if line["quien"] == "victor":
-        return cfg["victor"]["voz"], float(cfg["victor"]["text_temp"]), cfg["victor"]["radio"]
+        voice = cfg["victor"].get("ancla") or cfg["victor"]["voz"]
+        if voice.endswith(".npz") and not Path(voice).is_absolute():
+            voice = str(HERE.parents[1] / voice)
+        return voice, float(cfg["victor"]["text_temp"]), cfg["victor"]["radio"]
     d = clip.get("director", {})
     if d.get("interlocutor") != line["quien"]:
         raise ValueError(f"clip {clip['clip']}: {line['quien']} speaks but the director chose {d.get('interlocutor')}")
@@ -72,6 +75,7 @@ class Voices:
         coarse = generate_coarse(sem, history_prompt=voice, temp=self.cfg["coarse_temp"], silent=True,
                                  use_kv_caching=True)
         fine = generate_fine(coarse, history_prompt=voice, temp=self.cfg["fine_temp"], silent=True)
+        self.last_history = {"semantic_prompt": sem, "coarse_prompt": coarse, "fine_prompt": fine}
         return codec_decode(fine)
 
     def heard(self, audio24: np.ndarray) -> str:
@@ -98,12 +102,13 @@ def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES)
             print(f"  {clip['clip']}.{k} {line['quien']:8s} toma {attempt + 1}: {len(audio) / 24000:4.1f} s en "
                   f"{time.time() - started:3.0f} s  WER {score:.2f}  «{hyp}»", flush=True)
             if best is None or score < best[0]:
-                best = (score, audio, hyp, seed)
+                best = (score, audio, hyp, seed, voices.last_history)
             if score <= GOOD_WER:
                 break
-        score, audio, hyp, seed = best
+        score, audio, hyp, seed, history = best
         audio48 = to_48k(audio, 24000)
         sf.write(folder / f"{k}_{line['quien']}.wav", audio48, SR, subtype="PCM_24")
+        np.savez(folder / f"{k}_{line['quien']}.npz", **history)  # Bark history: a natural take can become an anchor
         parts.append(treat(audio48, cfg["radio"][treatment]))
         qa[str(k)] = {"quien": line["quien"], "voz": voice, "text_temp": temp, "semilla": seed, "wer": round(score, 2),
                       "oido": hyp, "dur_s": round(len(audio) / 24000, 2)}
