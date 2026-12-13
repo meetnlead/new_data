@@ -21,6 +21,7 @@ import argparse
 import json
 import logging
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -261,7 +262,11 @@ def start_panel(folder: Path, port: int = PANEL_PORT, spawn=subprocess.Popen) ->
     """Start panel.py in the background (no window) unless it is already answering; True if started."""
     if panel_running(port):
         return False
-    cmd = [sys.executable, str(Path(__file__).with_name("panel.py")), "--dir", str(folder), "--puerto", str(port)]
+    panel = [str(Path(__file__).with_name("panel.py")), "--dir", str(folder), "--puerto", str(port)]
+    uv = shutil.which("uv")
+    # Through uv, like actualizar.bat: sys.executable inside `uv run --with` lacks the overlay (no sounddevice).
+    cmd = ([uv, "run", "--quiet", "--with", "sounddevice", "--with", "soundfile", "--with", "numpy", "python", *panel]
+           if uv else [sys.executable, *panel])
     kwargs = {"cwd": str(folder), "stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL,
               "stderr": subprocess.DEVNULL}
     if os.name == "nt":  # detached, no console, and outside the scheduled task's job so it outlives actualizar.bat
