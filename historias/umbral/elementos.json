@@ -79,7 +79,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "sabe de la respuesta; ahora tiene miedo de lo que él diga",
+  "descripcion": "le anuncia cuarentena y aislamiento: nadie lo escuchará",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -161,10 +161,15 @@
     "clip": 100,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 103,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 100
+  "ultimo_clip": 103
  },
  "las balizas": {
   "tipo": "pista",
@@ -207,7 +212,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "a medio camino, todavía alcanza la señal de la estación",
+  "descripcion": "les pide que guarden la grabación por si lo aíslan",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -289,10 +294,15 @@
     "clip": 98,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 104,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 98
+  "ultimo_clip": 104
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -957,5 +967,24 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 97
+ },
+ "la cuarentena": {
+  "tipo": "obstaculo",
+  "descripcion": "la grabación de la estación es su seguro",
+  "primer_clip": 103,
+  "apariciones": [
+   {
+    "clip": 103,
+    "estado": "abierto",
+    "con": "central"
+   },
+   {
+    "clip": 104,
+    "estado": "tensando",
+    "con": "estacion"
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 104
  }
 }
