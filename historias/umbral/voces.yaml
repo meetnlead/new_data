@@ -19,6 +19,9 @@ coros:
 
 text_temp_coros: [0.75, 0.9]   # se sortea en cada aparición: otra cadencia
 coarse_temp: 0.7
+# Producción continua (13 dic, pedido del usuario): una sola toma por fragmento y nunca se descarta. Los balbuceos y
+# los errores son parte de la radio desde la Luna.
+descartar_balbuceo: false
 fine_temp: 0.5
 
 freno:

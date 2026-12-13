@@ -103,7 +103,7 @@ def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES)
     for k, line in enumerate(clip["lineas"], 1):
         voice, temp, treatment = voice_of(line, clip, cfg)
         best = None
-        for attempt in range(MAX_TAKES):
+        for attempt in range(MAX_TAKES if cfg.get("descartar_balbuceo", True) else takes):
             if attempt >= takes and best[0] <= BABBLE_WER:
                 break
             seed = int(cfg["semilla"]) * 1009 + clip["clip"] * 101 + k * 13 + 7919 * attempt
@@ -118,7 +118,7 @@ def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES)
             if score <= GOOD_WER:
                 break
         score, audio, hyp, seed, history = best
-        if score > BABBLE_WER:
+        if score > BABBLE_WER and cfg.get("descartar_balbuceo", True):
             discarded.append({"linea": k, "quien": line["quien"], "wer": round(score, 2), "oido": hyp})
         audio48 = to_48k(audio, 24000)
         sf.write(folder / f"{k}_{line['quien']}.wav", audio48, SR, subtype="PCM_24")
