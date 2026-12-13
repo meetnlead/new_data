@@ -480,6 +480,16 @@
    "item_label": "048 · satelite · solo",
    "duration_s": 7.41,
    "version": "4c814db43f3a"
+  },
+  {
+   "clip": 49,
+   "file": "049_orbita.wav",
+   "speaker": "estacion",
+   "met": "",
+   "item": 49,
+   "item_label": "049 · orbita · estacion",
+   "duration_s": 14.263,
+   "version": "e67bfa918c5c"
   }
  ],
  "pista": "Víctor · línea"
