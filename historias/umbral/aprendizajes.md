@@ -12,3 +12,7 @@
 - Abrir un fragmento con números ('Tres... cuatro... cinco') trabó todas las tomas: abrir con palabras.
 - El usuario pidió más temperatura para que Víctor no suene plano: texto entre 0.90 y 0.95, sorteado por fragmento.
 - Un fragmento balbuceado nunca se entrega: se descarta y se reescribe con otras palabras.
+
+## 2026-12-13 (tercera pausa)
+- Bark en español no da la calidad necesaria (balbuceo, mezcla de idiomas, palabras largas trabadas): la historia sigue en inglés.
+- A 0.90–0.95 en español la primera toma salió en inglés mezclado: subir la temperatura aumenta el balbuceo.

@@ -6,6 +6,10 @@ ahora y los interlocutores son dos **coros de voces** que eligen al azar quién 
 
 ## Concepto
 
+> **Idioma (13 dic): inglés.** Bark en español balbuceaba y mezclaba idiomas; en inglés la voz es estable y expresiva.
+> Víctor usa `v2/en_speaker_6` a 0.85 (lo aprobado en Vesper). El "excrutor lateral" se dice *lateral thruster*; las
+> balizas, *beacons*; la central, *Central*; la estación, *Station*.
+
 **Fragmentos de pocos segundos (3 a 12 s)**: lo que un piloto dice al micrófono mientras trabaja, y queda registrado como
 parte de la comunicación. Nunca más de 40 s. La historia no tiene una duración
 objetivo: se estira tanto como se pueda. El oyente la arma de a poco, a medida que el piloto acumula transmisiones.
@@ -21,7 +25,7 @@ Las voces van de fondo, como una radio lejana sobre música ambiental. La músic
 | **Edad** | 41 años |
 | **Origen** | Serrano, criado en las afueras de las grandes urbes, lejos de las ciudades de colores y del olor a sulfato de las máquinas, las calles y los puertos de aterrizaje |
 | **Oficio** | Piloto de pruebas en naves portacargas; después, piloto de reconocimiento en la época posterior al *reset* |
-| **Voz** | Bark `v2/es_speaker_2` (aprobada en la prueba de voces) |
+| **Voz** | Bark `v2/en_speaker_6`, a 0.85 (en español era `es_speaker_2`, descartado) |
 
 **Infancia.** Su padre fue chofer y cuidador nocturno de un observatorio en los cerros. Él pasó noches enteras en la
 cabina de la camioneta, mirando cómo se abrían las cúpulas. El padre no sabía nada de astronomía, pero le repetía una
@@ -63,10 +67,10 @@ bloqueada, y él habla igual. Esas son las transmisiones más íntimas.
 - **Nada de rituales en cada audio.** Sin "Víctor, cambio" ni "Víctor, fuera" de cierre: solo cuando la situación lo
   pide (llama a la central, se despide antes de la cara oculta).
 - Habla **mientras hace algo**: lee un dato, ajusta una válvula, se interrumpe, retoma.
-- **Marcas de realismo** (con medida, como en Vesper): "eh", "a ver", "bueno" antes de un dato o una decisión; `...`
+- **Marcas de realismo** (con medida, como en Vesper): "uh", "um", "okay" antes de un dato o una decisión; `...`
   para una pausa; `—` para un corte o una autocorrección; una palabra en MAYÚSCULAS; a veces una etiqueta:
   `[sighs]`, `[laughs]`, `[clears throat]`.
-- Palabras cortas y comunes: Bark traba las largas ("acoplamiento", "despegue").
+- Palabras cortas y comunes; números en letras (*three*, no 3).
 
 ## Fases (se alternan, no siguen el orden de los hechos)
 

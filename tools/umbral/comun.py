@@ -18,6 +18,9 @@ desde donde dos el ella ellas ello ellos en entre era eres es esa ese eso esta e
 los mas más me mi mis muy nada ni no nos nosotros o otra otro para pero poco por porque que qué se sea ser si sí sin
 sobre solo sólo son su sus tan te tengo tiene todo todos tu tú un una uno unos usted ya yo cambio fuera aquí central
 estación estacion víctor victor
+about after again all also and any are because been before being but can could did does doing down from have here
+into just like more need over really right should some still than that their them then there these they this those
+through very want well were what when where which while will with would your yours station central over
 """.split())
 
 
@@ -79,7 +82,7 @@ def keywords(text: str) -> list[str]:
 MARKS = {
     "pausa": re.compile(r"\.\.\.|…"),
     "corte": re.compile(r"—"),
-    "muletilla": re.compile(r"\b(eh|em|este|bueno)\b", re.I),
+    "muletilla": re.compile(r"\b(eh|em|este|bueno|uh|um|well)\b", re.I),
     "mayusculas": re.compile(r"\b[A-ZÁÉÍÓÚÑ]{3,}\b"),
     "etiqueta": re.compile(r"\[[a-z ]+\]"),
 }

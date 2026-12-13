@@ -2,22 +2,22 @@
 semilla: 4100            # semilla de la historia: la decisión del clip N usa semilla * 100003 + N
 
 victor:
-  voz: v2/es_speaker_2   # aprobada en la prueba de voces (13 dic)
-  # ancla descartada (13 dic): en español balbuceó 2 de 3 tomas y duplicó el tiempo. Queda en voces/victor_ancla.npz.
-  text_temp: [0.90, 0.95]   # sorteada en cada fragmento (semilla del clip): más variación de tono y ritmo
+  voz: v2/en_speaker_6   # inglés desde el 13 dic: la voz de Daniel en Vesper, aprobada a 0.85 con int8
+  # español descartado (balbuceo, mezcla de idiomas); la ancla en español queda en voces/victor_ancla.npz
+  text_temp: 0.85        # lo aprobado en Vesper; más alto aumentó el balbuceo
   radio: piloto
 
 coros:
   central:               # la Tierra: entra solo con conflicto
-    voces: [v2/es_speaker_9, v2/es_speaker_8, v2/es_speaker_0, v2/es_speaker_1, v2/es_speaker_5]
+    voces: [v2/en_speaker_9, v2/en_speaker_0, v2/en_speaker_8, v2/en_speaker_4]   # 9: la única mujer
     p: 0.8               # probabilidad de que conteste cuando hay conflicto (si no: silencio)
     radio: directora
   estacion:              # los pares: entra solo cuando Víctor necesita a un colega
-    voces: [v2/es_speaker_4, v2/es_speaker_3, v2/es_speaker_6, v2/es_speaker_7]
+    voces: [v2/en_speaker_2, v2/en_speaker_3, v2/en_speaker_5, v2/en_speaker_1, v2/en_speaker_7]
     p: 0.7
     radio: capitan
 
-text_temp_coros: [0.75, 0.95]   # se sortea en cada aparición: otra cadencia
+text_temp_coros: [0.75, 0.9]   # se sortea en cada aparición: otra cadencia
 coarse_temp: 0.7
 fine_temp: 0.5
 
@@ -31,5 +31,6 @@ radio:
   directora: {hp: 450, lp: 2600, estatica: 0.028, extra: "acompressor=threshold=0.08:ratio=8,volume=1.8"}
   capitan:   {hp: 260, lp: 3400, estatica: 0.018, extra: "acompressor=threshold=0.1:ratio=5,volume=1.5"}
 
-# Whisper: pista con los nombres propios del mundo, para que la revisión no los confunda.
-pista_whisper: "Víctor, Central, Estación, excrutor lateral, balizas, bitácoras, cambio, fuera."
+# Whisper: idioma y pista con los nombres propios del mundo, para que la revisión no los confunda.
+whisper: {modelo: small.en, idioma: en}
+pista_whisper: "Victor, Central, Station, lateral thruster, beacons, logs, over, out."

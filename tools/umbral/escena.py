@@ -5,7 +5,7 @@
                                                  # it to the PC's line at once and register it
 
 Each spoken line of historias/umbral/clips.jsonl is its own Bark take (Víctor with his voice; the central or the
-station with the voice and temperature the director chose), checked with Spanish Whisper (up to 2 takes, best WER
+station with the voice and temperature the director chose), checked with Whisper (language from voces.yaml) (up to 2 takes, best WER
 kept). Writes out/umbral/<nnn>_<fase>.wav (radio, 48 kHz / 24-bit), out/umbral/<nnn>/<k>_<quien>.wav (dry lines) and
 out/umbral/<nnn>/qa.json.
 """
@@ -70,7 +70,9 @@ class Voices:
         started = time.time()
         preload_models(text_use_small=False, coarse_use_small=True, fine_use_small=True)
         quantize_bark_int8()
-        self.asr = WhisperModel("small", device="cpu", compute_type="int8")
+        whisper = cfg.get("whisper", {})
+        self.language = whisper.get("idioma", "en")
+        self.asr = WhisperModel(whisper.get("modelo", "small.en"), device="cpu", compute_type="int8")
         self.cfg, self.torch = cfg, torch
         print(f"bark y whisper listos en {time.time() - started:.0f} s", flush=True)
 
@@ -90,7 +92,7 @@ class Voices:
 
     def heard(self, audio24: np.ndarray) -> str:
         x16 = np.interp(np.arange(0, len(audio24), 1.5), np.arange(len(audio24)), audio24).astype(np.float32)
-        segs, _ = self.asr.transcribe(x16, language="es", beam_size=3, initial_prompt=self.cfg.get("pista_whisper"))
+        segs, _ = self.asr.transcribe(x16, language=self.language, beam_size=3, initial_prompt=self.cfg.get("pista_whisper"))
         return " ".join(s.text.strip() for s in segs)
 
 

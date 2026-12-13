@@ -124,9 +124,10 @@ def test_spanish_words_and_wer():
 def test_victor_temperature_range_is_drawn_per_clip_and_reproducible():
     import escena
 
-    temps = {escena.victor_temp(CFG, n) for n in range(1, 60)}
+    ranged = {"victor": {"text_temp": [0.90, 0.95]}, "semilla": 4100}
+    temps = {escena.victor_temp(ranged, n) for n in range(1, 60)}
     assert all(0.90 <= t <= 0.95 for t in temps) and len(temps) > 1
-    assert escena.victor_temp(CFG, 7) == escena.victor_temp(CFG, 7)
+    assert escena.victor_temp(ranged, 7) == escena.victor_temp(ranged, 7)
     assert escena.victor_temp({"victor": {"text_temp": 0.85}, "semilla": 1}, 3) == 0.85
 
 

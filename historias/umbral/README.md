@@ -21,7 +21,7 @@ Todos los comandos, desde la raíz del repo con `PY=${MONOLOGOS_PY:-/opt/monolog
    introduce o mueve (`tipo`: conflicto, obstáculo, aliado, antagonista, certeza, duda, pista o recuerdo; `estado`:
    abierto, tensando o resuelto; `con`: central, estacion o null).
    - **Un fragmento = una línea de 3 a 12 s** (de 6 a 25 palabras), una sola toma: se graba en 25–50 s.
-   - Natural, no guion: sin "Víctor, cambio/fuera" en cada audio; muletillas, pausas y cortes (ver `personaje.md` y
+   - **En inglés** (desde el 13 dic). Natural, no guion: sin "Víctor, cambio/fuera" en cada audio; muletillas, pausas y cortes (ver `personaje.md` y
      `aprendizajes.md`). Números en letras. Mundo abstracto: sin países ni lugares reales.
    - Uno por uno: el siguiente se escribe improvisando sobre lo que acaba de sonar.
 4. **Graba**: `$PY tools/umbral/escena.py <N>` → `out/umbral/<nnn>_<fase>.wav` (radio) y las tomas secas.
