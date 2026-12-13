@@ -1,0 +1,16 @@
+{
+ "serie": "umbral",
+ "clips": [
+  {
+   "clip": 1,
+   "file": "001_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 1,
+   "item_label": "001 · orbita · solo",
+   "duration_s": 20.437,
+   "version": "6980a78e10b0"
+  }
+ ],
+ "pista": "Víctor · línea"
+}
