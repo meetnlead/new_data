@@ -1170,6 +1170,16 @@
    "item_label": "117 · cuarentena · solo",
    "duration_s": 12.223,
    "version": "6a908cb70bcc"
+  },
+  {
+   "clip": 118,
+   "file": "118_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 118,
+   "item_label": "118 · tierra · solo",
+   "duration_s": 12.463,
+   "version": "33f2f524ed80"
   }
  ],
  "pista": "Víctor · línea"
