@@ -780,6 +780,16 @@
    "item_label": "078 · satelite · central",
    "duration_s": 19.69,
    "version": "1075a43eba0a"
+  },
+  {
+   "clip": 79,
+   "file": "079_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 79,
+   "item_label": "079 · satelite · solo",
+   "duration_s": 12.25,
+   "version": "1245faa9392f"
   }
  ],
  "pista": "Víctor · línea"
