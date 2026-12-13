@@ -80,6 +80,16 @@
    "item_label": "008 · orbita · central",
    "duration_s": 11.757,
    "version": "61e4b52c8192"
+  },
+  {
+   "clip": 9,
+   "file": "009_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 9,
+   "item_label": "009 · orbita · solo",
+   "duration_s": 7.25,
+   "version": "79848c4af8cb"
   }
  ],
  "pista": "Víctor · línea"
