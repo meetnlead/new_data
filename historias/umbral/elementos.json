@@ -58,7 +58,7 @@
  },
  "las balizas": {
   "tipo": "pista",
-  "descripcion": "pregunta si son de la misión",
+  "descripcion": "la estación también las ve: no son una falla de sus ojos",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -75,10 +75,15 @@
     "clip": 8,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 13,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 8
+  "ultimo_clip": 13
  },
  "los colegas de la estación": {
   "tipo": "aliado",
@@ -159,5 +164,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 10
+ },
+ "el satélite y su viaje largo": {
+  "tipo": "certeza",
+  "descripcion": "le habla al satélite: su viaje es mucho más largo que el de él",
+  "primer_clip": 14,
+  "apariciones": [
+   {
+    "clip": 14,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 14
  }
 }
