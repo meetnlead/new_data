@@ -1190,6 +1190,16 @@
    "item_label": "119 · cuarentena · central",
    "duration_s": 12.97,
    "version": "f3673484cf53"
+  },
+  {
+   "clip": 120,
+   "file": "120_cuarentena.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 120,
+   "item_label": "120 · cuarentena · solo",
+   "duration_s": 13.53,
+   "version": "13a179b05c30"
   }
  ],
  "pista": "Víctor · línea"
