@@ -31,6 +31,8 @@ from radio import SR, montage, to_48k, treat  # noqa: E402
 
 TAKES = 1          # live: one take per line; Whisper only measures (--tomas 2 keeps the better of two)
 GOOD_WER = 0.25
+BABBLE_WER = 0.6   # a take this far from the text is Bark babbling: always voiced again (at most MAX_TAKES)
+MAX_TAKES = 3
 
 
 def voice_of(line: dict, clip: dict, cfg: dict) -> tuple[str, float, str]:
@@ -85,7 +87,9 @@ def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES)
     for k, line in enumerate(clip["lineas"], 1):
         voice, temp, treatment = voice_of(line, clip, cfg)
         best = None
-        for attempt in range(takes):
+        for attempt in range(MAX_TAKES):
+            if attempt >= takes and best[0] <= BABBLE_WER:
+                break
             seed = int(cfg["semilla"]) * 1009 + clip["clip"] * 101 + k * 13 + 7919 * attempt
             started = time.time()
             audio = voices.take(line["texto"], voice, temp, seed)

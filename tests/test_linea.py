@@ -151,7 +151,7 @@ def test_command_line_only_keeps_the_panel_alive(tmp_path, monkeypatch):
         s.bind(("127.0.0.1", 0))
         free = s.getsockname()[1]
     assert linea.main(["--dir", str(tmp_path), "--panel", str(free)], spawn=lambda cmd, **kw: spawned.append(cmd)) == 0
-    assert len(spawned) == 1 and spawned[0][1].endswith("panel.py")
+    assert len(spawned) == 1 and any(a.endswith("panel.py") for a in spawned[0])
     assert "127.0.0.1:%d" % free in (tmp_path / "Desktop" / "Vesper.url").read_text()
     # A panel already answering is left alone.
     busy = socket.socket()
