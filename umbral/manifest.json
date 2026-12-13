@@ -1000,6 +1000,16 @@
    "item_label": "100 · regreso · central",
    "duration_s": 15.81,
    "version": "60cffa1b9008"
+  },
+  {
+   "clip": 101,
+   "file": "101_regreso.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 101,
+   "item_label": "101 · regreso · solo",
+   "duration_s": 9.677,
+   "version": "c638e278741d"
   }
  ],
  "pista": "Víctor · línea"
