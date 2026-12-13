@@ -187,7 +187,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "la estación capta la señal de la cúpula",
+  "descripcion": "lo acompañan en el despegue",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -254,10 +254,15 @@
     "clip": 82,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 86,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 82
+  "ultimo_clip": 86
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -341,7 +346,7 @@
  },
  "la nave como compañera": {
   "tipo": "aliado",
-  "descripcion": "la nave le devuelve calma: los ruidos de siempre",
+  "descripcion": "vuelve a la cabina: la nave lo recibe con sus ruidos de siempre",
   "primer_clip": 15,
   "apariciones": [
    {
@@ -358,10 +363,15 @@
     "clip": 61,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 85,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 61
+  "ultimo_clip": 85
  },
  "la camioneta del padre": {
   "tipo": "recuerdo",
@@ -806,5 +816,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 82
+ },
+ "el despegue lunar": {
+  "tipo": "obstaculo",
+  "descripcion": "despegar desde la pista con el thruster lateral fallando",
+  "primer_clip": 86,
+  "apariciones": [
+   {
+    "clip": 86,
+    "estado": "abierto",
+    "con": "estacion"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 86
  }
 }
