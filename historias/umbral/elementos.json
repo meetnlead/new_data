@@ -93,7 +93,7 @@
  },
  "las balizas": {
   "tipo": "pista",
-  "descripcion": "la estación también las ve: no son una falla de sus ojos",
+  "descripcion": "de cerca: no parpadean al azar, siguen el ritmo de la nave",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -115,10 +115,15 @@
     "clip": 13,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 38,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 13
+  "ultimo_clip": 38
  },
  "los colegas de la estación": {
   "tipo": "aliado",
@@ -240,17 +245,22 @@
  },
  "la camioneta del padre": {
   "tipo": "recuerdo",
-  "descripcion": "dentro de márgenes, como la camioneta de su padre antes de quedarse sin frenos",
+  "descripcion": "le devuelve a la central su propia frase: dentro de márgenes",
   "primer_clip": 18,
   "apariciones": [
    {
     "clip": 18,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 37,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 18
+  "estado": "tensando",
+  "ultimo_clip": 37
  },
  "las cúpulas del observatorio": {
   "tipo": "recuerdo",
