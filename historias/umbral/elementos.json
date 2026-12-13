@@ -217,7 +217,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les pide que guarden la grabación por si lo aíslan",
+  "descripcion": "un mensaje de la estación se cuela en la cuarentena",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -304,10 +304,15 @@
     "clip": 104,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 114,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 104
+  "ultimo_clip": 114
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1000,7 +1005,7 @@
  },
  "la cuarentena": {
   "tipo": "obstaculo",
-  "descripcion": "día uno en una sala blanca; le dejaron solo una grabadora",
+  "descripcion": "cuenta los días y las baldosas como contaba vueltas",
   "primer_clip": 103,
   "apariciones": [
    {
@@ -1022,10 +1027,15 @@
     "clip": 112,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 115,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 112
+  "ultimo_clip": 115
  },
  "la reentrada": {
   "tipo": "obstaculo",
