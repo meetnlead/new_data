@@ -970,6 +970,16 @@
    "item_label": "097 · regreso · solo",
    "duration_s": 10.383,
    "version": "97cb1399b444"
+  },
+  {
+   "clip": 98,
+   "file": "098_regreso.wav",
+   "speaker": "estacion",
+   "met": "",
+   "item": 98,
+   "item_label": "098 · regreso · estacion",
+   "duration_s": 10.837,
+   "version": "fb5c9c655995"
   }
  ],
  "pista": "Víctor · línea"
