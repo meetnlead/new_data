@@ -112,7 +112,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les cuenta lo del simulador; uno le responde con calma y un dato a favor",
+  "descripcion": "pide ayuda para leer la órbita real antes de soltar el satélite",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -129,10 +129,15 @@
     "clip": 26,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 30,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 26
+  "ultimo_clip": 30
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -339,5 +344,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 28
+ },
+ "soltar o no": {
+  "tipo": "duda",
+  "descripcion": "le habla al satélite antes de la expulsión adelantada",
+  "primer_clip": 29,
+  "apariciones": [
+   {
+    "clip": 29,
+    "estado": "tensando",
+    "con": null
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 29
  }
 }
