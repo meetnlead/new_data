@@ -540,6 +540,16 @@
    "item_label": "054 · orbita · estacion",
    "duration_s": 14.303,
    "version": "b877b9b9b00c"
+  },
+  {
+   "clip": 55,
+   "file": "055_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 55,
+   "item_label": "055 · satelite · solo",
+   "duration_s": 11.703,
+   "version": "3955d76a9d26"
   }
  ],
  "pista": "Víctor · línea"
