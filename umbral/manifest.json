@@ -380,6 +380,16 @@
    "item_label": "038 · orbita · solo",
    "duration_s": 9.503,
    "version": "a075db0c8c27"
+  },
+  {
+   "clip": 39,
+   "file": "039_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 39,
+   "item_label": "039 · orbita · solo",
+   "duration_s": 14.623,
+   "version": "ea0883309523"
   }
  ],
  "pista": "Víctor · línea"
