@@ -126,7 +126,15 @@ def render(clip: dict, voices: Voices, cfg: dict, out: Path, takes: int = TAKES)
         parts.append(treat(audio48, cfg["radio"][treatment]))
         qa[str(k)] = {"quien": line["quien"], "voz": voice, "text_temp": temp, "semilla": seed, "wer": round(score, 2),
                       "oido": hyp, "dur_s": round(len(audio) / 24000, 2)}
-    if discarded:  # never deliver babble: the writer rewrites this fragment with other words
+    # A babbling interlocutor is dropped: Víctor's call stays and the silence becomes the answer.
+    for bad in [d for d in discarded if d["quien"] != "victor"]:
+        k = bad["linea"]
+        parts[k - 1] = None
+        qa[str(k)]["omitida"] = True
+        discarded.remove(bad)
+        print(f"clip {clip['clip']}: réplica {k} ({bad['quien']}) balbuceada, se omite", flush=True)
+    parts = [p for p in parts if p is not None]
+    if discarded:  # never deliver Víctor babbling: the writer rewrites this fragment with other words
         (folder / "descartado.json").write_text(json.dumps(discarded, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"clip {clip['clip']} descartado: balbuceo en {[d['linea'] for d in discarded]}", flush=True)
         return {"descartado": discarded}

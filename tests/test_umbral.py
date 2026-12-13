@@ -151,3 +151,28 @@ def test_babble_is_never_delivered(tmp_path):
     qa = escena.render(clip, Babbler(), CFG, tmp_path)
     assert qa["descartado"][0]["linea"] == 1 and Babbler.takes == escena.MAX_TAKES
     assert (tmp_path / "009" / "descartado.json").exists() and not (tmp_path / "009_orbita.wav").exists()
+
+
+def test_babbling_interlocutor_is_dropped_and_victor_stays(tmp_path, monkeypatch):
+    import numpy as np
+    import escena
+
+    class Half:
+        last_history = {"semantic_prompt": np.zeros(1), "coarse_prompt": np.zeros((2, 1)), "fine_prompt": np.zeros((8, 1))}
+        voice = None
+
+        def take(self, text, voice, temp, seed):
+            Half.voice = voice
+            return np.full(24000, 0.01, "float32")
+
+        def heard(self, audio):
+            return "Central, are those lights ours?" if Half.voice == "v2/en_speaker_6" else "addie turacene crowd"
+
+    monkeypatch.setattr(escena, "treat", lambda audio, cfg: (audio, audio[:10]))
+    clip = {"clip": 8, "fase": "orbita",
+            "director": {"interlocutor": "central", "voz": "v2/en_speaker_0", "text_temp": 0.8},
+            "lineas": [{"quien": "victor", "texto": "Central, are those lights ours?"},
+                       {"quien": "central", "texto": "Negative, Victor. Stay on procedure."}]}
+    qa = escena.render(clip, Half(), CFG, tmp_path)
+    assert "descartado" not in qa and qa["2"]["omitida"] is True
+    assert (tmp_path / "008_orbita.wav").exists()
