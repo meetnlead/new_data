@@ -224,14 +224,21 @@ def run(folder: Path, live: Linea, play, track: str | None = None, test: bool = 
         except Stopped:
             log.info("detenido: clip %s cortado; se grabará completo en el próximo Iniciar", clip["clip"])
             break
-        if new_item and clip.get("item_label"):
-            live.send("locator", segundos=start, nombre=clip["item_label"])
-        # Never trust a stale end from Live: the next clip always starts after this one.
-        reported = float(live.send("estado", nombre=track).get("fin_s", 0.0))
-        end = max(reported, start + float(clip.get("duration_s", 0)))
+        # Mark it first: nothing after the recording (locator, position) may make the same clip play again.
         placed[str(clip["clip"])] = {"version": clip["version"], "inicio_s": round(start, 3), "item": clip.get("item"),
                                      "file": clip["file"]}
         write_json(placed_path, placed)
+        if new_item and clip.get("item_label"):
+            try:
+                live.send("locator", segundos=start, nombre=clip["item_label"])
+            except Exception as error:  # a missing locator name is cosmetic
+                log.info("locator de %s sin nombre: %s", clip["clip"], error)
+        # Never trust a stale end from Live: the next clip always starts after this one.
+        try:
+            reported = float(live.send("estado", nombre=track).get("fin_s", 0.0))
+        except RuntimeError:
+            reported = 0.0
+        end = max(reported, start + float(clip.get("duration_s", 0)))
         last_item = clip.get("item")
         recorded += 1
         log.info("clip %s grabado en %.1f s (%s)", clip["clip"], start, clip["file"])

@@ -27,7 +27,7 @@ from _Framework.ControlSurface import ControlSurface
 
 HOST = "127.0.0.1"
 PORT = 9878
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 MAX_TICKS = 100  # about 10 s at Live's ~100 ms display tick
 MONITOR_OFF = 2  # Track.current_monitoring_state: 0 In, 1 Auto, 2 Off
 
@@ -285,17 +285,19 @@ class VesperLinea(ControlSurface):
             song.stop_playing()
             yield
         for cue in song.cue_points:
-            if abs(cue.time - target) < 1e-3:
+            if abs(cue.time - target) < 0.01:
                 cue.name = name
                 return {"creado": False, "nombre": cue.name}
+        before = set(round(float(cue.time), 3) for cue in song.cue_points)
         song.current_song_time = target
         while abs(float(song.current_song_time) - target) > 1e-3:
             yield
         song.set_or_delete_cue()
         for _ in range(20):
             yield
+            # Live may snap the new locator to the grid: take the one that was not there before.
             for cue in song.cue_points:
-                if abs(cue.time - target) < 1e-3:
+                if round(float(cue.time), 3) not in before:
                     cue.name = name
                     return {"creado": True, "nombre": cue.name}
         raise ValueError("the locator did not appear")

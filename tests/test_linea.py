@@ -23,6 +23,7 @@ class FakeLive:
         self.server.listen(1)
         self.port = self.server.getsockname()[1]
         self.commands, self.end, self.recording_from, self.locators = [], 0.0, None, []
+        self.fail_locator = False
         threading.Thread(target=self._serve, daemon=True).start()
 
     def _serve(self):
@@ -41,6 +42,9 @@ class FakeLive:
                     line, buf = buf.split(b"\n", 1)
                     cmd = json.loads(line)
                     self.commands.append(cmd["type"])
+                    if cmd["type"] == "locator" and self.fail_locator:
+                        client.sendall(b'{"status": "error", "message": "the locator did not appear"}\n')
+                        continue
                     client.sendall((json.dumps({"status": "success", "result": self._do(cmd)}) + "\n").encode())
 
     def _do(self, cmd):
@@ -161,4 +165,16 @@ def test_command_line_only_keeps_the_panel_alive(tmp_path, monkeypatch):
     linea.main(["--dir", str(tmp_path), "--panel", str(busy.getsockname()[1])], spawn=lambda cmd, **kw: spawned.append(cmd))
     assert spawned == []
     busy.close()
+
+
+def test_a_failed_locator_never_makes_a_clip_play_again(setup):
+    folder, live, play, played = setup
+    live.fail_locator = True
+    client = linea.Linea(port=live.port)
+    assert linea.run(folder, client, play) == 3
+    assert linea.run(folder, client, play) == 0  # nothing repeats
+    assert played == ["c1.wav", "c2.wav", "c3.wav"]
+    starts = [v["inicio_s"] for v in json.loads((folder / "colocados.json").read_text()).values()]
+    assert starts == sorted(starts) and len(set(starts)) == 3  # each one later on the timeline
+    client.close()
 
