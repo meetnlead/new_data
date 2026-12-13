@@ -74,7 +74,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "cambia el tono: ahora lo quiere de vuelta",
+  "descripcion": "pide silencio a cambio del regreso",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -141,10 +141,15 @@
     "clip": 84,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 88,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 84
+  "ultimo_clip": 88
  },
  "las balizas": {
   "tipo": "pista",
@@ -660,7 +665,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "la central abre otra ventana de regreso",
+  "descripcion": "la ventana de regreso tiene un precio: no contar nada",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -692,10 +697,15 @@
     "clip": 84,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 88,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 84
+  "ultimo_clip": 88
  },
  "la carga": {
   "tipo": "pista",
@@ -819,16 +829,21 @@
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
-  "descripcion": "despegar desde la pista con el thruster lateral fallando",
+  "descripcion": "logra volver a órbita con un solo propulsor",
   "primer_clip": 86,
   "apariciones": [
    {
     "clip": 86,
     "estado": "abierto",
     "con": "estacion"
+   },
+   {
+    "clip": 87,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 86
+  "estado": "resuelto",
+  "ultimo_clip": 87
  }
 }
