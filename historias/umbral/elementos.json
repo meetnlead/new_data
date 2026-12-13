@@ -1,17 +1,22 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "la frase del padre en el observatorio: lo sostiene en la rutina",
+  "descripcion": "la frase del padre, ahora en inglés",
   "primer_clip": 1,
   "apariciones": [
    {
     "clip": 1,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 10,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 1
+  "estado": "tensando",
+  "ultimo_clip": 10
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -29,21 +34,26 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "contesta con órdenes, sin explicar; una voz seca",
+  "descripcion": "niega lo de las balizas: 'fuera de tu lista de tareas'",
   "primer_clip": 2,
   "apariciones": [
    {
     "clip": 2,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 8,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 2
+  "estado": "tensando",
+  "ultimo_clip": 8
  },
  "las balizas": {
   "tipo": "pista",
-  "descripcion": "vuelven a verse, tres, parpadeando a ritmo: como si contaran",
+  "descripcion": "pregunta si son de la misión",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -55,10 +65,15 @@
     "clip": 7,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 8,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 7
+  "ultimo_clip": 8
  },
  "los colegas de la estación": {
   "tipo": "aliado",
@@ -106,5 +121,33 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 6
+ },
+ "lo que no está en la lista": {
+  "tipo": "duda",
+  "descripcion": "todo arriba está en su lista, menos las luces",
+  "primer_clip": 9,
+  "apariciones": [
+   {
+    "clip": 9,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 9
+ },
+ "la noche antes de partir": {
+  "tipo": "recuerdo",
+  "descripcion": "no puede dormir; la frase del padre",
+  "primer_clip": 10,
+  "apariciones": [
+   {
+    "clip": 10,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 10
  }
 }
