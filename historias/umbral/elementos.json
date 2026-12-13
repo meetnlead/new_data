@@ -710,7 +710,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "sale de la cara oculta y ve la Tierra asomar sobre el horizonte lunar",
+  "descripcion": "la Tierra ya ocupa toda la ventana",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -752,10 +752,15 @@
     "clip": 91,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 106,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 91
+  "ultimo_clip": 106
  },
  "la carga": {
   "tipo": "pista",
@@ -913,7 +918,7 @@
  },
  "lo que vio": {
   "tipo": "certeza",
-  "descripcion": "decide contarlo al aterrizar",
+  "descripcion": "graba su propio testimonio en la memoria de la nave",
   "primer_clip": 89,
   "apariciones": [
    {
@@ -930,10 +935,15 @@
     "clip": 101,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 105,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 101
+  "ultimo_clip": 105
  },
  "el encendido de regreso": {
   "tipo": "obstaculo",
