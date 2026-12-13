@@ -35,7 +35,7 @@
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
-  "descripcion": "la tos del thruster: la central dice que está dentro de márgenes",
+  "descripcion": "vuelve a toser justo en el descenso",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -57,10 +57,15 @@
     "clip": 17,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 69,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 17
+  "ultimo_clip": 69
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
@@ -162,7 +167,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "le ofrecen un plan de regreso por su cuenta si no suelta",
+  "descripcion": "lo guían en el descenso con el propulsor fallando",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -214,10 +219,15 @@
     "clip": 66,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 70,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 66
+  "ultimo_clip": 70
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -678,5 +688,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 68
+ },
+ "el descenso": {
+  "tipo": "obstaculo",
+  "descripcion": "empieza a bajar hacia la pista; el thruster lateral tose otra vez",
+  "primer_clip": 69,
+  "apariciones": [
+   {
+    "clip": 69,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 69
  }
 }
