@@ -12,5 +12,33 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 1
+ },
+ "falla del excrutor lateral": {
+  "tipo": "conflicto",
+  "descripcion": "no encendió a tiempo: la nave perdió el eje unos segundos y la misión se retrasa",
+  "primer_clip": 2,
+  "apariciones": [
+   {
+    "clip": 2,
+    "estado": "abierto",
+    "con": "central"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 2
+ },
+ "la central que solo da procedimiento": {
+  "tipo": "antagonista",
+  "descripcion": "contesta con órdenes, sin explicar; una voz seca",
+  "primer_clip": 2,
+  "apariciones": [
+   {
+    "clip": 2,
+    "estado": "abierto",
+    "con": "central"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 2
  }
 }
