@@ -1180,6 +1180,16 @@
    "item_label": "118 · tierra · solo",
    "duration_s": 12.463,
    "version": "33f2f524ed80"
+  },
+  {
+   "clip": 119,
+   "file": "119_cuarentena.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 119,
+   "item_label": "119 · cuarentena · central",
+   "duration_s": 12.97,
+   "version": "f3673484cf53"
   }
  ],
  "pista": "Víctor · línea"
