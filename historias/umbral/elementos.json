@@ -996,5 +996,24 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 104
+ },
+ "la reentrada": {
+  "tipo": "obstaculo",
+  "descripcion": "plasma, vibración, la radio se corta por el calor",
+  "primer_clip": 107,
+  "apariciones": [
+   {
+    "clip": 107,
+    "estado": "abierto",
+    "con": "central"
+   },
+   {
+    "clip": 108,
+    "estado": "tensando",
+    "con": null
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 108
  }
 }
