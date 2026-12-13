@@ -720,6 +720,16 @@
    "item_label": "072 · satelite · solo",
    "duration_s": 14.757,
    "version": "4a2731c238f5"
+  },
+  {
+   "clip": 73,
+   "file": "073_satelite.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 73,
+   "item_label": "073 · satelite · central",
+   "duration_s": 17.717,
+   "version": "2d4de2a666c5"
   }
  ],
  "pista": "Víctor · línea"
