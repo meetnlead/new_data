@@ -49,14 +49,16 @@
   null,
   null,
   "estacion",
-  null
+  null,
+  null,
+  "central"
  ],
- "vuelta": 10,
+ "vuelta": 11,
  "fase": "orbita",
  "cara_oculta": false,
- "ultimo_clip": 50,
+ "ultimo_clip": 52,
  "ultima_voz": {
-  "central": "v2/en_speaker_4",
+  "central": "v2/en_speaker_8",
   "estacion": "v2/en_speaker_2"
  }
 }

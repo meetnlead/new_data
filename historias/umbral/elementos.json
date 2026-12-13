@@ -59,7 +59,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "descubre que perdió el control; por primera vez la voz duda",
+  "descripcion": "cambia de táctica: le ofrece volver antes a casa",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -96,10 +96,15 @@
     "clip": 46,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 52,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 46
+  "ultimo_clip": 52
  },
  "las balizas": {
   "tipo": "pista",
@@ -299,17 +304,22 @@
  },
  "las cúpulas del observatorio": {
   "tipo": "recuerdo",
-  "descripcion": "de niño en la camioneta, mirando abrirse las cúpulas",
+  "descripcion": "el padre le contó que nunca le preguntó a nadie qué miraban",
   "primer_clip": 19,
   "apariciones": [
    {
     "clip": 19,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 51,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 19
+  "estado": "tensando",
+  "ultimo_clip": 51
  },
  "qué esconde la misión": {
   "tipo": "duda",
@@ -532,5 +542,19 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 50
+ },
+ "volver a casa": {
+  "tipo": "conflicto",
+  "descripcion": "la tentación: soltar y regresar antes",
+  "primer_clip": 52,
+  "apariciones": [
+   {
+    "clip": 52,
+    "estado": "abierto",
+    "con": "central"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 52
  }
 }
