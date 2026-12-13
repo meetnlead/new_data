@@ -470,6 +470,16 @@
    "item_label": "047 · orbita · solo",
    "duration_s": 9.197,
    "version": "5f6afeda4df8"
+  },
+  {
+   "clip": 48,
+   "file": "048_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 48,
+   "item_label": "048 · satelite · solo",
+   "duration_s": 7.41,
+   "version": "4c814db43f3a"
   }
  ],
  "pista": "Víctor · línea"
