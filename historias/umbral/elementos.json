@@ -202,7 +202,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "se despide de la estación antes del encendido de regreso",
+  "descripcion": "a medio camino, todavía alcanza la señal de la estación",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -279,10 +279,15 @@
     "clip": 92,
     "estado": "resuelto",
     "con": "estacion"
+   },
+   {
+    "clip": 98,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
-  "estado": "resuelto",
-  "ultimo_clip": 92
+  "estado": "tensando",
+  "ultimo_clip": 98
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -840,7 +845,7 @@
  },
  "la señal de la cúpula": {
   "tipo": "pista",
-  "descripcion": "mira atrás: una luz fija en el cráter, todavía transmitiendo",
+  "descripcion": "la estación nota que la señal cambió de ritmo",
   "primer_clip": 82,
   "apariciones": [
    {
@@ -852,10 +857,15 @@
     "clip": 94,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 98,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 94
+  "estado": "tensando",
+  "ultimo_clip": 98
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
@@ -913,5 +923,19 @@
   ],
   "estado": "resuelto",
   "ultimo_clip": 94
+ },
+ "a quién le hablaba la cúpula": {
+  "tipo": "duda",
+  "descripcion": "de noche en la cabina se pregunta quién recibirá la señal",
+  "primer_clip": 97,
+  "apariciones": [
+   {
+    "clip": 97,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 97
  }
 }
