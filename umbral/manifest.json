@@ -900,6 +900,16 @@
    "item_label": "090 · regreso · solo",
    "duration_s": 7.797,
    "version": "0a8763d5f496"
+  },
+  {
+   "clip": 91,
+   "file": "091_regreso.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 91,
+   "item_label": "091 · regreso · solo",
+   "duration_s": 13.29,
+   "version": "cd994c442d35"
   }
  ],
  "pista": "Víctor · línea"
