@@ -68,5 +68,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 3
+ },
+ "los días antes de partir": {
+  "tipo": "recuerdo",
+  "descripcion": "diario de voz: práctica de acoplamiento, manos que tiemblan; recicla la cuenta como tic nervioso",
+  "primer_clip": 4,
+  "apariciones": [
+   {
+    "clip": 4,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 4
  }
 }
