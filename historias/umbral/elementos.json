@@ -182,7 +182,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les pide que registren todo: quiere un testigo",
+  "descripcion": "la estación capta la señal de la cúpula",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -244,10 +244,15 @@
     "clip": 75,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 82,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 75
+  "ultimo_clip": 82
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -497,7 +502,7 @@
  },
  "soltar o no": {
   "tipo": "duda",
-  "descripcion": "frente al hueco: duda una última vez antes de colocar la baliza",
+  "descripcion": "la entregó, a su manera",
   "primer_clip": 29,
   "apariciones": [
    {
@@ -524,10 +529,15 @@
     "clip": 80,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 81,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 80
+  "estado": "resuelto",
+  "ultimo_clip": 81
  },
  "la órbita real": {
   "tipo": "pista",
@@ -688,7 +698,7 @@
  },
  "quién espera la entrega": {
   "tipo": "pista",
-  "descripcion": "camina hacia la cúpula con la baliza en brazos; dentro hay un hueco con su misma forma",
+  "descripcion": "coloca la baliza: la cúpula entera se ilumina y empieza a emitir hacia el espacio",
   "primer_clip": 62,
   "apariciones": [
    {
@@ -720,10 +730,15 @@
     "clip": 79,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 81,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 79
+  "ultimo_clip": 81
  },
  "la entrega en manual": {
   "tipo": "conflicto",
@@ -762,5 +777,19 @@
   ],
   "estado": "resuelto",
   "ultimo_clip": 74
+ },
+ "la señal de la cúpula": {
+  "tipo": "pista",
+  "descripcion": "una señal que sale del cráter hacia el espacio profundo",
+  "primer_clip": 82,
+  "apariciones": [
+   {
+    "clip": 82,
+    "estado": "abierto",
+    "con": "estacion"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 82
  }
 }
