@@ -350,6 +350,16 @@
    "item_label": "035 · satelite · solo",
    "duration_s": 9.463,
    "version": "9c5d788d16a9"
+  },
+  {
+   "clip": 36,
+   "file": "036_orbita.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 36,
+   "item_label": "036 · orbita · central",
+   "duration_s": 17.223,
+   "version": "e5c4ef04f454"
   }
  ],
  "pista": "Víctor · línea"
