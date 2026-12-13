@@ -1,7 +1,7 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "la frase del padre, ahora en inglés",
+  "descripcion": "se la repite solo, para no apurarse",
   "primer_clip": 1,
   "apariciones": [
    {
@@ -13,10 +13,15 @@
     "clip": 10,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 27,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 10
+  "ultimo_clip": 27
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -320,5 +325,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 25
+ },
+ "la expulsión adelantada": {
+  "tipo": "conflicto",
+  "descripcion": "la central ordena soltar el satélite una vuelta antes de lo previsto",
+  "primer_clip": 28,
+  "apariciones": [
+   {
+    "clip": 28,
+    "estado": "abierto",
+    "con": "central"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 28
  }
 }
