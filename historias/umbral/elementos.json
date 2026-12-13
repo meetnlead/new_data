@@ -142,7 +142,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les pide una forma de bloquear el control remoto",
+  "descripcion": "les cuenta lo de la pista; ellos ya lo sabían y callaban",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -174,10 +174,15 @@
     "clip": 44,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 49,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 44
+  "ultimo_clip": 49
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -508,5 +513,24 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 45
+ },
+ "en quién confiar": {
+  "tipo": "duda",
+  "descripcion": "nadie le dijo la verdad; decide por su cuenta",
+  "primer_clip": 49,
+  "apariciones": [
+   {
+    "clip": 49,
+    "estado": "abierto",
+    "con": "estacion"
+   },
+   {
+    "clip": 50,
+    "estado": "tensando",
+    "con": null
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 50
  }
 }
