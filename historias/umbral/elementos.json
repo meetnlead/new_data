@@ -20,17 +20,22 @@
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
-  "descripcion": "no encendió a tiempo: la nave perdió el eje unos segundos y la misión se retrasa",
+  "descripcion": "la central pide los registros del lateral thruster por tercera vez",
   "primer_clip": 2,
   "apariciones": [
    {
     "clip": 2,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 11,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 2
+  "estado": "tensando",
+  "ultimo_clip": 11
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
@@ -77,17 +82,22 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "también vieron las balizas; no está solo",
+  "descripcion": "los busca para hablar de las luces que la central niega",
   "primer_clip": 3,
   "apariciones": [
    {
     "clip": 3,
     "estado": "abierto",
     "con": "estacion"
+   },
+   {
+    "clip": 12,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 3
+  "estado": "tensando",
+  "ultimo_clip": 12
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
