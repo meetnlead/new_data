@@ -923,7 +923,7 @@
  },
  "lo que vio": {
   "tipo": "certeza",
-  "descripcion": "graba su propio testimonio en la memoria de la nave",
+  "descripcion": "última transmisión desde la nave antes de la cuarentena",
   "primer_clip": 89,
   "apariciones": [
    {
@@ -945,10 +945,15 @@
     "clip": 105,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 111,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 105
+  "ultimo_clip": 111
  },
  "el encendido de regreso": {
   "tipo": "obstaculo",
@@ -985,7 +990,7 @@
  },
  "la cuarentena": {
   "tipo": "obstaculo",
-  "descripcion": "la grabación de la estación es su seguro",
+  "descripcion": "llegan los botes de recuperación con la orden de aislarlo",
   "primer_clip": 103,
   "apariciones": [
    {
@@ -997,10 +1002,15 @@
     "clip": 104,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 111,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 104
+  "ultimo_clip": 111
  },
  "la reentrada": {
   "tipo": "obstaculo",
