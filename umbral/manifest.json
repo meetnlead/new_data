@@ -290,6 +290,16 @@
    "item_label": "029 · satelite · solo",
    "duration_s": 8.117,
    "version": "b19c8e7665b8"
+  },
+  {
+   "clip": 30,
+   "file": "030_orbita.wav",
+   "speaker": "estacion",
+   "met": "",
+   "item": 30,
+   "item_label": "030 · orbita · estacion",
+   "duration_s": 16.33,
+   "version": "3198ffa58222"
   }
  ],
  "pista": "Víctor · línea"
