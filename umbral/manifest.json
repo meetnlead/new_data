@@ -1160,6 +1160,16 @@
    "item_label": "116 · cuarentena · estacion",
    "duration_s": 14.263,
    "version": "e20e25b99731"
+  },
+  {
+   "clip": 117,
+   "file": "117_cuarentena.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 117,
+   "item_label": "117 · cuarentena · solo",
+   "duration_s": 12.223,
+   "version": "6a908cb70bcc"
   }
  ],
  "pista": "Víctor · línea"
