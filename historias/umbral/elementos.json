@@ -221,5 +221,33 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 18
+ },
+ "las cúpulas del observatorio": {
+  "tipo": "recuerdo",
+  "descripcion": "de niño en la camioneta, mirando abrirse las cúpulas",
+  "primer_clip": 19,
+  "apariciones": [
+   {
+    "clip": 19,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 19
+ },
+ "qué esconde la misión": {
+  "tipo": "duda",
+  "descripcion": "pregunta a la estación si saben qué hay en las balizas",
+  "primer_clip": 20,
+  "apariciones": [
+   {
+    "clip": 20,
+    "estado": "abierto",
+    "con": "estacion"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 20
  }
 }
