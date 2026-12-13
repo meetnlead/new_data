@@ -103,7 +103,7 @@
  },
  "las balizas": {
   "tipo": "pista",
-  "descripcion": "de cerca: no parpadean al azar, siguen el ritmo de la nave",
+  "descripcion": "descenso: las luces forman una pista de aterrizaje",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -130,10 +130,15 @@
     "clip": 38,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 47,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 38
+  "ultimo_clip": 47
  },
  "los colegas de la estación": {
   "tipo": "aliado",
@@ -426,17 +431,22 @@
  },
  "la órbita real": {
   "tipo": "pista",
-  "descripcion": "los números de la estación: el satélite no va lejos, va al cráter de las balizas",
+  "descripcion": "el satélite no es un satélite: es una carga que debe aterrizar en esa pista",
   "primer_clip": 31,
   "apariciones": [
    {
     "clip": 31,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 48,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 31
+  "estado": "tensando",
+  "ultimo_clip": 48
  },
  "la cara oculta": {
   "tipo": "obstaculo",
