@@ -147,7 +147,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les cuenta lo de la pista; ellos ya lo sabían y callaban",
+  "descripcion": "les pregunta qué harían ellos con la oferta de volver",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -184,10 +184,15 @@
     "clip": 49,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 54,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 49
+  "ultimo_clip": 54
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -545,16 +550,26 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "la tentación: soltar y regresar antes",
+  "descripcion": "duda entre volver y averiguar",
   "primer_clip": 52,
   "apariciones": [
    {
     "clip": 52,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 53,
+    "estado": "tensando",
+    "con": null
+   },
+   {
+    "clip": 54,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 52
+  "estado": "tensando",
+  "ultimo_clip": 54
  }
 }
