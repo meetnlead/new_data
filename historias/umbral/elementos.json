@@ -49,7 +49,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "minimiza la falla",
+  "descripcion": "le corta la pregunta",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -66,10 +66,15 @@
     "clip": 17,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 22,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 17
+  "ultimo_clip": 22
  },
  "las balizas": {
   "tipo": "pista",
@@ -249,5 +254,33 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 20
+ },
+ "las bitácoras del satélite": {
+  "tipo": "pista",
+  "descripcion": "abre la página cuarenta: el destino del satélite no es el publicado",
+  "primer_clip": 21,
+  "apariciones": [
+   {
+    "clip": 21,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 21
+ },
+ "la órbita que no coincide": {
+  "tipo": "conflicto",
+  "descripcion": "la bitácora del satélite muestra otro destino; pide explicaciones",
+  "primer_clip": 22,
+  "apariciones": [
+   {
+    "clip": 22,
+    "estado": "abierto",
+    "con": "central"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 22
  }
 }
