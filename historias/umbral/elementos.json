@@ -172,7 +172,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "lo guían en el descenso con el propulsor fallando",
+  "descripcion": "les pide que registren todo: quiere un testigo",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -229,10 +229,15 @@
     "clip": 70,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 75,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 70
+  "ultimo_clip": 75
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -354,7 +359,7 @@
  },
  "las cúpulas del observatorio": {
   "tipo": "recuerdo",
-  "descripcion": "el padre le contó que nunca le preguntó a nadie qué miraban",
+  "descripcion": "la cúpula del cráter se parece a las de su infancia",
   "primer_clip": 19,
   "apariciones": [
    {
@@ -366,10 +371,15 @@
     "clip": 51,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 76,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 51
+  "ultimo_clip": 76
  },
  "qué esconde la misión": {
   "tipo": "duda",
@@ -663,7 +673,7 @@
  },
  "quién espera la entrega": {
   "tipo": "pista",
-  "descripcion": "queda encendida una sola luz, al final de la pista",
+  "descripcion": "junto a la última luz hay una cúpula, como las del observatorio de su padre",
   "primer_clip": 62,
   "apariciones": [
    {
@@ -685,10 +695,15 @@
     "clip": 74,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 76,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 74
+  "ultimo_clip": 76
  },
  "la entrega en manual": {
   "tipo": "conflicto",
