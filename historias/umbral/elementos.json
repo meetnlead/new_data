@@ -85,16 +85,21 @@
  },
  "la válvula dos": {
   "tipo": "obstaculo",
-  "descripcion": "no cierra del todo; la resuelve a golpes, a la vieja usanza",
+  "descripcion": "cerró a golpes; queda la duda de cuánto aguanta",
   "primer_clip": 5,
   "apariciones": [
    {
     "clip": 5,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 6,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 5
+  "estado": "tensando",
+  "ultimo_clip": 6
  }
 }
