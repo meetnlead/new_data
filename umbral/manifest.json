@@ -700,6 +700,16 @@
    "item_label": "070 · orbita · estacion",
    "duration_s": 11.423,
    "version": "6973285ddf4d"
+  },
+  {
+   "clip": 71,
+   "file": "071_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 71,
+   "item_label": "071 · orbita · solo",
+   "duration_s": 10.623,
+   "version": "a2ec682b6f5e"
   }
  ],
  "pista": "Víctor · línea"
