@@ -810,6 +810,16 @@
    "item_label": "081 · satelite · solo",
    "duration_s": 10.263,
    "version": "8b9164a0da54"
+  },
+  {
+   "clip": 82,
+   "file": "082_satelite.wav",
+   "speaker": "estacion",
+   "met": "",
+   "item": 82,
+   "item_label": "082 · satelite · estacion",
+   "duration_s": 13.117,
+   "version": "34d2d4f6199d"
   }
  ],
  "pista": "Víctor · línea"
