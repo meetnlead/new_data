@@ -658,7 +658,7 @@
  },
  "quién espera la entrega": {
   "tipo": "pista",
-  "descripcion": "la pista es más vieja que la estación: nadie la construyó en su tiempo",
+  "descripcion": "al acercarse, todas las balizas se encienden a la vez, fijas: lo están esperando",
   "primer_clip": 62,
   "apariciones": [
    {
@@ -670,10 +670,15 @@
     "clip": 63,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 72,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 63
+  "ultimo_clip": 72
  },
  "la entrega en manual": {
   "tipo": "conflicto",
@@ -691,16 +696,21 @@
  },
  "el descenso": {
   "tipo": "obstaculo",
-  "descripcion": "empieza a bajar hacia la pista; el thruster lateral tose otra vez",
+  "descripcion": "pulsos cortos, contando; la pista se acerca",
   "primer_clip": 69,
   "apariciones": [
    {
     "clip": 69,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 71,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 69
+  "estado": "tensando",
+  "ultimo_clip": 71
  }
 }
