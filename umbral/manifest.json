@@ -1110,6 +1110,16 @@
    "item_label": "111 · regreso · central",
    "duration_s": 28.597,
    "version": "d0fbed2d032f"
+  },
+  {
+   "clip": 112,
+   "file": "112_cuarentena.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 112,
+   "item_label": "112 · cuarentena · solo",
+   "duration_s": 14.223,
+   "version": "e08702c66153"
   }
  ],
  "pista": "Víctor · línea"
