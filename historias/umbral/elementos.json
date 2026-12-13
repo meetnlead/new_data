@@ -830,17 +830,22 @@
  },
  "la señal de la cúpula": {
   "tipo": "pista",
-  "descripcion": "una señal que sale del cráter hacia el espacio profundo",
+  "descripcion": "mira atrás: una luz fija en el cráter, todavía transmitiendo",
   "primer_clip": 82,
   "apariciones": [
    {
     "clip": 82,
     "estado": "abierto",
     "con": "estacion"
+   },
+   {
+    "clip": 94,
+    "estado": "abierto",
+    "con": null
    }
   ],
   "estado": "abierto",
-  "ultimo_clip": 82
+  "ultimo_clip": 94
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
@@ -874,5 +879,24 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 89
+ },
+ "el encendido de regreso": {
+  "tipo": "obstaculo",
+  "descripcion": "el encendido funciona: la Luna empieza a achicarse",
+  "primer_clip": 93,
+  "apariciones": [
+   {
+    "clip": 93,
+    "estado": "abierto",
+    "con": null
+   },
+   {
+    "clip": 94,
+    "estado": "resuelto",
+    "con": null
+   }
+  ],
+  "estado": "resuelto",
+  "ultimo_clip": 94
  }
 }
