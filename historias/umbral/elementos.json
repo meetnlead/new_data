@@ -64,7 +64,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "la enfrenta con lo que vio dentro de la carga",
+  "descripcion": "ultimátum: sin entrega no hay regreso",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -111,10 +111,15 @@
     "clip": 58,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 64,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 58
+  "ultimo_clip": 64
  },
  "las balizas": {
   "tipo": "pista",
@@ -575,7 +580,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "duda entre volver y averiguar",
+  "descripcion": "ahora el regreso depende de soltar la carga",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -592,10 +597,15 @@
     "clip": 54,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 64,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 54
+  "ultimo_clip": 64
  },
  "la carga": {
   "tipo": "pista",
@@ -623,16 +633,21 @@
  },
  "quién espera la entrega": {
   "tipo": "pista",
-  "descripcion": "primera pista sobre el destinatario",
+  "descripcion": "la pista es más vieja que la estación: nadie la construyó en su tiempo",
   "primer_clip": 62,
   "apariciones": [
    {
     "clip": 62,
     "estado": "abierto",
     "con": "estacion"
+   },
+   {
+    "clip": 63,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 62
+  "estado": "tensando",
+  "ultimo_clip": 63
  }
 }
