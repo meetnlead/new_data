@@ -680,6 +680,16 @@
    "item_label": "068 · satelite · solo",
    "duration_s": 16.01,
    "version": "aa46061c48e3"
+  },
+  {
+   "clip": 69,
+   "file": "069_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 69,
+   "item_label": "069 · orbita · solo",
+   "duration_s": 12.543,
+   "version": "0f255f41965b"
   }
  ],
  "pista": "Víctor · línea"
