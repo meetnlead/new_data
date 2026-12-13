@@ -30,6 +30,16 @@
    "item_label": "003 · orbita · estacion",
    "duration_s": 18.157,
    "version": "be0f560ad39d"
+  },
+  {
+   "clip": 4,
+   "file": "004_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 4,
+   "item_label": "004 · tierra · solo",
+   "duration_s": 18.21,
+   "version": "26c432543cb3"
   }
  ],
  "pista": "Víctor · línea"
