@@ -1,13 +1,15 @@
 {
  "historial": [
   null,
-  "central"
+  "central",
+  "estacion"
  ],
  "vuelta": 2,
  "fase": "orbita",
  "cara_oculta": false,
- "ultimo_clip": 2,
+ "ultimo_clip": 3,
  "ultima_voz": {
-  "central": "v2/es_speaker_5"
+  "central": "v2/es_speaker_5",
+  "estacion": "v2/es_speaker_3"
  }
 }

@@ -40,5 +40,33 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 2
+ },
+ "las balizas": {
+  "tipo": "pista",
+  "descripcion": "luces en el borde de un cráter que en la primera vuelta no estaban",
+  "primer_clip": 3,
+  "apariciones": [
+   {
+    "clip": 3,
+    "estado": "abierto",
+    "con": "estacion"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 3
+ },
+ "los colegas de la estación": {
+  "tipo": "aliado",
+  "descripcion": "también vieron las balizas; no está solo",
+  "primer_clip": 3,
+  "apariciones": [
+   {
+    "clip": 3,
+    "estado": "abierto",
+    "con": "estacion"
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 3
  }
 }
