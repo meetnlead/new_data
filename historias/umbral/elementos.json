@@ -43,17 +43,22 @@
  },
  "las balizas": {
   "tipo": "pista",
-  "descripcion": "luces en el borde de un cráter que en la primera vuelta no estaban",
+  "descripcion": "vuelven a verse, tres, parpadeando a ritmo: como si contaran",
   "primer_clip": 3,
   "apariciones": [
    {
     "clip": 3,
     "estado": "abierto",
     "con": "estacion"
+   },
+   {
+    "clip": 7,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 3
+  "estado": "tensando",
+  "ultimo_clip": 7
  },
  "los colegas de la estación": {
   "tipo": "aliado",

@@ -5,12 +5,13 @@
   "estacion",
   null,
   null,
+  null,
   null
  ],
  "vuelta": 3,
  "fase": "orbita",
  "cara_oculta": false,
- "ultimo_clip": 6,
+ "ultimo_clip": 7,
  "ultima_voz": {
   "central": "v2/es_speaker_5",
   "estacion": "v2/es_speaker_3"
