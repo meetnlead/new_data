@@ -13,6 +13,7 @@ import argparse
 import collections
 import json
 import logging
+import os
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -207,8 +208,14 @@ def make_handler(manager: Manager, port: int):
     return Handler
 
 
+class _Server(ThreadingHTTPServer):
+    # On Windows SO_REUSEADDR lets a second panel bind the same port while the old one keeps answering the browser:
+    # refuse instead, so an old panel can never hide a new one.
+    allow_reuse_address = os.name != "nt"
+
+
 def serve(manager: Manager, port: int) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer(("127.0.0.1", port), make_handler(manager, port))
+    return _Server(("127.0.0.1", port), make_handler(manager, port))
 
 
 def main(argv: list[str] | None = None) -> int:
