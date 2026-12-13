@@ -132,7 +132,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les cuenta que las balizas responden a su paso",
+  "descripcion": "les pide una forma de bloquear el control remoto",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -159,10 +159,15 @@
     "clip": 39,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 44,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 39
+  "ultimo_clip": 44
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -241,17 +246,22 @@
  },
  "la nave como compañera": {
   "tipo": "aliado",
-  "descripcion": "cara oculta, cuarenta minutos sin radio: le habla a la nave",
+  "descripcion": "le pide a la nave que no deje que la tomen desde abajo",
   "primer_clip": 15,
   "apariciones": [
    {
     "clip": 15,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 43,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 15
+  "ultimo_clip": 43
  },
  "la camioneta del padre": {
   "tipo": "recuerdo",
