@@ -640,6 +640,16 @@
    "item_label": "064 · orbita · central",
    "duration_s": 11.97,
    "version": "b9d723a3f6ea"
+  },
+  {
+   "clip": 65,
+   "file": "065_regreso.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 65,
+   "item_label": "065 · regreso · solo",
+   "duration_s": 14.01,
+   "version": "8b0d7c918c42"
   }
  ],
  "pista": "Víctor · línea"
