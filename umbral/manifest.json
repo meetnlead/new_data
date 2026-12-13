@@ -1070,6 +1070,16 @@
    "item_label": "107 · regreso · solo",
    "duration_s": 18.637,
    "version": "52ef208facce"
+  },
+  {
+   "clip": 108,
+   "file": "108_regreso.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 108,
+   "item_label": "108 · regreso · solo",
+   "duration_s": 13.21,
+   "version": "2a214c6463eb"
   }
  ],
  "pista": "Víctor · línea"
