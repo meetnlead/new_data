@@ -77,6 +77,12 @@ $P install -e .
 Los modelos (unos 5 GB) se descargan en la primera grabación.
 
 ## Llevar los audios a Ableton Live 12 (entrada de línea)
+> **Desde el 13 de diciembre: Ableton graba siempre.** Armas la pista de línea (entrada Ext. In 1 = "CABLE Output",
+> monitor Off) y pulsas Record una vez. El panel ya no toca Live: con Iniciar envía cada transmisión nueva por el
+> cable, una tras otra con 3 s de silencio, a medida que llegan; Detener corta el sonido. VesperLinea ya no es
+> necesario. La historia que suena la define `serie.json` en la rama de entregas (hoy: `umbral`). Lo de abajo
+> describe la versión anterior, en la que el panel pulsaba Grabar.
+
 Cada clip aprobado entra solo en Live, **como una entrada de línea real**: suena por un cable de audio virtual y Live
 lo graba en una pista armada.
 

@@ -1,19 +1,20 @@
-"""Play the approved Vesper clips into Ableton Live 12 through a virtual cable, as a real line input.
+"""Send the delivered transmissions into Ableton Live 12 through a virtual cable, as a live line input.
 
-The user's local panel (panel.py, http://127.0.0.1:8765) drives this: Iniciar runs `run()` in a loop, Detener cuts
-the sound and the recording at once. The active story is named in <dir>/serie.json ({"activa": "umbral"}; default
-vesper_s01). For each clip in <dir>/<serie>/manifest.json that is not yet in its colocados file (or whose WAV
-changed), in order: the VesperLinea Remote Script (127.0.0.1:9878) puts the
-playhead after the last recording on the line track and switches Arrangement Record on, this module plays the WAV
-into "CABLE Input" (VB-Audio Virtual Cable), and VesperLinea stops. Live records it from "CABLE Output" on the armed
-track. A clip cut by Detener is not marked, so the next Iniciar records it again in full.
+Ableton records all the time: the user arms the line track (input from "CABLE Output") and presses Record once. This
+module never touches Live. The local panel (panel.py, http://127.0.0.1:8765) drives it: Iniciar plays every pending
+transmission of the active story into "CABLE Input" (VB-Audio Virtual Cable), one after another with a few seconds of
+silence, as each arrives; Detener cuts the sound at once. A transmission cut halfway is not marked and plays again,
+whole, on the next Iniciar.
 
-From the command line (actualizar.bat, run every minute by the "Vesper sync" scheduled task) it records nothing: it
+The active story is named in <dir>/serie.json ({"activa": "umbral"}; default vesper_s01); its transmissions are in
+<dir>/<serie>/manifest.json and what already sounded in its colocados file.
+
+From the command line (actualizar.bat, run every minute by the "Vesper sync" scheduled task) it sends nothing: it
 only makes sure the panel is running, stopped, and that the desktop has a "Vesper" shortcut to it.
 
     uv run --with sounddevice --with soundfile --with numpy linea.py [--dir CARPETA] [--prueba]
 
-`--prueba` records a 2 s tone to check the line.
+`--prueba` sends a 2 s tone into the cable to check the line.
 """
 from __future__ import annotations
 
@@ -31,50 +32,13 @@ from pathlib import Path
 
 log = logging.getLogger("linea")
 
-TRACK = "Daniel · línea"
-GAP_S = 1.5          # silence between clips of the same outline item
-ITEM_GAP_S = 4.0     # silence before a new outline item (it also gets a locator)
-FIRST_S = 1.0        # where the first clip starts on an empty track
-PREROLL_S = 0.15     # after Live confirms it is recording, before the voice starts
-TAIL_S = 0.5         # after the voice ends, before recording stops
+GAP_S = 3.0          # silence between two transmissions on the line
 LOCK_STALE_S = 30 * 60
 PANEL_PORT = 8765
 
 
-class LiveClosed(Exception):
-    """VesperLinea is not answering: Live is closed or the control surface is not selected."""
-
-
 class Stopped(Exception):
     """The user pressed Detener while a clip was playing."""
-
-
-class Linea:
-    """Newline-delimited JSON client for the VesperLinea Remote Script."""
-
-    def __init__(self, host: str = "127.0.0.1", port: int = 9878, timeout: float = 30.0):
-        try:
-            self.sock = socket.create_connection((host, port), timeout=3.0)
-        except OSError as error:
-            raise LiveClosed(str(error)) from error
-        self.sock.settimeout(timeout)
-        self.buffer = b""
-
-    def send(self, kind: str, **params) -> dict:
-        self.sock.sendall((json.dumps({"type": kind, "params": params}) + "\n").encode("utf-8"))
-        while b"\n" not in self.buffer:
-            chunk = self.sock.recv(65536)
-            if not chunk:
-                raise LiveClosed("VesperLinea closed the connection")
-            self.buffer += chunk
-        line, self.buffer = self.buffer.split(b"\n", 1)
-        reply = json.loads(line.decode("utf-8"))
-        if reply.get("status") != "success":
-            raise RuntimeError(f"{kind}: {reply.get('message')}")
-        return reply.get("result") or {}
-
-    def close(self) -> None:
-        self.sock.close()
 
 
 # ---------------------------------------------------------------------------------------------------- state files
@@ -180,69 +144,31 @@ def make_player(device_name: str):
 
 
 # ---------------------------------------------------------------------------------------------------- recording
-def record(live: Linea, play, wav: Path | None, start_s: float, stop: threading.Event) -> None:
-    """Record one clip from the line; raises Stopped (after stopping Live) if Detener was pressed."""
-    live.send("grabar_desde", segundos=round(start_s, 3))
-    try:
-        if stop.wait(PREROLL_S):
-            raise Stopped()
-        play(wav, stop)
-        stop.wait(TAIL_S)  # Detener during the tail still keeps the whole voice
-    finally:
-        live.send("parar")
-
-
-def run(folder: Path, live: Linea, play, track: str | None = None, test: bool = False,
-        stop: threading.Event | None = None, status=None) -> int:
-    """Record every pending clip until done or stopped; returns how many were recorded completely."""
+def stream(folder: Path, play, stop: threading.Event | None = None, status=None, gap_s: float = GAP_S) -> int:
+    """Play every pending transmission into the cable, in order, until done or stopped; returns how many sounded."""
     stop = stop or threading.Event()
     status = status or (lambda text: None)
     series, manifest_path, placed_path = active(folder)
     manifest = read_json(manifest_path, {"clips": []})
-    track = track or manifest.get("pista") or TRACK
-    ready = live.send("preparar", nombre=track, entrada="Ext. In", canal="1")
-    log.info("Live listo: pista %r, entrada %s %s, armada %s", ready.get("nombre"), ready.get("entrada"),
-             ready.get("canal"), ready.get("armada"))
-    end = float(ready.get("fin_s", 0.0))
-    if test:
-        start = end + ITEM_GAP_S if end else FIRST_S
-        record(live, play, None, start, stop)
-        live.send("locator", segundos=start, nombre="prueba de línea")
-        log.info("prueba: tono de 2 s grabado en %.1f s", start)
-        return 1
     placed = read_json(placed_path, {})
-    last_item = max(placed.values(), key=lambda p: p.get("inicio_s", 0), default={}).get("item")
-    recorded = 0
+    sounded = 0
     for clip in pending(manifest, placed):
         if stop.is_set():
             break
-        new_item = clip.get("item") != last_item
-        start = (end + (ITEM_GAP_S if new_item else GAP_S)) if end else FIRST_S
-        status(f"grabando clip {clip['clip']}")
+        status(f"sonando: {clip.get('item_label') or clip['clip']}")
         try:
-            record(live, play, manifest_path.parent / clip["file"], start, stop)
+            play(manifest_path.parent / clip["file"], stop)
         except Stopped:
-            log.info("detenido: clip %s cortado; se grabará completo en el próximo Iniciar", clip["clip"])
+            log.info("detenido: %s cortado; sonará completo en el próximo Iniciar", clip["clip"])
             break
-        # Mark it first: nothing after the recording (locator, position) may make the same clip play again.
-        placed[str(clip["clip"])] = {"version": clip["version"], "inicio_s": round(start, 3), "item": clip.get("item"),
-                                     "file": clip["file"]}
+        placed[str(clip["clip"])] = {"version": clip["version"], "file": clip["file"],
+                                     "emitido": time.strftime("%Y-%m-%d %H:%M:%S")}
         write_json(placed_path, placed)
-        if new_item and clip.get("item_label"):
-            try:
-                live.send("locator", segundos=start, nombre=clip["item_label"])
-            except Exception as error:  # a missing locator name is cosmetic
-                log.info("locator de %s sin nombre: %s", clip["clip"], error)
-        # Never trust a stale end from Live: the next clip always starts after this one.
-        try:
-            reported = float(live.send("estado", nombre=track).get("fin_s", 0.0))
-        except RuntimeError:
-            reported = 0.0
-        end = max(reported, start + float(clip.get("duration_s", 0)))
-        last_item = clip.get("item")
-        recorded += 1
-        log.info("clip %s grabado en %.1f s (%s)", clip["clip"], start, clip["file"])
-    return recorded
+        sounded += 1
+        log.info("%s %s enviado por la línea (%s)", series, clip["clip"], clip["file"])
+        if stop.wait(gap_s):
+            break
+    return sounded
 
 
 # ---------------------------------------------------------------------------------------------------- the panel
@@ -304,10 +230,8 @@ def main(argv: list[str] | None = None, spawn=subprocess.Popen) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dir", type=Path, default=Path(__file__).resolve().parent)
     ap.add_argument("--dispositivo", default="CABLE Input")
-    ap.add_argument("--pista", default=None, help="track name (default: the active story's, or " + TRACK + ")")
-    ap.add_argument("--puerto", type=int, default=9878, help="VesperLinea's port in Live")
     ap.add_argument("--panel", type=int, default=PANEL_PORT, help="the local panel's port")
-    ap.add_argument("--prueba", action="store_true", help="record a 2 s tone to check the line")
+    ap.add_argument("--prueba", action="store_true", help="send a 2 s tone into the cable to check the line")
     args = ap.parse_args(argv)
     setup_logging(args.dir)
     if not args.prueba:
@@ -317,17 +241,10 @@ def main(argv: list[str] | None = None, spawn=subprocess.Popen) -> int:
         return 0
     with Lock(args.dir / "linea.lock") as lock:
         if lock is None:
-            log.info("el panel está grabando: pulsa Detener antes de la prueba")
+            log.info("el panel está enviando audio: pulsa Detener antes de la prueba")
             return 0
-        try:
-            live = Linea(port=args.puerto)
-        except LiveClosed:
-            log.info("Live no responde en el puerto %d (cerrado o sin VesperLinea)", args.puerto)
-            return 0
-        try:
-            run(args.dir, live, make_player(args.dispositivo), args.pista, test=True)
-        finally:
-            live.close()
+        make_player(args.dispositivo)(None)
+        log.info("prueba: tono de 2 s enviado por la línea")
     return 0
 
 

@@ -1,9 +1,9 @@
 """Vesper's local panel: http://127.0.0.1:8765 with two buttons, Iniciar and Detener.
 
-Iniciar starts the manager: every 30 s it pulls the audio-entregas branch and, if Live answers on VesperLinea's port,
-plays every pending clip into the virtual cable while Live records it (linea.run). Detener cuts the sound and the
-recording at once; a clip cut halfway is not marked and is recorded again in full on the next Iniciar. The panel
-always starts stopped. It only listens on 127.0.0.1 and only accepts button presses from its own page.
+Ableton records all the time (the line track armed, Record pressed once by the user); the panel never touches Live.
+Iniciar starts the manager: every 5 s it pulls the audio-entregas branch and plays every new transmission into the
+virtual cable, one after another (linea.stream). Detener cuts the sound at once; a transmission cut halfway is not
+marked and plays again, whole, on the next Iniciar. The panel always starts stopped. It only listens on 127.0.0.1 and only accepts button presses from its own page.
 
     uv run --with sounddevice --with soundfile --with numpy panel.py [--dir CARPETA] [--puerto 8765]
 """
@@ -28,12 +28,12 @@ INTERVAL_S = 5.0  # new transmissions go into Live within seconds of being deliv
 
 
 class Manager:
-    """Runs linea.run in a background thread between Iniciar and Detener."""
+    """Runs linea.stream in a background thread between Iniciar and Detener."""
 
-    def __init__(self, folder: Path, live_port: int = 9878, device: str = "CABLE Input", track: str | None = None,
-                 connect=None, player_factory=None, refresh=None, interval: float = INTERVAL_S):
-        self.folder, self.live_port, self.device, self.track = folder, live_port, device, track
-        self.connect = connect or (lambda: linea.Linea(port=self.live_port))
+    def __init__(self, folder: Path, device: str = "CABLE Input", player_factory=None, refresh=None,
+                 interval: float = INTERVAL_S, gap_s: float | None = None):
+        self.folder, self.device = folder, device
+        self.gap_s = linea.GAP_S if gap_s is None else gap_s
         self.player_factory = player_factory or linea.make_player
         self.refresh = refresh or linea.git_pull
         self.interval = interval
@@ -89,21 +89,13 @@ class Manager:
         self._set("detenido")
 
     def _pass(self) -> None:
-        try:
-            live = self.connect()
-        except linea.LiveClosed:
-            self._set("Live no responde: ábrelo y elige VesperLinea en Control Surface")
-            return
-        try:
-            if self.player is None:
-                self.player = self.player_factory(self.device)
-            with linea.Lock(self.folder / "linea.lock") as lock:
-                if lock is None:
-                    self._set("otra grabación (prueba de línea) sigue en curso")
-                    return
-                linea.run(self.folder, live, self.player, self.track, stop=self.stop, status=self._set)
-        finally:
-            live.close()
+        if self.player is None:
+            self.player = self.player_factory(self.device)
+        with linea.Lock(self.folder / "linea.lock") as lock:
+            if lock is None:
+                self._set("la prueba de línea sigue sonando")
+                return
+            linea.stream(self.folder, self.player, stop=self.stop, status=self._set, gap_s=self.gap_s)
         if not self.stop.is_set():
             self._set("esperando clips nuevos")
 
@@ -140,7 +132,7 @@ PAGE = """<!DOCTYPE html>
  .on .punto{background:#2ecc71;box-shadow:0 0 8px #2ecc71}
  pre{font-size:12px;color:#9aa3ad;white-space:pre-wrap;margin:16px 0 0;max-height:220px;overflow:auto}
 </style></head><body><main>
-<h1>Vesper · entrada de línea</h1><div class="sub">Ableton Live 12 · VB-Cable · VesperLinea</div>
+<h1>Entrada de línea</h1><div class="sub">Ableton graba siempre · el panel envía cada transmisión por la línea (VB-Cable)</div>
 <div class="botones"><button id="iniciar">Iniciar</button><button id="detener">Detener</button></div>
 <div class="estado" id="estado"><span class="punto"></span><b id="modo">…</b><div id="actividad"></div>
 <div id="cuenta"></div></div><pre id="registro"></pre>
@@ -222,14 +214,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dir", type=Path, default=Path(__file__).resolve().parent)
     ap.add_argument("--puerto", type=int, default=linea.PANEL_PORT)
-    ap.add_argument("--live", type=int, default=9878, help="VesperLinea's port in Live")
     ap.add_argument("--dispositivo", default="CABLE Input")
     args = ap.parse_args(argv)
     linea.setup_logging(args.dir)
     tail = _Tail()
     tail.setFormatter(logging.Formatter("%(asctime)s %(message)s", "%H:%M:%S"))
     log.addHandler(tail)
-    manager = Manager(args.dir, args.live, args.dispositivo)
+    manager = Manager(args.dir, args.dispositivo)
     server = serve(manager, args.puerto)
     log.info("panel en http://127.0.0.1:%d (detenido)", args.puerto)
     try:
