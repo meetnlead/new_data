@@ -650,6 +650,16 @@
    "item_label": "065 · regreso · solo",
    "duration_s": 14.01,
    "version": "8b0d7c918c42"
+  },
+  {
+   "clip": 66,
+   "file": "066_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 66,
+   "item_label": "066 · orbita · solo",
+   "duration_s": 12.53,
+   "version": "4aaabeeb53ca"
   }
  ],
  "pista": "Víctor · línea"
