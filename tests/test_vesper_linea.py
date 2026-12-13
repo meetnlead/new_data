@@ -43,7 +43,7 @@ class Song:
     """Playhead moves and transport changes land one tick later, as in Live."""
 
     def __init__(self):
-        self.tempo, self.is_playing, self.record_mode = 120.0, False, False
+        self.tempo, self.is_playing, self.record_mode, self.loop = 120.0, False, False, True
         self.current_song_time, self.tracks, self.cue_points = 0.0, [Track("Audio")], []
         self._pending = []
         self._rec_start = None
@@ -52,6 +52,9 @@ class Song:
         self.tracks.append(Track("Audio"))
 
     def start_playing(self):
+        raise AssertionError("start_playing plays from the start marker: use continue_playing")
+
+    def continue_playing(self):
         self._pending.append(lambda: setattr(self, "is_playing", True))
         self._rec_start = self.current_song_time
 
@@ -137,8 +140,10 @@ def _client(mod):
 def test_prepare_record_stop_and_locator(script):
     mod, song = script
     sock, send = _client(mod)
+    song.tracks[0].arm = True  # an old line track left armed
     r = send("preparar", nombre="Daniel · línea", entrada="Ext. In", canal="1")
     assert r["status"] == "success", r
+    assert song.tracks[0].arm is False  # only the line track records
     track = song.tracks[-1]
     assert track.name == "Daniel · línea" and track.arm and track.current_monitoring_state == mod.MONITOR_OFF
     assert track.input_routing_channel.display_name == "1" and song.tempo == 60.0
@@ -146,6 +151,7 @@ def test_prepare_record_stop_and_locator(script):
     assert len(song.tracks) == 2
     r = send("grabar_desde", segundos=1.0)
     assert r["status"] == "success" and song.is_playing and song.record_mode and song.current_song_time == 1.0
+    assert song.loop is False
     assert send("parar")["status"] == "success" and not song.is_playing and not song.record_mode
     assert send("estado", nombre="Daniel · línea")["result"]["fin_s"] == 5.0
     r = send("locator", segundos=1.0, nombre="15 · 069:40 reflexión")
