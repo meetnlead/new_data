@@ -1,7 +1,7 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "sentado en la camioneta frente a la cúpula, como de niño: la frase cierra el arco",
+  "descripcion": "comprende que la luz también esperó sin apuro: como su padre en la camioneta",
   "primer_clip": 1,
   "apariciones": [
    {
@@ -43,10 +43,15 @@
     "clip": 130,
     "estado": "resuelto",
     "con": null
+   },
+   {
+    "clip": 165,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "resuelto",
-  "ultimo_clip": 130
+  "estado": "tensando",
+  "ultimo_clip": 165
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -1424,5 +1429,19 @@
   ],
   "estado": "tensando",
   "ultimo_clip": 163
+ },
+ "volver": {
+  "tipo": "certeza",
+  "descripcion": "le promete a la luz que no volverá a contar sola",
+  "primer_clip": 166,
+  "apariciones": [
+   {
+    "clip": 166,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 166
  }
 }
