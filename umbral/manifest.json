@@ -1370,6 +1370,16 @@
    "item_label": "137 · tierra · solo",
    "duration_s": 10.997,
    "version": "88a0cc03dcab"
+  },
+  {
+   "clip": 138,
+   "file": "138_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 138,
+   "item_label": "138 · orbita · solo",
+   "duration_s": 11.023,
+   "version": "6f1abf31f063"
   }
  ],
  "pista": "Víctor · línea"
