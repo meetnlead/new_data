@@ -145,12 +145,14 @@
   null,
   null,
   "estacion",
-  "central"
+  "central",
+  null,
+  null
  ],
  "vuelta": 3,
  "fase": "orbita",
- "cara_oculta": false,
- "ultimo_clip": 146,
+ "cara_oculta": true,
+ "ultimo_clip": 148,
  "ultima_voz": {
   "central": "v2/en_speaker_9",
   "estacion": "v2/en_speaker_3"
