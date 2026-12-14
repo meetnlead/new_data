@@ -227,7 +227,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les pregunta si publicar la grabación",
+  "descripcion": "da la señal para publicar la grabación",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -329,10 +329,15 @@
     "clip": 121,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 124,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 121
+  "ultimo_clip": 124
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -968,7 +973,7 @@
  },
  "lo que vio": {
   "tipo": "certeza",
-  "descripcion": "va a contarlo, cueste lo que cueste",
+  "descripcion": "ya está afuera: siente alivio",
   "primer_clip": 89,
   "apariciones": [
    {
@@ -1005,10 +1010,20 @@
     "clip": 122,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 124,
+    "estado": "tensando",
+    "con": "estacion"
+   },
+   {
+    "clip": 125,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 122
+  "estado": "resuelto",
+  "ultimo_clip": 125
  },
  "el encendido de regreso": {
   "tipo": "obstaculo",
