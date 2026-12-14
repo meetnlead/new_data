@@ -1790,6 +1790,16 @@
    "item_label": "179 · tierra · solo",
    "duration_s": 14.637,
    "version": "6b68cee5734c"
+  },
+  {
+   "clip": 180,
+   "file": "180_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 180,
+   "item_label": "180 · tierra · solo",
+   "duration_s": 14.17,
+   "version": "5cc6ea7b0e54"
   }
  ],
  "pista": "Víctor · línea"
