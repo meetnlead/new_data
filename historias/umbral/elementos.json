@@ -292,7 +292,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "la estación rastrea hacia dónde cuenta la cúpula ahora",
+  "descripcion": "les pregunta si vendrían en una misión mucho más lejos",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -444,10 +444,15 @@
     "clip": 176,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 180,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 176
+  "ultimo_clip": 180
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1278,7 +1283,7 @@
  },
  "volver a volar": {
   "tipo": "conflicto",
-  "descripcion": "una misión mucho más lejos que la Luna",
+  "descripcion": "de noche en el cerro lo piensa: más lejos que nunca",
   "primer_clip": 119,
   "apariciones": [
    {
@@ -1315,10 +1320,15 @@
     "clip": 178,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 179,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 178
+  "estado": "tensando",
+  "ultimo_clip": 179
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
