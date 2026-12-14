@@ -84,7 +84,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "las reglas nuevas: esta vez le dirán todo",
+  "descripcion": "otra vez procedimiento: nada de contacto sin permiso",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -201,10 +201,15 @@
     "clip": 136,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 141,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 136
+  "ultimo_clip": 141
  },
  "las balizas": {
   "tipo": "pista",
@@ -1232,7 +1237,7 @@
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
-  "descripcion": "algo que frena quiere quedarse",
+  "descripcion": "primera vista: una luz que no es estrella, quieta sobre el horizonte",
   "primer_clip": 133,
   "apariciones": [
    {
@@ -1249,10 +1254,15 @@
     "clip": 140,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 142,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 140
+  "ultimo_clip": 142
  },
  "el segundo despegue": {
   "tipo": "obstaculo",
