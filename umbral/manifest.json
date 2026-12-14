@@ -1590,6 +1590,16 @@
    "item_label": "159 · satelite · solo",
    "duration_s": 13.983,
    "version": "034aa3857596"
+  },
+  {
+   "clip": 160,
+   "file": "160_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 160,
+   "item_label": "160 · satelite · solo",
+   "duration_s": 12.583,
+   "version": "0977fbcf6be8"
   }
  ],
  "pista": "Víctor · línea"
