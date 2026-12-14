@@ -1720,6 +1720,16 @@
    "item_label": "172 · regreso · central",
    "duration_s": 23.623,
    "version": "955661925aa5"
+  },
+  {
+   "clip": 173,
+   "file": "173_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 173,
+   "item_label": "173 · tierra · solo",
+   "duration_s": 12.01,
+   "version": "2d1ba70893bf"
   }
  ],
  "pista": "Víctor · línea"
