@@ -84,7 +84,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "vuelve a llamarlo: lo necesitan",
+  "descripcion": "las reglas nuevas: esta vez le dirán todo",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -196,10 +196,15 @@
     "clip": 132,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 136,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 132
+  "ultimo_clip": 136
  },
  "las balizas": {
   "tipo": "pista",
@@ -446,7 +451,7 @@
  },
  "la nave como compañera": {
   "tipo": "aliado",
-  "descripcion": "la nave sigue con él camino a casa; le pone nombre",
+  "descripcion": "lo espera la misma nave, Truck, reparada",
   "primer_clip": 15,
   "apariciones": [
    {
@@ -473,10 +478,15 @@
     "clip": 102,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 135,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 102
+  "ultimo_clip": 135
  },
  "la camioneta del padre": {
   "tipo": "recuerdo",
