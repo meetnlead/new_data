@@ -165,14 +165,15 @@
   null,
   "estacion",
   null,
-  null
+  null,
+  "central"
  ],
  "vuelta": 5,
  "fase": "satelite",
  "cara_oculta": false,
- "ultimo_clip": 166,
+ "ultimo_clip": 167,
  "ultima_voz": {
-  "central": "v2/en_speaker_4",
+  "central": "v2/en_speaker_9",
   "estacion": "v2/en_speaker_3"
  }
 }

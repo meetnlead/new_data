@@ -89,7 +89,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "la central ahora es curiosa: hace preguntas, no da órdenes",
+  "descripcion": "le pide que convierta la promesa en procedimiento",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -231,10 +231,15 @@
     "clip": 161,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 167,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 161
+  "ultimo_clip": 167
  },
  "las balizas": {
   "tipo": "pista",
@@ -1432,16 +1437,21 @@
  },
  "volver": {
   "tipo": "certeza",
-  "descripcion": "le promete a la luz que no volverá a contar sola",
+  "descripcion": "la promesa necesita a la Tierra",
   "primer_clip": 166,
   "apariciones": [
    {
     "clip": 166,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 167,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 166
+  "estado": "tensando",
+  "ultimo_clip": 167
  }
 }
