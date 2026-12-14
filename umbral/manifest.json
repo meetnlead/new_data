@@ -1670,6 +1670,16 @@
    "item_label": "167 · satelite · central",
    "duration_s": 27.357,
    "version": "55dcce9417f1"
+  },
+  {
+   "clip": 168,
+   "file": "168_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 168,
+   "item_label": "168 · satelite · solo",
+   "duration_s": 13.17,
+   "version": "dfd8014e16d0"
   }
  ],
  "pista": "Víctor · línea"
