@@ -965,7 +965,7 @@
  },
  "la señal de la cúpula": {
   "tipo": "pista",
-  "descripcion": "meses después: el patrón cambió por primera vez",
+  "descripcion": "en ruta: la cúpula del cráter brilla más fuerte que antes",
   "primer_clip": 82,
   "apariciones": [
    {
@@ -1007,10 +1007,15 @@
     "clip": 131,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 138,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 131
+  "ultimo_clip": 138
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
@@ -1233,5 +1238,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 133
+ },
+ "el segundo despegue": {
+  "tipo": "obstaculo",
+  "descripcion": "despega otra vez hacia la Luna",
+  "primer_clip": 137,
+  "apariciones": [
+   {
+    "clip": 137,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 137
  }
 }
