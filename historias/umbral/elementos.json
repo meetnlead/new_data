@@ -484,7 +484,7 @@
  },
  "las cúpulas del observatorio": {
   "tipo": "recuerdo",
-  "descripcion": "de niño contaba en voz alta los segundos que tardaba en abrirse la cúpula: tres y pausa",
+  "descripcion": "maneja de noche al cerro del observatorio de su padre",
   "primer_clip": 19,
   "apariciones": [
    {
@@ -506,10 +506,15 @@
     "clip": 118,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 128,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 118
+  "ultimo_clip": 128
  },
  "qué esconde la misión": {
   "tipo": "duda",
@@ -755,7 +760,7 @@
  },
  "volver a casa": {
   "tipo": "conflicto",
-  "descripcion": "amerizaje: el olor del aire de la Tierra al abrir la válvula",
+  "descripcion": "sale al exterior de noche por primera vez desde que volvió",
   "primer_clip": 52,
   "apariciones": [
    {
@@ -807,10 +812,15 @@
     "clip": 110,
     "estado": "resuelto",
     "con": null
+   },
+   {
+    "clip": 127,
+    "estado": "resuelto",
+    "con": null
    }
   ],
   "estado": "resuelto",
-  "ultimo_clip": 110
+  "ultimo_clip": 127
  },
  "la carga": {
   "tipo": "pista",

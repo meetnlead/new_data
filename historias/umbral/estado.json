@@ -125,12 +125,14 @@
   "central",
   "estacion",
   null,
-  "central"
+  "central",
+  null,
+  null
  ],
  "vuelta": 16,
- "fase": "cuarentena",
+ "fase": "tierra",
  "cara_oculta": false,
- "ultimo_clip": 126,
+ "ultimo_clip": 128,
  "ultima_voz": {
   "central": "v2/en_speaker_9",
   "estacion": "v2/en_speaker_1"
