@@ -1690,6 +1690,16 @@
    "item_label": "169 · regreso · estacion",
    "duration_s": 11.277,
    "version": "82d696a19e65"
+  },
+  {
+   "clip": 170,
+   "file": "170_regreso.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 170,
+   "item_label": "170 · regreso · solo",
+   "duration_s": 12.303,
+   "version": "bf403a620e67"
   }
  ],
  "pista": "Víctor · línea"
