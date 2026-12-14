@@ -272,7 +272,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "comparte el momento con la estación",
+  "descripcion": "la estación intenta medir cuánto tiempo contó la luz",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -409,10 +409,15 @@
     "clip": 158,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 164,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 158
+  "ultimo_clip": 164
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1398,7 +1403,7 @@
  },
  "de dónde viene": {
   "tipo": "duda",
-  "descripcion": "su propia pregunta: si estuvo esperando mucho tiempo",
+  "descripcion": "la luz cuenta y no para: lleva esperando más de lo que puede contar",
   "primer_clip": 161,
   "apariciones": [
    {
@@ -1410,9 +1415,14 @@
     "clip": 162,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 163,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 162
+  "ultimo_clip": 163
  }
 }
