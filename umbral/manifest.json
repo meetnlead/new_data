@@ -1340,6 +1340,16 @@
    "item_label": "134 · tierra · estacion",
    "duration_s": 10.837,
    "version": "9478d14ea57b"
+  },
+  {
+   "clip": 135,
+   "file": "135_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 135,
+   "item_label": "135 · tierra · solo",
+   "duration_s": 14.01,
+   "version": "8684f7a0b019"
   }
  ],
  "pista": "Víctor · línea"
