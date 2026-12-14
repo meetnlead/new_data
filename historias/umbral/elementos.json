@@ -84,7 +84,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "otra vez procedimiento: nada de contacto sin permiso",
+  "descripcion": "tiene miedo del intercambio: pide que corte",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -206,10 +206,15 @@
     "clip": 141,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 146,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 141
+  "ultimo_clip": 146
  },
  "las balizas": {
   "tipo": "pista",
@@ -252,7 +257,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "la estación ve lo que se acerca",
+  "descripcion": "les pide que registren el primer intercambio",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -374,10 +379,15 @@
     "clip": 139,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 145,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 139
+  "ultimo_clip": 145
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
