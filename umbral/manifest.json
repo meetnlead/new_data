@@ -1710,6 +1710,16 @@
    "item_label": "171 · regreso · solo",
    "duration_s": 11.17,
    "version": "c97950b7a6e5"
+  },
+  {
+   "clip": 172,
+   "file": "172_regreso.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 172,
+   "item_label": "172 · regreso · central",
+   "duration_s": 23.623,
+   "version": "955661925aa5"
   }
  ],
  "pista": "Víctor · línea"
