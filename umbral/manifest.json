@@ -1260,6 +1260,16 @@
    "item_label": "126 · cuarentena · central",
    "duration_s": 16.85,
    "version": "b4738a34b311"
+  },
+  {
+   "clip": 127,
+   "file": "127_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 127,
+   "item_label": "127 · tierra · solo",
+   "duration_s": 11.623,
+   "version": "44be02b1d2f4"
   }
  ],
  "pista": "Víctor · línea"
