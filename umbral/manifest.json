@@ -1730,6 +1730,16 @@
    "item_label": "173 · tierra · solo",
    "duration_s": 12.01,
    "version": "2d1ba70893bf"
+  },
+  {
+   "clip": 174,
+   "file": "174_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 174,
+   "item_label": "174 · tierra · solo",
+   "duration_s": 15.077,
+   "version": "2c89f34b74f7"
   }
  ],
  "pista": "Víctor · línea"
