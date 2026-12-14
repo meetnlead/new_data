@@ -1350,6 +1350,16 @@
    "item_label": "135 · tierra · solo",
    "duration_s": 14.01,
    "version": "8684f7a0b019"
+  },
+  {
+   "clip": 136,
+   "file": "136_tierra.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 136,
+   "item_label": "136 · tierra · central",
+   "duration_s": 22.237,
+   "version": "8032c590e9e0"
   }
  ],
  "pista": "Víctor · línea"
