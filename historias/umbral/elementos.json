@@ -1272,7 +1272,7 @@
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
-  "descripcion": "de cerca, la luz no tiene forma: solo cuenta",
+  "descripcion": "la luz responde con su nombre: seis pulsos, uno por letra",
   "primer_clip": 133,
   "apariciones": [
    {
@@ -1329,10 +1329,20 @@
     "clip": 157,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 159,
+    "estado": "tensando",
+    "con": null
+   },
+   {
+    "clip": 160,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 157
+  "ultimo_clip": 160
  },
  "el segundo despegue": {
   "tipo": "obstaculo",
