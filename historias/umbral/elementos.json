@@ -89,7 +89,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "le pide que convierta la promesa en procedimiento",
+  "descripcion": "ahora lo celebran: quieren un discurso",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -236,10 +236,15 @@
     "clip": 167,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 172,
+    "estado": "resuelto",
+    "con": "central"
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 167
+  "estado": "resuelto",
+  "ultimo_clip": 172
  },
  "las balizas": {
   "tipo": "pista",
@@ -1452,7 +1457,7 @@
  },
  "volver": {
   "tipo": "certeza",
-  "descripcion": "la promesa necesita a la Tierra",
+  "descripcion": "en el regreso, cuenta él también cada noche hacia la Luna",
   "primer_clip": 166,
   "apariciones": [
    {
@@ -1464,9 +1469,14 @@
     "clip": 167,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 171,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 167
+  "ultimo_clip": 171
  }
 }
