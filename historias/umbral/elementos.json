@@ -84,7 +84,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "por primera vez pide el informe con curiosidad, no con órdenes",
+  "descripcion": "duda entre el miedo y la curiosidad",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -216,10 +216,15 @@
     "clip": 150,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 155,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 150
+  "ultimo_clip": 155
  },
  "las balizas": {
   "tipo": "pista",
@@ -1346,5 +1351,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 151
+ },
+ "el segundo descenso": {
+  "tipo": "obstaculo",
+  "descripcion": "baja hacia la pista vieja, ahora iluminada por las dos luces",
+  "primer_clip": 156,
+  "apariciones": [
+   {
+    "clip": 156,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 156
  }
 }
