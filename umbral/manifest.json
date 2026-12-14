@@ -1750,6 +1750,16 @@
    "item_label": "175 · tierra · solo",
    "duration_s": 13.103,
    "version": "a70032ab1f6a"
+  },
+  {
+   "clip": 176,
+   "file": "176_tierra.wav",
+   "speaker": "estacion",
+   "met": "",
+   "item": 176,
+   "item_label": "176 · tierra · estacion",
+   "duration_s": 13.29,
+   "version": "a179c35d7db6"
   }
  ],
  "pista": "Víctor · línea"
