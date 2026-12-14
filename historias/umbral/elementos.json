@@ -833,17 +833,22 @@
  },
  "mirar dos veces": {
   "tipo": "certeza",
-  "descripcion": "aplica la regla del instructor a las balizas: una vuelta más para mirar",
+  "descripcion": "miró dos veces el cielo vacío antes de decidir",
   "primer_clip": 41,
   "apariciones": [
    {
     "clip": 41,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 181,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 41
+  "estado": "tensando",
+  "ultimo_clip": 181
  },
  "el control remoto": {
   "tipo": "obstaculo",
@@ -1283,7 +1288,7 @@
  },
  "volver a volar": {
   "tipo": "conflicto",
-  "descripcion": "de noche en el cerro lo piensa: más lejos que nunca",
+  "descripcion": "acepta, con la condición de llevar a Truck",
   "primer_clip": 119,
   "apariciones": [
    {
@@ -1325,10 +1330,20 @@
     "clip": 179,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 181,
+    "estado": "tensando",
+    "con": null
+   },
+   {
+    "clip": 182,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 179
+  "ultimo_clip": 182
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
