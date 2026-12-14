@@ -79,7 +79,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "le comunica su negativa final",
+  "descripcion": "tras la publicación, abren la puerta de la cuarentena",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -181,10 +181,15 @@
     "clip": 123,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 126,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 123
+  "ultimo_clip": 126
  },
  "las balizas": {
   "tipo": "pista",
@@ -1060,7 +1065,7 @@
  },
  "la cuarentena": {
   "tipo": "obstaculo",
-  "descripcion": "cuenta los días y las baldosas como contaba vueltas",
+  "descripcion": "termina de golpe",
   "primer_clip": 103,
   "apariciones": [
    {
@@ -1087,10 +1092,15 @@
     "clip": 115,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 126,
+    "estado": "resuelto",
+    "con": "central"
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 115
+  "estado": "resuelto",
+  "ultimo_clip": 126
  },
  "la reentrada": {
   "tipo": "obstaculo",
