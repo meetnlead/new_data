@@ -262,7 +262,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "les pide que registren el primer intercambio",
+  "descripcion": "la estación le cuenta que la luz también les respondió a ellos",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -389,10 +389,15 @@
     "clip": 145,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 152,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 145
+  "ultimo_clip": 152
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1317,5 +1322,19 @@
   ],
   "estado": "abierto",
   "ultimo_clip": 137
+ },
+ "qué quiere la luz": {
+  "tipo": "duda",
+  "descripcion": "se pregunta qué quiere: no pide nada, solo cuenta con él",
+  "primer_clip": 151,
+  "apariciones": [
+   {
+    "clip": 151,
+    "estado": "abierto",
+    "con": null
+   }
+  ],
+  "estado": "abierto",
+  "ultimo_clip": 151
  }
 }
