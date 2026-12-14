@@ -1700,6 +1700,16 @@
    "item_label": "170 · regreso · solo",
    "duration_s": 12.303,
    "version": "bf403a620e67"
+  },
+  {
+   "clip": 171,
+   "file": "171_regreso.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 171,
+   "item_label": "171 · regreso · solo",
+   "duration_s": 11.17,
+   "version": "c97950b7a6e5"
   }
  ],
  "pista": "Víctor · línea"
