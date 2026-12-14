@@ -84,7 +84,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "tras la publicación, abren la puerta de la cuarentena",
+  "descripcion": "vuelve a llamarlo: lo necesitan",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -191,10 +191,15 @@
     "clip": 126,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 132,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 126
+  "ultimo_clip": 132
  },
  "las balizas": {
   "tipo": "pista",
@@ -945,7 +950,7 @@
  },
  "la señal de la cúpula": {
   "tipo": "pista",
-  "descripcion": "el observatorio del cerro también recibe el patrón",
+  "descripcion": "meses después: el patrón cambió por primera vez",
   "primer_clip": 82,
   "apariciones": [
    {
@@ -982,10 +987,15 @@
     "clip": 129,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 131,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 129
+  "ultimo_clip": 131
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
@@ -1158,7 +1168,7 @@
  },
  "volver a volar": {
   "tipo": "conflicto",
-  "descripcion": "decide: la verdad antes que volver a volar",
+  "descripcion": "la central le ofrece volver a volar, ahora sin condiciones",
   "primer_clip": 119,
   "apariciones": [
    {
@@ -1180,9 +1190,14 @@
     "clip": 122,
     "estado": "resuelto",
     "con": null
+   },
+   {
+    "clip": 132,
+    "estado": "abierto",
+    "con": "central"
    }
   ],
-  "estado": "resuelto",
-  "ultimo_clip": 122
+  "estado": "abierto",
+  "ultimo_clip": 132
  }
 }
