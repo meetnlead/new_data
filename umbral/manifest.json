@@ -1780,6 +1780,16 @@
    "item_label": "178 · tierra · central",
    "duration_s": 22.183,
    "version": "529264015a8e"
+  },
+  {
+   "clip": 179,
+   "file": "179_tierra.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 179,
+   "item_label": "179 · tierra · solo",
+   "duration_s": 14.637,
+   "version": "6b68cee5734c"
   }
  ],
  "pista": "Víctor · línea"
