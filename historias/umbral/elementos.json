@@ -84,7 +84,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "duda entre el miedo y la curiosidad",
+  "descripcion": "la central ahora es curiosa: hace preguntas, no da órdenes",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -221,10 +221,15 @@
     "clip": 155,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 161,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 155
+  "ultimo_clip": 161
  },
  "las balizas": {
   "tipo": "pista",
@@ -1390,5 +1395,24 @@
   ],
   "estado": "resuelto",
   "ultimo_clip": 157
+ },
+ "de dónde viene": {
+  "tipo": "duda",
+  "descripcion": "su propia pregunta: si estuvo esperando mucho tiempo",
+  "primer_clip": 161,
+  "apariciones": [
+   {
+    "clip": 161,
+    "estado": "abierto",
+    "con": "central"
+   },
+   {
+    "clip": 162,
+    "estado": "tensando",
+    "con": null
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 162
  }
 }

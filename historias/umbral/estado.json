@@ -159,12 +159,14 @@
   null,
   "estacion",
   null,
+  null,
+  null,
   null
  ],
  "vuelta": 5,
  "fase": "satelite",
  "cara_oculta": false,
- "ultimo_clip": 160,
+ "ultimo_clip": 162,
  "ultima_voz": {
   "central": "v2/en_speaker_4",
   "estacion": "v2/en_speaker_5"
