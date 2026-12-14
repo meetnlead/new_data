@@ -84,7 +84,7 @@
  },
  "la central que solo da procedimiento": {
   "tipo": "antagonista",
-  "descripcion": "tiene miedo del intercambio: pide que corte",
+  "descripcion": "por primera vez pide el informe con curiosidad, no con órdenes",
   "primer_clip": 2,
   "apariciones": [
    {
@@ -211,10 +211,15 @@
     "clip": 146,
     "estado": "tensando",
     "con": "central"
+   },
+   {
+    "clip": 150,
+    "estado": "tensando",
+    "con": "central"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 146
+  "ultimo_clip": 150
  },
  "las balizas": {
   "tipo": "pista",
@@ -1247,7 +1252,7 @@
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
-  "descripcion": "intenta enseñarle a contar más lejos con las luces de la cabina",
+  "descripcion": "la luz responde con seis pulsos: aprendió y sumó uno",
   "primer_clip": 133,
   "apariciones": [
    {
@@ -1289,10 +1294,15 @@
     "clip": 148,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 149,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 148
+  "ultimo_clip": 149
  },
  "el segundo despegue": {
   "tipo": "obstaculo",
