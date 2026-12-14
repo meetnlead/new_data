@@ -1470,6 +1470,16 @@
    "item_label": "147 · orbita · solo",
    "duration_s": 13.583,
    "version": "5e12a761bff2"
+  },
+  {
+   "clip": 148,
+   "file": "148_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 148,
+   "item_label": "148 · orbita · solo",
+   "duration_s": 12.543,
+   "version": "f34e43eac8f3"
   }
  ],
  "pista": "Víctor · línea"
