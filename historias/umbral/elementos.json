@@ -995,7 +995,7 @@
  },
  "la señal de la cúpula": {
   "tipo": "pista",
-  "descripcion": "en ruta: la cúpula del cráter brilla más fuerte que antes",
+  "descripcion": "la cúpula no era un faro: era una invitación, y él fue el cartero",
   "primer_clip": 82,
   "apariciones": [
    {
@@ -1042,10 +1042,15 @@
     "clip": 138,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 154,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 138
+  "ultimo_clip": 154
  },
  "el despegue lunar": {
   "tipo": "obstaculo",
@@ -1257,7 +1262,7 @@
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
-  "descripcion": "la luz responde con seis pulsos: aprendió y sumó uno",
+  "descripcion": "la luz se acerca a la cúpula del cráter y las dos se encienden juntas",
   "primer_clip": 133,
   "apariciones": [
    {
@@ -1304,10 +1309,15 @@
     "clip": 149,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 153,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 149
+  "ultimo_clip": 153
  },
  "el segundo despegue": {
   "tipo": "obstaculo",
