@@ -1230,6 +1230,16 @@
    "item_label": "123 · cuarentena · central",
    "duration_s": 15.37,
    "version": "5d9372fc822a"
+  },
+  {
+   "clip": 124,
+   "file": "124_cuarentena.wav",
+   "speaker": "estacion",
+   "met": "",
+   "item": 124,
+   "item_label": "124 · cuarentena · estacion",
+   "duration_s": 10.223,
+   "version": "f1f844727180"
   }
  ],
  "pista": "Víctor · línea"
