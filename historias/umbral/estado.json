@@ -173,14 +173,16 @@
   null,
   "central",
   null,
-  null
+  null,
+  null,
+  "estacion"
  ],
  "vuelta": 5,
  "fase": "tierra",
  "cara_oculta": false,
- "ultimo_clip": 174,
+ "ultimo_clip": 176,
  "ultima_voz": {
   "central": "v2/en_speaker_4",
-  "estacion": "v2/en_speaker_2"
+  "estacion": "v2/en_speaker_1"
  }
 }

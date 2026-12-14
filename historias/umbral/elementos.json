@@ -292,7 +292,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "la estación se ofrece a hacer la primera guardia de la cuenta",
+  "descripcion": "la estación rastrea hacia dónde cuenta la cúpula ahora",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -439,10 +439,15 @@
     "clip": 169,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 176,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 169
+  "ultimo_clip": 176
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1493,5 +1498,24 @@
   ],
   "estado": "resuelto",
   "ultimo_clip": 174
+ },
+ "la señal nueva": {
+  "tipo": "pista",
+  "descripcion": "la cúpula apunta a un punto vacío del cielo",
+  "primer_clip": 175,
+  "apariciones": [
+   {
+    "clip": 175,
+    "estado": "abierto",
+    "con": null
+   },
+   {
+    "clip": 176,
+    "estado": "tensando",
+    "con": "estacion"
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 176
  }
 }
