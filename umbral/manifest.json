@@ -1810,6 +1810,16 @@
    "item_label": "181 · tierra · solo",
    "duration_s": 12.13,
    "version": "45a1daf42807"
+  },
+  {
+   "clip": 182,
+   "file": "182_tierra.wav",
+   "speaker": "central",
+   "met": "",
+   "item": 182,
+   "item_label": "182 · tierra · central",
+   "duration_s": 16.063,
+   "version": "c7fb5e1461ab"
   }
  ],
  "pista": "Víctor · línea"
