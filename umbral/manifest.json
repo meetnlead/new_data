@@ -1410,6 +1410,16 @@
    "item_label": "141 · orbita · central",
    "duration_s": 15.423,
    "version": "d89815aefb38"
+  },
+  {
+   "clip": 142,
+   "file": "142_orbita.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 142,
+   "item_label": "142 · orbita · solo",
+   "duration_s": 14.223,
+   "version": "094c74bbb16f"
   }
  ],
  "pista": "Víctor · línea"
