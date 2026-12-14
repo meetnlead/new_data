@@ -1,7 +1,7 @@
 {
  "nadie te va a apurar": {
   "tipo": "certeza",
-  "descripcion": "comprende que la luz también esperó sin apuro: como su padre en la camioneta",
+  "descripcion": "la frase del padre se vuelve la de todos",
   "primer_clip": 1,
   "apariciones": [
    {
@@ -48,10 +48,15 @@
     "clip": 165,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 174,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 165
+  "estado": "resuelto",
+  "ultimo_clip": 174
  },
  "falla del excrutor lateral": {
   "tipo": "conflicto",
@@ -1457,7 +1462,7 @@
  },
  "volver": {
   "tipo": "certeza",
-  "descripcion": "en el regreso, cuenta él también cada noche hacia la Luna",
+  "descripcion": "en el cerro del padre, la cúpula vieja cuenta hacia la Luna cada noche; la promesa se cumple",
   "primer_clip": 166,
   "apariciones": [
    {
@@ -1474,9 +1479,19 @@
     "clip": 171,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 173,
+    "estado": "tensando",
+    "con": null
+   },
+   {
+    "clip": 174,
+    "estado": "resuelto",
+    "con": null
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 171
+  "estado": "resuelto",
+  "ultimo_clip": 174
  }
 }
