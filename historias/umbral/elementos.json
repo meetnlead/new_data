@@ -242,7 +242,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "desde el cerro llama a la estación por última vez en el arco",
+  "descripcion": "la estación vuelve a hablarle: irán con él",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -354,10 +354,15 @@
     "clip": 129,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 134,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 129
+  "ultimo_clip": 134
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1168,7 +1173,7 @@
  },
  "volver a volar": {
   "tipo": "conflicto",
-  "descripcion": "la central le ofrece volver a volar, ahora sin condiciones",
+  "descripcion": "acepta volver: esta vez sabe lo que busca",
   "primer_clip": 119,
   "apariciones": [
    {
@@ -1195,9 +1200,28 @@
     "clip": 132,
     "estado": "abierto",
     "con": "central"
+   },
+   {
+    "clip": 133,
+    "estado": "tensando",
+    "con": null
+   }
+  ],
+  "estado": "tensando",
+  "ultimo_clip": 133
+ },
+ "lo que viene hacia la Luna": {
+  "tipo": "pista",
+  "descripcion": "algo se acerca respondiendo a la cúpula",
+  "primer_clip": 133,
+  "apariciones": [
+   {
+    "clip": 133,
+    "estado": "abierto",
+    "con": null
    }
   ],
   "estado": "abierto",
-  "ultimo_clip": 132
+  "ultimo_clip": 133
  }
 }
