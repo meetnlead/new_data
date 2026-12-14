@@ -247,7 +247,7 @@
  },
  "los colegas de la estación": {
   "tipo": "aliado",
-  "descripcion": "la estación vuelve a hablarle: irán con él",
+  "descripcion": "la estación ve lo que se acerca",
   "primer_clip": 3,
   "apariciones": [
    {
@@ -364,10 +364,15 @@
     "clip": 134,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 139,
+    "estado": "tensando",
+    "con": "estacion"
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 134
+  "ultimo_clip": 139
  },
  "los días antes de partir": {
   "tipo": "recuerdo",
@@ -1227,17 +1232,27 @@
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
-  "descripcion": "algo se acerca respondiendo a la cúpula",
+  "descripcion": "algo que frena quiere quedarse",
   "primer_clip": 133,
   "apariciones": [
    {
     "clip": 133,
     "estado": "abierto",
     "con": null
+   },
+   {
+    "clip": 139,
+    "estado": "tensando",
+    "con": "estacion"
+   },
+   {
+    "clip": 140,
+    "estado": "tensando",
+    "con": null
    }
   ],
-  "estado": "abierto",
-  "ultimo_clip": 133
+  "estado": "tensando",
+  "ultimo_clip": 140
  },
  "el segundo despegue": {
   "tipo": "obstaculo",
