@@ -1278,7 +1278,7 @@
  },
  "volver a volar": {
   "tipo": "conflicto",
-  "descripcion": "acepta volver: esta vez sabe lo que busca",
+  "descripcion": "una misión mucho más lejos que la Luna",
   "primer_clip": 119,
   "apariciones": [
    {
@@ -1310,10 +1310,15 @@
     "clip": 133,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 178,
+    "estado": "abierto",
+    "con": "central"
    }
   ],
-  "estado": "tensando",
-  "ultimo_clip": 133
+  "estado": "abierto",
+  "ultimo_clip": 178
  },
  "lo que viene hacia la Luna": {
   "tipo": "pista",
@@ -1501,7 +1506,7 @@
  },
  "la señal nueva": {
   "tipo": "pista",
-  "descripcion": "la cúpula apunta a un punto vacío del cielo",
+  "descripcion": "la cúpula ahora hace de cartero: pasa la invitación a alguien más",
   "primer_clip": 175,
   "apariciones": [
    {
@@ -1513,9 +1518,14 @@
     "clip": 176,
     "estado": "tensando",
     "con": "estacion"
+   },
+   {
+    "clip": 177,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 176
+  "ultimo_clip": 177
  }
 }
