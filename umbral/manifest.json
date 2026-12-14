@@ -1640,6 +1640,16 @@
    "item_label": "164 · satelite · estacion",
    "duration_s": 10.77,
    "version": "5acde084325c"
+  },
+  {
+   "clip": 165,
+   "file": "165_satelite.wav",
+   "speaker": "solo",
+   "met": "",
+   "item": 165,
+   "item_label": "165 · satelite · solo",
+   "duration_s": 10.863,
+   "version": "bd9b83b852b2"
   }
  ],
  "pista": "Víctor · línea"
