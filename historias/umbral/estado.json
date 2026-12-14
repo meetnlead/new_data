@@ -168,12 +168,13 @@
   null,
   "central",
   null,
-  "estacion"
+  "estacion",
+  null
  ],
  "vuelta": 5,
  "fase": "regreso",
  "cara_oculta": false,
- "ultimo_clip": 169,
+ "ultimo_clip": 170,
  "ultima_voz": {
   "central": "v2/en_speaker_9",
   "estacion": "v2/en_speaker_2"

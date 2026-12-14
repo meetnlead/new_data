@@ -516,7 +516,7 @@
  },
  "la nave como compañera": {
   "tipo": "aliado",
-  "descripcion": "lo espera la misma nave, Truck, reparada",
+  "descripcion": "despega de nuevo con Truck; la luz parpadea de despedida",
   "primer_clip": 15,
   "apariciones": [
    {
@@ -548,10 +548,15 @@
     "clip": 135,
     "estado": "tensando",
     "con": null
+   },
+   {
+    "clip": 170,
+    "estado": "tensando",
+    "con": null
    }
   ],
   "estado": "tensando",
-  "ultimo_clip": 135
+  "ultimo_clip": 170
  },
  "la camioneta del padre": {
   "tipo": "recuerdo",
