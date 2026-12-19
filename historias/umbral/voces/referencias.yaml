@@ -1,0 +1,14 @@
+# Voces de referencia para clonar en español (13–19 dic). victor: voz del usuario; central: voz de su hermano (con permiso).
+# estacion: toma inglesa de Bark en_speaker_7 (fuera de git, en out/).
+victor:
+  wav: historias/umbral/voces/ref_piloto_es.wav
+  texto: Es increíble la cantidad de masa de propelente que estoy visualizando, frente a estas insinuaciones, bueno, habría que ver
+  dur_s: 13.9
+central:
+  wav: historias/umbral/voces/ref_central_es.wav
+  texto: de la complicidad peneana y todo eso, y sabes que en cuanto se empiecen a cagar de risa los dos, de algo que tienen en común
+  dur_s: 7.44
+estacion:
+  wav: out/umbral/070/2_estacion.wav
+  texto: We are with you. Short pulses, Victor. Short pulses.
+  dur_s: null
