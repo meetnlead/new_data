@@ -200,3 +200,17 @@ def test_continuous_mode_keeps_one_take_whatever_it_sounds_like(tmp_path, monkey
     assert CFG["descartar_balbuceo"] is False
     qa = escena.render(clip, Babbler(), CFG, tmp_path)
     assert "descartado" not in qa and Babbler.takes == 1 and (tmp_path / "010_orbita.wav").exists()
+
+
+def test_spanish_script_matches_what_was_broadcast():
+    import re
+
+    es = comun.read_jsonl(ROOT / "historias" / "umbral" / "clips_es.jsonl")
+    reg = {e["clip"]: e for e in comun.read_jsonl(ROOT / "historias" / "umbral" / "registro.jsonl")}
+    assert len(es) == len([n for n in reg if n >= 6])
+    for clip in es:
+        broadcast = reg[clip["clip"]]["lineas"]
+        assert [l["quien"] for l in clip["lineas"]] == [l["quien"] for l in broadcast], clip["clip"]
+        for line in clip["lineas"]:
+            assert line["texto"] and not re.search(r"\d", line["texto"]), clip["clip"]
+            assert "Truck" not in line["texto"], clip["clip"]
